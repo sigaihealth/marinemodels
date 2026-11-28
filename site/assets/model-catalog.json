@@ -5,7 +5,7 @@
       "id": 1,
       "slug": "ocean-physics",
       "name": "Ocean physics forecasting",
-      "workflow": "Ingest dated ocean analyses and model-specific atmospheric forcing. Use GLONET as the default baseline for global forecasts and retain persistence as a low-cost reference.",
+      "workflow": "Ingest dated ocean analyses and model-specific atmospheric forcing. Score every global forecast, GLONET included, against GLO12 persistence on the same track, grid and wet-cell mask; regional forecasts also need climatology and damped-anomaly baselines. GLONET is the most accessible public-weight challenger, not the baseline. In the OceanBench 0.6.0 global scores against the GLORYS reanalysis and the GLO12 analysis, it trails GLO12 persistence on surface and 50 m temperature and on mixed layer depth at every lead; against observations its surface temperature error is level with persistence, within 0.04 °C. It leads persistence at every lead on zonal and meridional currents and on Lagrangian trajectory deviation. WenHai, also with public weights, beats persistence on temperature at every depth and lead against all three references.",
       "protocol": "Match initialization times, lead, variable, depth and wet-cell mask. Use OceanBench for the common global track. Score a separate native-resolution, sub-daily track for eddies and currents where observations resolve them.",
       "reference_name": "OceanBench protocols and code",
       "reference": "https://github.com/mercator-ocean/oceanbench"

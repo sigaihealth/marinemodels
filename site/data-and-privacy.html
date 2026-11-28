@@ -50,7 +50,7 @@
   <p class="eyebrow station">Data and privacy</p>
   <h1>What happens to <br>your data.</h1>
   <p class="standfirst">Classifying a crop and contributing it to research are separate choices. You can use the hosted classifier and download its predictions without adding your image to a research collection.</p>
-  <p class="privacy-updated">Updated November 26, 2026 (UTC).</p>
+  <p class="privacy-updated">Updated November 28, 2026 (UTC).</p>
 </div></section></div>
 
 <section class="wrap hub-section" aria-labelledby="where">
@@ -87,7 +87,7 @@
     <p>After classifying your own image, you can separately give SIG.AI permission to store its pixels and use them to train and evaluate plankton classifiers. Contribute only if you hold the rights or have permission for both uses. Research contributions began with this release on November 26, 2026 (UTC). Built-in examples are excluded.</p>
     <p><strong>What is stored.</strong> The contribution service re-encodes the image to discard the original PNG metadata. It saves the resulting crop with a receipt identifier, the consent version and timing information for expiry. The contribution record excludes the uploaded file name, IP address and classifier predictions.</p>
     <p><strong>Who has access.</strong> SIG.AI restricts the research collection to authorized project personnel working on the classifier or administering its storage. Vercel hosts it in a private Blob store in the Washington, D.C., United States region (iad1). Individual contributions have no public download link.</p>
-    <p><strong>Retention.</strong> A contribution expires 28 days after submission. A daily cleanup removes expired records. You can remove yours sooner using its receipt.</p>
+    <p><strong>Retention.</strong> A contribution expires 28 days after submission. A daily cleanup removes expired records. You can remove yours sooner using its receipt. If our storage service is temporarily unavailable, expiry or withdrawal may be delayed; email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> and we will remove the contribution as soon as storage is available again.</p>
   </div>
 </section>
 
@@ -95,8 +95,8 @@
   <div><h2 id="withdraw">Withdrawing a contribution</h2></div>
   <div class="privacy-body">
     <p>Download the private receipt when you contribute. To delete the stored crop, open the <a href="sigai-plankton.html#withdraw-contribution">withdrawal section of the classifier</a>, select the receipt and confirm removal. Anyone with the receipt can remove that contribution. Keep it private.</p>
-    <p>The receipt contains a deletion token. The image fingerprint in an ordinary prediction download identifies the input but does not authorize deletion. If you lose the receipt, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> for help. Include the receipt identifier if you have it. We may need more information to locate the record and verify your request. Keep the secret token out of email and public issues.</p>
-    <p>Withdrawal deletes the stored crop. To prevent an interrupted upload from restoring it, the service temporarily keeps a marker containing only the receipt identifier. The daily cleanup removes markers at least one day old, normally within two days of withdrawal. It cannot undo training or evaluation that was completed before withdrawal. Copies you download to your own device are under your control.</p>
+    <p>The receipt contains a deletion token. The image fingerprint in an ordinary prediction download identifies the input but does not authorize deletion. If you lose the receipt, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> with the receipt ID shown on the classifier page, or resend the original crop. We will compare its pixels with stored contributions and remove any match. Every contribution is removed automatically 28 days after submission in any case. Keep the secret token out of email and public issues.</p>
+    <p>Withdrawal deletes the crop stored under that receipt. To prevent an interrupted upload from restoring it, the service temporarily keeps a marker containing only the receipt identifier. The daily cleanup removes markers at least one day old, normally within two days of withdrawal. It cannot undo training or evaluation that was completed before withdrawal. Copies you download to your own device are under your control.</p>
   </div>
 </section>
 
@@ -121,7 +121,7 @@
   <div><h2 id="contact">Contact SIG.AI Ocean</h2></div>
   <div class="privacy-body">
     <p>For a contribution or privacy question, a correction or a licensing concern, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>. To report a security issue privately, use the same address with “Security” in the subject line.</p>
-    <p>SIG.AI Ocean is operated by sig.ai inc. See the company’s <a href="https://sig.ai/privacy">privacy policy</a> and <a href="https://sig.ai/terms">terms of use</a> for company-wide practices and contact details.</p>
+    <p>SIG.AI Ocean is operated by sig.ai inc. This page describes how SIG.AI Ocean (ocean.sig.ai) handles data and research contributions, and it governs where it differs from the company-wide <a href="https://sig.ai/privacy">privacy policy</a>. Data, models and text on this site carry the licenses shown with them, and the MCP server, llms.txt and JSON downloads are offered for automated access under those licenses.</p>
   </div>
 </section>
 </main>

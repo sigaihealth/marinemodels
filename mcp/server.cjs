@@ -16,8 +16,31 @@ const reportURL = "https://github.com/sigaihealth/marinemodels/blob/pioneer-stor
 const methodsURL = "https://github.com/sigaihealth/marinemodels/tree/main/world-model/pioneer-fixed-confirmation";
 const lanes = new Map(catalog.lanes.map(lane => [lane.id, lane]));
 const atlasLanes = [...new Set(atlas.map(s => s.lane_slug))].sort();
+const laneNames = new Map(atlas.map(s => [s.lane_slug, s.lane_name]));
+// A merged entry belongs to its own lane and to every lane it was merged from, as on the atlas page.
+const entryLanes = s => [s.lane_slug, ...(s.other_lane_slugs || [])];
 const licenceGroups = {open: "Open", "share-alike": "Share-alike", "non-commercial-or-restricted": "Non-commercial or restricted", unclear: "Unclear"};
-const linkStatuses = ["ok", "needs login", "api", "broken", "error", "unreachable", "no link"];
+const linkStatuses = ["ok", "needs login", "blocked", "rate limited", "api", "refused", "broken", "error", "unreachable", "no link"];
+// Shown with every archived GLONET series. It describes what the archive shows; it does not claim a cause.
+const glonetInterpretation = "The difference between GLONET and persistence shows how far GLONET's output departs from the " +
+  "starting GLO12 analysis, including the offset between GLONET's 1/4° grid and GLO12's 1/12° grid. It is not a " +
+  "measure of accuracy, which requires independent observations. In these archived " +
+  "runs, consecutive GLONET lead days often alternate up and down, by up to about 3.4 °C at frontal cells, and odd and " +
+  "even leads can sit on two separate branches. Do not read single-lead values or day-to-day changes as ocean change.";
+
+function leadPattern(forecast, persistence) {
+  const round = value => Number.isFinite(value) ? Math.round(value * 1e4) / 1e4 : null;
+  const mean = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : NaN;
+  const steps = forecast.slice(1).map((value, i) => Math.sign(value - forecast[i]));
+  const reversals = steps.slice(1).filter((step, i) => step && steps[i] && step === -steps[i]).length;
+  const odd = forecast.filter((v, i) => i % 2 === 0 && Number.isFinite(v));
+  const even = forecast.filter((v, i) => i % 2 === 1 && Number.isFinite(v));
+  const complete = forecast.every(Number.isFinite);
+  return {direction_reversals: complete ? reversals : null, of_possible: forecast.length - 2,
+    alternating: complete && reversals >= forecast.length - 4,
+    odd_lead_mean: round(mean(odd)), even_lead_mean: round(mean(even)), odd_minus_even: round(mean(odd) - mean(even)),
+    lead1_minus_persistence: round(forecast[0] - persistence), lead2_minus_persistence: round(forecast[1] - persistence)};
+}
 const datasets = [
   {id: "pioneer-gianna", title: pioneer.name + " · Winter Storm Gianna", instrument: "IFCB, CTD, fluorometer and meteorology",
     source: pioneer.sources.station, workspace: origin + "/pioneer_playback.html", tool: "get_pioneer_observations"},
@@ -39,9 +62,14 @@ function result(data) {
 function search(text, query) {
   return query.trim().toLowerCase().split(/\s+/).every(word => text.toLowerCase().includes(word));
 }
+// The atlas page searches the same fields (scripts/sync_ocean_sources.py marks them), so both give the same answer.
+function searchText(s) {
+  return [s.name, s.operator, s.country_or_region, s.description, ...entryLanes(s).map(slug => laneNames.get(slug)),
+    s.access_method, s.license].join(" ");
+}
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.1.0"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.2.0"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   function tool(name, title, description, inputSchema, execute, openWorldHint = false) {
@@ -63,17 +91,18 @@ function createServer(fetcher = fetch) {
     {query}, ({query}) => ({datasets: datasets.filter(d => search([d.id, d.title, d.instrument].join(" "), query)),
       source: origin + "/collaborate.html#agent-access"}));
 
-  tool("search_sources", "Search the Ocean source atlas", "Find marine datasets, AI models, benchmarks and data services from the 667-entry source atlas, with licence, sign-up requirement, access method, a command or URL to try and a dated link check.",
+  tool("search_sources", "Search the Ocean source atlas", "Find marine datasets, AI models, benchmarks and data services from the " + atlas.length + "-entry source atlas, with licence, sign-up requirement, access method, a command or URL to try and a dated link check. Sign-up 'unknown' means the access terms are not known.",
     {query, lane: z.enum(atlasLanes).optional(), kind: z.enum(["dataset", "model", "benchmark", "service"]).optional(),
-      licence: z.enum(Object.keys(licenceGroups)).optional(), sign_up: z.enum(["none", "account", "restricted"]).optional(),
+      licence: z.enum(Object.keys(licenceGroups)).optional(), sign_up: z.enum(["none", "account", "restricted", "unknown"]).optional(),
       link_status: z.enum(linkStatuses).optional(), ...pagination},
     ({query, lane, kind, licence, sign_up, link_status, offset, limit}) => {
-      const rows = atlas.filter(s => (!lane || s.lane_slug === lane) && (!kind || s.kind === kind)
+      const rows = atlas.filter(s => (!lane || entryLanes(s).includes(lane)) && (!kind || s.kind === kind)
         && (!licence || s.licence_group === licenceGroups[licence]) && (!sign_up || s.sign_up === sign_up)
         && (!link_status || s.check?.status === link_status)
-        && search([s.name, s.operator, s.country_or_region, s.description, s.lane_name, s.access_method, s.license].join(" "), query)
-      ).map(s => ({name: s.name, kind: s.kind, lane: s.lane_slug, operator: s.operator, country_or_region: s.country_or_region,
-        description: s.description, license: s.license, licence_group: s.licence_group, registration: s.registration,
+        && search(searchText(s), query)
+      ).map(s => ({name: s.name, kind: s.kind, lane: s.lane_slug, ...(s.other_lane_slugs ? {other_lanes: s.other_lane_slugs} : {}),
+        operator: s.operator, country_or_region: s.country_or_region,
+        description: s.description, license: s.license, licence_group: s.licence_group, registration: s.registration, sign_up: s.sign_up,
         access_method: s.access_method, access_url: s.access_url, example_access: s.example_access, source_url: s.source_url,
         link_check: s.check, workspace: origin + "/ocean-sources.html#" + s.lane_slug}));
       return {lanes: atlasLanes, ...page(rows, offset, limit), source: origin + "/assets/ocean-sources.json"};
@@ -103,15 +132,19 @@ function createServer(fetcher = fetch) {
         ...page(rows, offset, limit), sources: pioneer.sources, workspace: origin + "/pioneer_playback.html"};
     });
 
-  tool("get_glonet_forecast", "Compare archived GLONET and persistence", "Return ten dated daily forecasts and the matched GLO12 persistence baseline from an archived OceanBench run. Depth is in metres.",
+  tool("get_glonet_forecast", "Read archived GLONET output beside GLO12 persistence", "Return ten dated daily values from an archived OceanBench GLONET run beside the matched GLO12 persistence value, with a lead_pattern summary and an interpretation note. The difference from persistence is departure from the starting state, not skill. Depth is in metres.",
     {reference_date: z.enum(archive.forecasts.map(f => f.referenceDate)), site: z.enum(archive.sites.map(s => s.id)),
       depth_m: z.union(archive.depths.map(d => z.literal(d))), variable: z.enum(Object.keys(archive.variables))},
     ({reference_date, site, depth_m, variable}) => {
       const run = archive.forecasts.find(f => f.referenceDate === reference_date);
       const series = run.profiles[site][String(depth_m)][variable];
+      const pattern = leadPattern(series.forecast, series.persistence);
       return {title: archive.title, reference_date, site: archive.sites.find(s => s.id === site), depth_m,
         variable: archive.variables[variable].name, units: archive.variables[variable].units, grid: archive.grid,
         baseline: archive.baseline, time: archive.time, precision: archive.precision, provider: archive.provider,
+        interpretation: glonetInterpretation, lead_pattern: pattern,
+        ...(pattern.alternating ? {note: "In this series the day-to-day change reverses direction " + pattern.direction_reversals +
+          " times out of a possible " + pattern.of_possible + ". The alternation is in the archived model output; treat single leads with caution."} : {}),
         daily: run.dates.map((date, i) => ({date, lead_days: i + 1, forecast: series.forecast[i], persistence: series.persistence})),
         sources: run.sources, workspace: origin + "/try-forecast.html"};
     });
@@ -149,10 +182,12 @@ function createServer(fetcher = fetch) {
   }));
   const atlasURI = "ocean://workspace/sources";
   server.registerResource("sources", atlasURI, {title: "Ocean source atlas", mimeType: "application/json",
-    description: "Lanes, counts and download location for the 667-entry source atlas. Use search_sources for records."}, async () => ({
+    description: "Lanes, counts and download location for the " + atlas.length + "-entry source atlas. Use search_sources for records."}, async () => ({
     contents: [{uri: atlasURI, mimeType: "application/json", text: JSON.stringify({
       total: atlas.length, page: origin + "/ocean-sources.html", data: origin + "/assets/ocean-sources.json",
-      lanes: atlasLanes.map(slug => ({slug, name: atlas.find(s => s.lane_slug === slug).lane_name, count: atlas.filter(s => s.lane_slug === slug).length})),
+      // count includes entries merged in from another lane, like the page's lane buttons; primary counts each entry once.
+      lanes: atlasLanes.map(slug => ({slug, name: laneNames.get(slug), count: atlas.filter(s => entryLanes(s).includes(slug)).length,
+        primary: atlas.filter(s => s.lane_slug === slug).length})),
       kinds: Object.fromEntries(["dataset", "model", "benchmark", "service"].map(k => [k, atlas.filter(s => s.kind === k).length]))})}]
   }));
   return server;
