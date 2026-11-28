@@ -147,5 +147,81 @@ test("source atlas search filters by kind, licence and link status, and pages re
   assert.equal(next.records[0].name, (await call("search_sources", {limit: 12})).records[5].name);
   const summary = JSON.parse((await client.readResource({uri: "ocean://workspace/sources"})).contents[0].text);
   assert.equal(summary.total, atlas.length);
-  assert.equal(summary.lanes.reduce((n, lane) => n + lane.count, 0), atlas.length);
+  assert.equal(summary.lanes.reduce((n, lane) => n + lane.primary, 0), atlas.length);
+  const merged = atlas.reduce((n, s) => n + (s.other_lane_slugs || []).length, 0);
+  assert.ok(merged > 0);
+  assert.equal(summary.lanes.reduce((n, lane) => n + lane.count, 0), atlas.length + merged);
+});
+
+test("atlas licence, sign-up and lane filters follow the corrected groups", async () => {
+  const atlas = require("../site/assets/ocean-sources.json");
+  const all = async args => {
+    const first = await call("search_sources", {...args, limit: 12});
+    const records = [...first.records];
+    for (let offset = 12; offset < first.total; offset += 12) records.push(...(await call("search_sources", {...args, offset, limit: 12})).records);
+    return records;
+  };
+  const open = await all({licence: "open"});
+  assert.equal(open.length, atlas.filter(s => s.licence_group === "Open").length);
+  assert.ok(open.every(r => !/^(unclear|per[ -])/i.test(r.license)), "an 'unclear' or 'per dataset' licence is grouped Open");
+  assert.ok(!open.some(r => /-nd\b|no[- ]?deriv/i.test(r.license)), "a no-derivatives licence is grouped Open");
+  assert.ok(!open.some(r => r.name.startsWith("BAGEL")));
+  const unknown = await all({sign_up: "unknown"});
+  assert.equal(unknown.length, atlas.filter(s => s.sign_up === "unknown").length);
+  assert.ok(unknown.every(r => r.sign_up === "unknown"));
+  const onRequest = atlas.filter(s => /on request/i.test(s.access_method));
+  assert.ok(onRequest.length && onRequest.every(s => s.sign_up === "restricted"));
+  const entry = atlas.find(s => s.other_lane_slugs?.length);
+  const lane = await all({lane: entry.other_lane_slugs[0]});
+  assert.ok(lane.some(r => r.name === entry.name), "a merged entry is missing from its other lane");
+  for (const status of ["blocked", "rate limited", "refused"]) {
+    assert.equal((await call("search_sources", {link_status: status})).total, atlas.filter(s => s.check?.status === status).length);
+  }
+});
+
+test("the atlas entry for this server names every registered tool", async () => {
+  const atlas = require("../site/assets/ocean-sources.json");
+  const own = atlas.find(s => s.access_url === "https://ocean.sig.ai/api/mcp");
+  const {tools} = await client.listTools();
+  for (const t of tools) assert.ok(own.description.includes(t.name), t.name + " is missing from the atlas entry");
+});
+
+test("the atlas page searches the same fields as search_sources and lists merged entries under each lane", async () => {
+  const atlas = require("../site/assets/ocean-sources.json");
+  const page = readFileSync(require.resolve("../site/ocean-sources.html"), "utf8");
+  const decode = s => s.replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const sections = [...page.matchAll(/<section class="sources-lane" id="([^"]+)"><h2>([^<]*) <span>(\d+)<\/span><\/h2>([\s\S]*?)<\/section>/g)];
+  const laneName = new Map(sections.map(m => [m[1], decode(m[2])]));
+  const cards = new Map();
+  for (const [, slug, , count, body] of sections) {
+    const articles = [...body.matchAll(/<article class="source" data-id="(\d+)" data-lanes="([^"]*)"[\s\S]*?<\/article>/g)];
+    assert.equal(articles.length, Number(count), "section count for " + slug);
+    for (const [html, id, lanes] of articles) {
+      const fields = [...html.matchAll(/<h3>([\s\S]*?)<\/h3>|<p class="(?:meta|desc)">([\s\S]*?)<\/p>|<dd data-s>([\s\S]*?)<\/dd>/g)]
+        .map(m => decode(m[1] ?? m[2] ?? m[3]));
+      cards.set(id, [...fields, ...lanes.split(" ").map(s => laneName.get(s))].join(" ").toLowerCase());
+    }
+  }
+  assert.equal(cards.size, atlas.length);
+  for (const query of ["api", "licence", "check", "account", "ice", "IFCB", "radar", "bioacoustics", "cc-by"]) {
+    const words = query.toLowerCase().split(/\s+/);
+    const pageCount = [...cards.values()].filter(text => words.every(w => text.includes(w))).length;
+    assert.equal(pageCount, (await call("search_sources", {query})).total, "page and MCP disagree on '" + query + "'");
+  }
+});
+
+test("archived GLONET responses carry the lead-pattern summary and interpretation", async () => {
+  const flagged = await call("get_glonet_forecast", {reference_date: "2024-01-02", site: "west", depth_m: 0.494025, variable: "thetao"});
+  assert.match(flagged.interpretation, /not a measure of accuracy/);
+  assert.equal(flagged.lead_pattern.direction_reversals, 8);
+  assert.equal(flagged.lead_pattern.alternating, true);
+  assert.match(flagged.note, /reverses direction 8 times out of a possible 8/);
+  assert.ok(Math.abs(flagged.lead_pattern.lead1_minus_persistence + 3.85) < 0.01);
+  const plain = await call("get_glonet_forecast", {reference_date: "2024-07-02", site: "central", depth_m: 0.494025, variable: "so"});
+  assert.equal(plain.lead_pattern.alternating, false);
+  assert.equal(plain.note, undefined);
+  assert.ok(plain.interpretation);
+  const {tools} = await client.listTools();
+  assert.match(tools.find(t => t.name === "get_glonet_forecast").title, /beside GLO12 persistence/);
 });

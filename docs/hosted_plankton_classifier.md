@@ -6,7 +6,7 @@ Researchers can choose a sample or submit a single opaque grayscale or RGB PNG c
 
 Selecting Classify crop never adds an image to the research collection. An explicit, separate contribution sends the PNG for metadata stripping and private storage. A researcher can download a withdrawal receipt and use it on the classifier page to remove the stored crop. A prediction JSON or image checksum is not a withdrawal receipt.
 
-The collection supports future training and evaluation. Before using it, exclude expired and withdrawn contributions. Keep temporary research copies within the same retention period and out of public datasets or issues.
+The collection supports future training and evaluation, within what the [privacy page](https://ocean.sig.ai/data-and-privacy.html#contributions) tells contributors. The page says the collection is held in a private Blob store in Vercel's iad1 region, reachable only by authorized project personnel, and that withdrawal deletes the stored crop. So read contributions from that store at the start of each training or evaluation run and use only the crops still present: a missing crop has expired or been withdrawn. Do not keep copies after the run or on other storage, such as the OOI JupyterHub, because the page does not mention them. If lasting working copies become necessary, the page has to say where they are held and when withdrawal reaches them before any are kept. Never put contributions in public datasets or issues.
 
 ## Optional IFCB reference check
 

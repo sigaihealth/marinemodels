@@ -6,19 +6,26 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 
-SITE = Path(__file__).resolve().parents[1] / "site"
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
 CACHE = "public, max-age=31536000, immutable"
 # Include this build transform in the bundle fingerprint so a URL always identifies the same bytes.
-ASSET_START = re.compile(r"""(?P<quote>["'`])(?P<origin>https://ocean\.sig\.ai)?/?assets/(?!reports/)""")
+# Only relative references are versioned. Absolute https://ocean.sig.ai/assets/ addresses (JSON-LD contentUrl,
+# social preview images) and the public data downloads (top-level .json, .csv and .xlsx files, such as
+# assets/ocean-sources.json) keep their stable /assets/ path, because search engines, dataset indexes and
+# bookmarks keep those links after the next release removes the old /_static/ version.
+ASSET_START = re.compile(r"""(?P<quote>["'`])/?assets/(?!reports/)(?![\w.-]+\.(?:json|csv|xlsx)\b)""")
+# Generated pages and data must match their sources before anything is staged.
+SYNC_CHECKS = ("sync_navigation.py", "sync_site_metadata.py", "sync_ocean_sources.py", "sync_model_catalog.py",
+               "test_ocean_sources.py")
 STATIC_EXTENSIONS = {".js", ".mjs", ".css", ".json"}
 REPORT_NAME = re.compile(r"([a-f0-9]{16})\.(jpg|png|mp4)")
 
 
 def versioned_references(source, prefix):
-    def rewrite(match):
-        return match["quote"] + (match["origin"] or "") + prefix
-    return ASSET_START.sub(rewrite, source)
+    return ASSET_START.sub(lambda match: match["quote"] + prefix, source)
 
 
 def version_assets(public):
@@ -61,6 +68,7 @@ def stage_mcp(release, config):
     api = release / "api"
     api.mkdir(exist_ok=True)
     subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=package, check=True)
+    subprocess.run(["npm", "test"], cwd=package, check=True)  # after npm ci, which installs the test client
     subprocess.run(["npm", "run", "bundle", "--", "--outfile=" + str((api / "mcp.js").resolve())],
                    cwd=package, check=True)
     rule = {"maxDuration": 60, "excludeFiles": "{model_data,public}/**"}
@@ -69,7 +77,16 @@ def stage_mcp(release, config):
         raise ValueError("Resolve the existing MCP function settings before publishing")
 
 
+def check_sources():
+    # Run with this interpreter from the repository root, not with -I: sync_site_metadata imports sync_navigation.
+    for name in SYNC_CHECKS:
+        args = [sys.executable, str(ROOT / "scripts" / name)] + (["--check"] if name.startswith("sync_") else [])
+        if subprocess.run(args, cwd=ROOT).returncode:
+            raise SystemExit(f"{name} failed. Fix it, or run the sync without --check, before staging a release.")
+
+
 def stage(release):
+    check_sources()
     config_path = release / "vercel.json"
     config = json.loads(config_path.read_text())
     if config.get("outputDirectory") != "public":

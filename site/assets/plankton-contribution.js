@@ -55,11 +55,21 @@ async function prepareReceipt(sha) {
   const row = document.createElement("li");
   const button = document.createElement("button");
   const note = document.createElement("span");
-  const record = {id, token, number, row, note, confirmed: false};
+  // The receipt ID is not secret: it names the stored record but cannot delete it. Showing it lets someone who
+  // loses the file quote it when asking for help. The deletion token stays only in the file.
+  const shown = document.createElement("span");
+  shown.className = "receipt-id";
+  shown.textContent = "Receipt ID " + id;
+  const record = {id, token, number, row, note, confirmed: false, saved: false};
   button.type = "button";
   button.textContent = "Download receipt for contribution " + number;
-  button.addEventListener("click", () => downloadReceipt(record));
-  row.append(button, note);
+  button.addEventListener("click", () => {
+    downloadReceipt(record);
+    // Only this deliberate click counts as saved. The automatic download on Contribute can be cancelled in a
+    // save dialog or blocked by the browser without the page being told, so it never disarms the leave prompt.
+    record.saved = true;
+  });
+  row.append(button, note, shown);
   element("receipt-list").append(row);
   element("contribution-receipts").hidden = false;
   records.set(sha, record);
@@ -81,6 +91,13 @@ function post(path, headers, body) {
 }
 
 consent.addEventListener("change", refresh);
+// A backup for the automatic download: warn before leaving until each receipt has been downloaded with its own
+// button. Mobile browsers can discard a tab without this prompt, which is why Contribute also downloads it.
+window.addEventListener("beforeunload", event => {
+  if (![...records.values()].some(record => !record.saved)) return;
+  event.preventDefault();
+  event.returnValue = "";  // older browsers show the prompt only when this is set
+});
 contribute.addEventListener("click", async () => {
   if (!candidate || !consent.checked || busy || contribute.disabled) return;
   const image = candidate;
@@ -90,7 +107,14 @@ contribute.addEventListener("click", async () => {
   let record = records.get(image.sha);
   const previousAttempt = Boolean(record);
   try {
-    record ??= await prepareReceipt(image.sha);
+    if (!record) {
+      // Ask the browser to save the withdrawal key before the crop is sent, so an interrupted upload or a
+      // closed tab is unlikely to leave a stored contribution without a receipt. The page cannot tell whether
+      // the file was saved, so the leave prompt stays armed until the receipt button is used.
+      record = await prepareReceipt(image.sha);
+      downloadReceipt(record);
+      contributeStatus.textContent = "Your browser was asked to save your private withdrawal receipt. Sending your contribution…";
+    }
     const response = await post("contribute", {
       "Content-Type": "image/png", "X-Contribution-Consent": "training-evaluation-v1",
       "X-Contribution-Key": record.token
@@ -114,7 +138,8 @@ contribute.addEventListener("click", async () => {
       return;
     }
     if ([400, 403, 413, 415, 422].includes(response.status)) {
-      contributeStatus.textContent = "The service declined this contribution. Use a microscope crop you have the right to share. Built-in examples are excluded.";
+      contributeStatus.textContent = "The service declined this contribution. Use a microscope crop you have the right to share. Built-in examples are excluded." +
+        (previousAttempt ? "" : " Nothing was stored, so the receipt file for this attempt is not needed.");
       if (previousAttempt) record.note.textContent = " · Last request declined";
       else forgetReceipt(image.sha, record);
       return;
@@ -127,7 +152,8 @@ contribute.addEventListener("click", async () => {
     record.confirmed = true;
     record.note.textContent = " · Expires " + record.expiresAt.slice(0, 10) + " (UTC)";
     consent.checked = false;
-    contributeStatus.textContent = "Contribution " + record.number + " received. Download its private withdrawal receipt.";
+    contributeStatus.textContent = "Contribution " + record.number + " received. Download its withdrawal receipt below, " +
+      "now with its expiry date, and keep it private.";
   } catch {
     if (record) record.note.textContent = " · Receipt available, storage unconfirmed";
     contributeStatus.textContent = record

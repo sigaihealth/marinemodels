@@ -23,19 +23,18 @@ function rangeLabel(values, suffix) {
   return (low === high ? low : low + "–" + high) + suffix;
 }
 
+// Flags a series when most day-to-day changes reverse direction (at least 6 of 8 for ten leads), the same rule
+// the MCP get_glonet_forecast tool uses. The standing note under "What the lines mean" covers every series.
 function alternatingLeadNote(values, suffix) {
   if (values.length < 4 || !values.every(Number.isFinite)) return "";
-  let prior = Math.sign(values[1] - values[0]);
-  if (!prior) return "";
-  for (let i = 2; i < values.length; i++) {
-    const change = Math.sign(values[i] - values[i - 1]);
-    if (change !== -prior) return "";
-    prior = change;
-  }
+  const steps = values.slice(1).map((value, i) => Math.sign(value - values[i]));
+  const reversals = steps.slice(1).filter((step, i) => step && steps[i] && step === -steps[i]).length;
+  if (reversals < values.length - 4) return "";
   const odd = values.filter((_, index) => index % 2 === 0);
   const even = values.filter((_, index) => index % 2 === 1);
-  return "The archived GLONET values alternate up and down. Odd lead days give " +
-    rangeLabel(odd, suffix) + " and even lead days give " + rangeLabel(even, suffix) + ".";
+  return "In this series the day-to-day change reverses direction " + reversals + " times out of a possible " + (values.length - 2) + ". " +
+    "Odd lead days give " + rangeLabel(odd, suffix) + " and even lead days give " + rangeLabel(even, suffix) +
+    ". The alternation is in the archived model output, so read single days with caution.";
 }
 
 function current() {
