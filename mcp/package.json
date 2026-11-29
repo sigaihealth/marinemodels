@@ -1,6 +1,6 @@
 {
   "name": "sigai-ocean-mcp",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "private": true,
   "description": "Model Context Protocol interface for SIG.AI Ocean",
   "engines": { "node": ">=22.12" },

@@ -1,7 +1,10 @@
-import {setEligibleContribution} from "./plankton-contribution.js";
+// Withdrawal of contributions made before November 29, 2026 (they keep their 28-day expiry).
+import "./plankton-contribution.js";
 
 import {samples, sampleHashes} from "./plankton-examples.mjs";
 
+// SIG.AI keeps an image a person sends (terms of November 29, 2026), so their own image needs their agreement.
+const CONSENT = "keep-train-evaluate-v2";
 const maxBytes = 2 * 1024 * 1024;
 const get = id => document.getElementById(id);
 const upload = get("crop");
@@ -10,6 +13,7 @@ const sourceOptIn = get("source-opt-in");
 const sourcePicker = get("source-id");
 const sourceNames = new Map(Array.from(sourcePicker.options).filter(o => o.value).map(o => [o.value, o.text]));
 const status = get("status");
+const consent = get("upload-consent");
 let downloadUrl;
 let currentRequest;
 
@@ -36,7 +40,6 @@ function reveal(element) {
 }
 
 function clearResult() {
-  setEligibleContribution(null);
   get("results").hidden = true;
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl = undefined;
@@ -55,9 +58,14 @@ function resetSource() {
   sourcePicker.value = "";
 }
 
+function runBlocked(image) {
+  return !image || (sourceOptIn.checked && !selectedSource(image)) || (Boolean(image.file) && !consent.checked);
+}
+
 function changed() {
   const image = selection();
   clearResult();
+  get("upload-consent-box").hidden = !image?.file;
   get("selected").textContent = image ? "Selected image · " + image.title : "Choose an image.";
   message(image ? "Ready to classify." : "Select an example or choose a PNG.");
   const eligible = Boolean(image?.file || image?.collection);
@@ -73,8 +81,9 @@ function changed() {
   reference.disabled = image === samples.pelgas;
   if (reference.disabled) reference.checked = false;
   const needsSource = sourceOptIn.checked && !selectedSource(image);
-  submit.disabled = !image || needsSource;
+  submit.disabled = runBlocked(image);
   if (needsSource) message("Choose the recorded source collection, or clear the source comparison.");
+  else if (image?.file && !consent.checked) message("To classify your own crop, agree to SIG.AI keeping it.");
 }
 
 function validatePng(buffer) {
@@ -117,6 +126,7 @@ async function readImage(image, signal) {
 }
 
 function responseError(statusCode) {
+  if (statusCode === 428) return "To classify your own crop, agree to SIG.AI keeping it.";
   if (statusCode === 429) return "The service has received too many requests. Please try again shortly.";
   if (statusCode === 413) return "The image exceeds the upload limit. Choose a PNG up to 2 MiB.";
   if ([400, 415, 422].includes(statusCode)) return "The classifier could not read this crop. Choose an opaque grayscale or RGB PNG.";
@@ -163,7 +173,7 @@ function publicResult(data, image, sha, size, useReference, source) {
   return {
     model: data.model, version: data.version, status: "provisional_model_suggestions",
     image: image.file ? image.title : image.id, input_sha256: sha, size_px: [size.width, size.height],
-    ...(image.file ? {} : {roi_id: image.roi || image.id,
+    ...(image.file ? {kept_by_sigai: data.retained === true} : {roi_id: image.roi || image.id,
                            source: image.source || "https://ifcb-data.oceanobservatories.org/data/" + image.id + ".png"}),
     ...(image.annotation ? {expert_annotation: image.annotation, image_provenance: new URL(image.provenance, document.baseURI).href} : {}),
     candidates, ...(useReference ? {reference: referenceResult(data.reference)} : {}),
@@ -238,7 +248,10 @@ function show(result) {
     get("source-result-score").textContent = comparison
       ? "The comparison returns an ordering. The scores above belong to the original 101-category model." : "";
   }
-  get("version").textContent = "Model version · " + result.version;
+  const kept = !Object.hasOwn(result, "kept_by_sigai") ? ""
+    : result.kept_by_sigai ? " · SIG.AI kept a copy of this image. To have it deleted, email ocean@sig.ai with its fingerprint (SHA-256) " + result.input_sha256 + "."
+      : " · This image was not kept.";
+  get("version").textContent = "Model version · " + result.version + kept;
   downloadUrl = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2) + "\n"], {type: "application/json"}));
   get("download").href = downloadUrl;
   get("results").hidden = false;
@@ -248,10 +261,13 @@ function show(result) {
 
 document.querySelectorAll('input[name="sample"]').forEach(input => input.addEventListener("change", () => {
   upload.value = "";
+  consent.checked = false;
   resetSource();
   changed();
 }));
+consent.addEventListener("change", changed);
 upload.addEventListener("change", () => {
+  consent.checked = false;
   resetSource();
   if (upload.files[0]) {
     document.querySelectorAll('input[name="sample"]').forEach(input => { input.checked = false; });
@@ -268,7 +284,7 @@ get("cancel").addEventListener("click", () => currentRequest?.abort());
 get("classify").addEventListener("submit", async event => {
   event.preventDefault();
   const image = selection();
-  if (currentRequest || !image) return;
+  if (currentRequest || !image || (image.file && !consent.checked)) return;
   const source = selectedSource(image);
   if (sourceOptIn.checked && !source) {
     changed();
@@ -301,8 +317,10 @@ get("classify").addEventListener("submit", async event => {
     if (useReference) params.set("context", "ifcb");
     if (source) params.set("source_candidate", source);
     const url = "/api/plankton/predict" + (params.size ? "?" + params.toString() : "");
+    const headers = {"Content-Type": "image/png", "Accept": "application/json"};
+    if (image.file) headers["X-Upload-Consent"] = CONSENT;
     const response = await fetch(url, {
-      method: "POST", headers: {"Content-Type": "image/png", "Accept": "application/json"},
+      method: "POST", headers,
       body: buffer, signal: controller.signal, cache: "no-store", credentials: "omit", redirect: "error"
     });
     if (!response.ok) {
@@ -315,7 +333,6 @@ get("classify").addEventListener("submit", async event => {
     if (!response.headers.get("Content-Type")?.includes("application/json")) throw new Error(responseError(503));
     const data = await response.json();
     show(publicResult(data, image, sha, size, useReference, source));
-    if (image.file && !knownKey) setEligibleContribution({buffer, sha});
   } catch (error) {
     if (controller.signal.aborted) {
       message(timedOut ? "The classifier timed out. Please try again." : "Run canceled.", timedOut);
@@ -327,7 +344,7 @@ get("classify").addEventListener("submit", async event => {
     clearTimeout(timeout);
     currentRequest = undefined;
     get("inputs").disabled = false;
-    submit.disabled = !selection() || (sourceOptIn.checked && !selectedSource(selection()));
+    submit.disabled = runBlocked(selection());
     get("cancel").hidden = true;
     submit.textContent = "Classify crop";
     get("run-progress").textContent = "";

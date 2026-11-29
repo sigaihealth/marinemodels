@@ -5,21 +5,32 @@ const {samples, sampleHashes} = require("../site/assets/plankton-examples.mjs");
 const origin = "https://ocean.sig.ai";
 const maxBytes = 2 * 1024 * 1024;
 const pngHeader = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+// SIG.AI keeps an image a person sends (terms of November 29, 2026); the service needs their agreement first.
+const consentVersion = "keep-train-evaluate-v2";
+const consentNeeded = "SIG.AI keeps an image sent for classification, with no expiry, and may use it to train and evaluate its " +
+  "classifiers (https://ocean.sig.ai/data-and-privacy.html#uploads). Ask the person who supplied it whether they agree, " +
+  "then set agree_to_storage to true. Public samples need no agreement.";
 const inputSchema = {
   sample: z.enum(Object.keys(samples)).optional().describe("Built-in crop: early and late are Pioneer IFCB, whoi is WHOI IFCB, pelgas is a ZooScan."),
   png_base64: z.string().min(1).max(4 * Math.ceil(maxBytes / 3)).optional()
-    .describe("Alternative to sample: one opaque grayscale or RGB PNG, at most 2 MiB, as plain padded base64.")
+    .describe("Alternative to sample: one opaque grayscale or RGB PNG, at most 2 MiB, as plain padded base64."),
+  agree_to_storage: z.boolean().optional()
+    .describe("Required as true with png_base64. Confirms that the person who supplied the image agrees that SIG.AI keeps it, " +
+      "with no expiry, and may use it to train and evaluate its classifiers (https://ocean.sig.ai/data-and-privacy.html#uploads). " +
+      "Ask them first. Not needed for a sample, which is never kept.")
 };
 const prediction = z.object({
   model: z.literal("SIG.AI Plankton Classifier"),
   version: z.string().min(1),
   score_type: z.literal("softmax"),
   candidates: z.array(z.object({label: z.string().min(1), score: z.number().min(0).max(1)})).length(3),
-  image_sha256: z.string()
+  image_sha256: z.string(),
+  retained: z.boolean().optional()
 });
 
-async function classify({sample, png_base64}, fetcher) {
+async function classify({sample, png_base64, agree_to_storage}, fetcher) {
   if (!!sample === !!png_base64) throw new Error("Choose exactly one input: sample or png_base64.");
+  if (png_base64 && agree_to_storage !== true) throw new Error(consentNeeded);
   const example = sample ? samples[sample] : null;
   let bytes;
   if (example) {
@@ -35,17 +46,23 @@ async function classify({sample, png_base64}, fetcher) {
   }
   const digest = createHash("sha256").update(bytes).digest("hex");
   if (example && digest !== sampleHashes[sample]) throw new Error("The published example failed its checksum.");
+  const headers = {"Content-Type": "image/png", Accept: "application/json"};
+  if (!example) headers["X-Upload-Consent"] = consentVersion;
   const response = await fetcher(origin + "/api/plankton/predict", {
-    method: "POST", headers: {"Content-Type": "image/png", Accept: "application/json"},
+    method: "POST", headers,
     body: bytes, redirect: "error", signal: AbortSignal.timeout(48000), cache: "no-store"
   });
+  if (response.status === 428) throw new Error(consentNeeded);
   if (response.status === 429) throw new Error("The classifier is busy or rate-limited. Retry after a minute.");
   if ([400, 413, 415, 422].includes(response.status)) throw new Error("The classifier could not use this crop. Supply an opaque grayscale or RGB PNG with visible detail.");
   if (!response.ok) throw new Error("The hosted classifier is temporarily unavailable.");
   const checked = prediction.safeParse(await response.json());
   if (!checked.success || checked.data.image_sha256 !== digest) throw new Error("The classifier returned an unverified prediction.");
+  const {retained, ...data} = checked.data;
   return {
-    ...checked.data, status: "unreviewed_model_prediction", mode: "shared_101_class",
+    ...data, status: "unreviewed_model_prediction", mode: "shared_101_class",
+    ...(example ? {} : {kept_by_sigai: retained === true,
+      deletion: "To have this image deleted, the person who supplied it can email ocean@sig.ai with its image_sha256."}),
     input: example ? {sample, roi: example.roi || example.id, instrument: sample === "pelgas" ? "ZooScan" : "IFCB",
       source: example.source || "https://ifcb-data.oceanobservatories.org/data/" + example.id + ".png"} : {kind: "caller-supplied PNG"},
     interpretation: "Ranked suggestions. Instrument and collection affect transfer. Expert review is needed for a biological identification.",

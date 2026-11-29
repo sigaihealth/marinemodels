@@ -84,6 +84,10 @@
         <label class="file-label" for="crop">Or choose your own microscope crop</label>
         <input id="crop" type="file" accept="image/png,.png" aria-describedby="crop-help">
         <p class="caption" id="crop-help">Use one opaque 8-bit grayscale or RGB PNG, up to 2 MiB and 4 megapixels.</p>
+        <div class="context-choice" id="upload-consent-box" hidden>
+          <label><input type="checkbox" id="upload-consent" autocomplete="off"> I agree that SIG.AI keeps this image, with no expiry, and may use it to train and evaluate its classifiers. I have the right to share it.</label>
+          <p class="caption">SIG.AI keeps the pixels without the file’s metadata. To have the image deleted, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> with the fingerprint shown in your result.</p>
+        </div>
         <div class="context-choice">
           <label><input type="checkbox" id="ifcb-context"> Add Northeast Shelf IFCB reference comparison</label>
           <p class="caption">Select this for an Imaging FlowCytobot crop from comparable Northeast U.S. Shelf sampling. The reference groups are copepod nauplii, <i>Coscinodiscus</i>, <i>Leptocylindrus</i> and <i>Phaeocystis</i>. The panel can recommend expert review.</p>
@@ -108,7 +112,7 @@
           </div>
         </div>
       </fieldset>
-      <p class="send-note"><strong>Classify crop</strong> sends this PNG to SIG.AI for in-memory processing. The service discards the image after classification. After you classify your own crop, you can separately choose to contribute it for research. <a href="data-and-privacy.html#uploads">How SIG.AI handles images</a></p>
+      <p class="send-note"><strong>Classify crop</strong> sends this PNG to SIG.AI’s server. SIG.AI keeps your own image after you agree above; built-in examples are not kept. <a href="data-and-privacy.html#uploads">How SIG.AI handles images</a></p>
       <p id="run-progress" role="status"></p>
       <button class="primary" type="submit" id="run" disabled>Classify crop</button>
       <button id="cancel" type="button" hidden>Cancel</button>
@@ -136,24 +140,13 @@
         </section>
         <p id="version" class="caption"></p>
         <a id="download" class="text-link" download="sigai-plankton-prediction.json">Download result as JSON</a>
-        <section id="contribution-choice" class="context-choice" aria-labelledby="contribution-title" hidden>
-          <h3 id="contribution-title">Contribute this crop</h3>
-          <p>This optional step sends the PNG again. SIG.AI strips the file metadata and keeps the image pixels. The contribution expires after 28 days and is removed at the next daily cleanup. You can withdraw it sooner. <a href="data-and-privacy.html#contributions">How SIG.AI uses contributions</a></p>
-          <label><input type="checkbox" id="contribution-consent" autocomplete="off"> I have the right to share this crop and allow SIG.AI to use its pixels to train and evaluate plankton classifiers.</label>
-          <button id="contribute" class="primary" type="button" disabled>Contribute this crop</button>
-        </section>
       </div>
-      <p id="contribution-status" role="status"></p>
-      <section id="contribution-receipts" class="receipt-panel" aria-labelledby="receipts-title" hidden>
-        <h3 id="receipts-title">Your withdrawal receipts</h3>
-        <p>Contributing asks your browser to save a private withdrawal receipt before the crop is sent. If your browser asked where to save it or blocked the download, use the button below. This page asks before you leave until you have downloaded each receipt with its button. Keep the file private: anyone with it can withdraw the contribution. The receipt ID shown here identifies the contribution if you need help, but it cannot withdraw it.</p>
-        <ul id="receipt-list"></ul>
-      </section>
     </section>
   </section>
   <section id="withdraw-contribution" class="wrap trial-method" aria-labelledby="withdraw-title">
-    <h2 id="withdraw-title">Withdraw a contribution</h2>
-    <p>Choose the private JSON receipt you saved when you contributed the crop. Selecting the file reads it in this browser. Selecting <strong>Withdraw contribution</strong> sends the receipt ID and its deletion key to SIG.AI to remove the stored contribution.</p>
+    <h2 id="withdraw-title">Withdraw an earlier contribution</h2>
+    <p>Contributions made before November 29, 2026 expire 28 days after they were sent. To remove yours sooner, choose the private JSON receipt you saved. Selecting the file reads it in this browser. Selecting <strong>Withdraw contribution</strong> sends the receipt ID and its deletion key to SIG.AI to remove the stored contribution.</p>
+    <p>SIG.AI keeps images classified since then until you ask. <a href="data-and-privacy.html#delete">How to have an image deleted</a></p>
     <form id="withdraw-form">
       <label class="file-label" for="withdraw-receipt">Withdrawal receipt (.json)</label>
       <input id="withdraw-receipt" type="file" accept=".json,application/json">

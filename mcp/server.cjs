@@ -69,7 +69,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.2.1"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.3.0"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   function tool(name, title, description, inputSchema, execute, openWorldHint = false) {
@@ -172,7 +172,7 @@ function createServer(fetcher = fetch) {
         reference: "https://oceandata.sci.gsfc.nasa.gov/files/atbd/atbd-obdaac-chlorophyll-a.pdf"};
     });
 
-  tool("classify_plankton", "Classify one plankton crop", "Send one public example or one permitted PNG to SIG.AI's hosted shared 101-class classifier. It processes the image in memory and returns three provisional candidates. The call does not contribute the image for training.",
+  tool("classify_plankton", "Classify one plankton crop", "Send one public example or one permitted PNG to SIG.AI's hosted shared 101-class classifier and get three provisional candidates. SIG.AI keeps a PNG you send, with no expiry, and may use it to train and evaluate its classifiers, so set agree_to_storage only after the person who supplied it agrees. Public examples are not kept.",
     classifier.inputSchema, args => classifier.classify(args, fetcher), true);
 
   const resourceURI = "ocean://workspace/datasets";
