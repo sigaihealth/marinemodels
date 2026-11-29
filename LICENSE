@@ -1,0 +1,30 @@
+SIG.AI Ocean Academic License
+
+Copyright (c) 2026 sig.ai inc.
+
+This license covers the code in this repository and the models, model weights
+and model parameters that sig.ai inc. publishes here or serves from
+https://ocean.sig.ai (together, "SIG.AI models and code"). Data, images, models
+and libraries from other organizations keep their own licenses, which are cited
+next to them.
+
+1. Academic use. You may use, copy and modify SIG.AI models and code for
+   academic research and teaching, free of charge, on these conditions:
+
+   a. Cite them and credit SIG.AI in any paper, thesis, presentation, dataset
+      or software that uses them or their outputs. CITATION.cff gives the
+      reference: sig.ai inc. (2026). SIG.AI Ocean models and code.
+      https://ocean.sig.ai
+
+   b. Keep this license and the copyright notice with any copy or modified
+      version you share, and share it only for academic use.
+
+2. Commercial use. Any other use, including use in or for a commercial
+   product or service, needs a separate written license from sig.ai inc.
+   To ask, email ocean@sig.ai.
+
+3. No warranty. SIG.AI models and code are provided "as is", without warranty
+   of any kind, express or implied, including merchantability, fitness for a
+   particular purpose and non-infringement. Their outputs are provisional
+   research results that need expert review. sig.ai inc. is not liable for any
+   claim, damages or other liability arising from their use.

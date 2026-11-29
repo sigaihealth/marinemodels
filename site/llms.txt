@@ -2,7 +2,7 @@
 
 > Research workspace for marine AI from SIG.AI: a catalog of tested ocean models, a source atlas of 640 marine datasets, models, benchmarks and data services, plankton image classifiers, archived ocean forecasts and storm studies at the Ocean Observatories Initiative Pioneer array.
 
-Classifier suggestions and forecasts on this site are provisional and meant for expert review. Images, data and models from other organizations keep their own licences, which are listed with each item.
+Classifier suggestions and forecasts on this site are provisional and meant for expert review. Images, data and models from other organizations keep their own licences, which are listed with each item. SIG.AI’s own models and code are free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai ([license](https://github.com/sigaihealth/marinemodels/blob/main/LICENSE), [how to cite](https://github.com/sigaihealth/marinemodels/blob/main/CITATION.cff)).
 
 ## Find data and models
 

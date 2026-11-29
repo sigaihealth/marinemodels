@@ -40,3 +40,7 @@ npm start
 The local endpoint is `http://127.0.0.1:8787/api/mcp`. Catalogs, science calculations, archived forecasts and Gianna observations use the repository's published data. The classifier calls the fixed SIG.AI prediction endpoint. Storm verification reads the public results branch on each call and includes the retrieved record's SHA-256. Deploy the hosted function with the site's existing staging command in the [repository guide](../README.md).
 
 For example, ask your agent to find the first February 1 Gianna sample, report its practical salinity and quality flag, and link its original IFCB bin. Or ask it to read July GLONET salinity beside GLO12 persistence at the central surface grid cell, report the interpretation note and cite the dated source arrays.
+
+## License
+
+The server code is free for academic research and teaching under the [SIG.AI Ocean Academic License](../LICENSE): cite it as in [CITATION.cff](../CITATION.cff) and credit SIG.AI. For commercial use, email ocean@sig.ai. Records and data that the tools return keep each source's own license, which the records name.

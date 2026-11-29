@@ -349,7 +349,7 @@
         <dt>Output</dt><dd>The three highest-ranked labels and their model scores from a 101-category classifier.</dd>
         <dt>Access type</dt><dd>Browser trial</dd>
         <dt>Availability</dt><dd>Anyone can try a sample or submit one crop through the browser. Authorized OOI users can also run a local installation.</dd>
-        <dt>License scope</dt><dd>Hosted inference access. SIG.AI manages the private model and serving software.</dd>
+        <dt>License scope</dt><dd>Hosted inference; SIG.AI keeps the model and serving software private. Free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai.</dd>
         <dt>Compute</dt><dd>The public trial uses SIG.AI server-side inference. The authorized OOI installation also runs on an NVIDIA L40S.</dd>
         <dt>Evaluation</dt><dd>Compare the same SHA-256-matched crops by expert-mapped ecological group; measure coverage, precision and recall against withheld human labels. Report model agreement separately.</dd>
         <dt>Notes</dt><dd>The 24-image Pioneer check tested reproducibility. Independent labels are needed to measure biological identification accuracy at that site.</dd>
@@ -447,7 +447,7 @@
         <dt>Output</dt><dd>Ten class distances and the nearest class centroid. A smaller standardized distance indicates a closer match.</dd>
         <dt>Access type</dt><dd>Published parameters</dd>
         <dt>Availability</dt><dd>Public fitted centroids, feature scales and browser inference. The repository includes a reproducible training script.</dd>
-        <dt>License scope</dt><dd>WHOI training images are CC BY 4.0. The project has not specified a separate license for the fitted baseline parameters.</dd>
+        <dt>License scope</dt><dd>Fitted parameters and code: free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai. WHOI training images are CC BY 4.0.</dd>
         <dt>Compute</dt><dd>The fitted JSON parameter file is about 9.4 kB. The browser computes the features and centroid distances on its CPU.</dd>
         <dt>Evaluation</dt><dd>On the ten-label WHOI pilot, 131/250 correct (52.4%), macro-F1 0.5068. Compare with MobileNetV3 on these same 250 crops from 211 held-out bins.</dd>
         <dt>Notes</dt><dd>Fit on 1,280 expert-labeled WHOI images. Native pixel dimensions are features, so rescaling inputs can change predictions. Independent Pioneer accuracy remains unmeasured.</dd>
@@ -461,7 +461,7 @@
         <dt>Output</dt><dd>Ten class scores and ranked candidates. The training notebook exports the fitted model, validation predictions and a personal ONNX file.</dd>
         <dt>Access type</dt><dd>Personal export / notebook</dd>
         <dt>Availability</dt><dd>The signed-in notebook runs the fitted model and exports a personal ONNX file. The public browser trial accepts the file and its SHA-256 and checks the hash before inference.</dd>
-        <dt>License scope</dt><dd>WHOI training images are CC BY 4.0. TorchVision&#x27;s code uses BSD-3-Clause; upstream ImageNet weights and the locally fitted head have separate scope. No separate redistribution license was identified for the fitted head.</dd>
+        <dt>License scope</dt><dd>Fitted head and export code: free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai. WHOI training images are CC BY 4.0; TorchVision&#x27;s code is BSD-3-Clause, and the upstream ImageNet weights have their own terms.</dd>
         <dt>Compute</dt><dd>Training and inference ran on the OOI NVIDIA L40S. An independent CPU fit reproduced its held-out accuracy and macro-F1. The personal ONNX export runs on the user’s device.</dd>
         <dt>Evaluation</dt><dd>OOI L40S: 221/250 correct (88.4%), macro-F1 0.88446 across 211 held-out bins. The exported ONNX model reproduced the PyTorch top label on all 250 crops. On this split, the majority-class baseline achieved 10% accuracy.</dd>
         <dt>Notes</dt><dd>1,280 training crops from 989 bins. Ten labels have equal representation in this pilot. Natural abundance and performance on independent Pioneer events require separate evaluation.</dd>
