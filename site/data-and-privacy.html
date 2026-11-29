@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092e34">
-  <meta name="description" content="What SIG.AI Ocean does with images you send to the plankton classifier, what stays on your device, and how to contact us.">
+  <meta name="description" content="What SIG.AI Ocean keeps when you send an image to its plankton classifiers, how to have an image deleted, and what stays on your device.">
   <title>Data and privacy · SIG.AI Ocean</title>
   <link rel="preload" href="assets/fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/ocean.css">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SIG.AI Ocean">
 <meta property="og:title" content="Data and privacy · SIG.AI Ocean">
-<meta property="og:description" content="What SIG.AI Ocean does with images you send to the plankton classifier, what stays on your device, and how to contact us.">
+<meta property="og:description" content="What SIG.AI Ocean keeps when you send an image to its plankton classifiers, how to have an image deleted, and what stays on your device.">
 <meta property="og:url" content="https://ocean.sig.ai/data-and-privacy.html">
 <meta property="og:image" content="https://ocean.sig.ai/assets/ocean-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Data and privacy · SIG.AI Ocean">
-<meta name="twitter:description" content="What SIG.AI Ocean does with images you send to the plankton classifier, what stays on your device, and how to contact us.">
+<meta name="twitter:description" content="What SIG.AI Ocean keeps when you send an image to its plankton classifiers, how to have an image deleted, and what stays on your device.">
 <meta name="twitter:image" content="https://ocean.sig.ai/assets/ocean-share.jpg">
 <meta name="twitter:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
 <!-- ocean-sharing:end -->
@@ -49,8 +49,8 @@
 <div class="cover"><section class="hub-hero wrap"><div>
   <p class="eyebrow station">Data and privacy</p>
   <h1>What happens to <br>your data.</h1>
-  <p class="standfirst">Classifying a crop and contributing it to research are separate choices. You can use the hosted classifier and download its predictions without adding your image to a research collection.</p>
-  <p class="privacy-updated">Updated November 29, 2026 (UTC).</p>
+  <p class="standfirst">SIG.AI keeps the images you send to its hosted classifiers and may use them to train and evaluate its models. You agree before you send your own image, and you can ask us to delete it.</p>
+  <p class="privacy-updated">Updated November 29, 2026 (UTC). These terms apply to images sent from that date.</p>
 </div></section></div>
 
 <section class="wrap hub-section" aria-labelledby="where">
@@ -60,7 +60,7 @@
       <caption>How each tool handles the files and values you select</caption>
       <thead><tr><th scope="col">Tool</th><th scope="col">Where it runs</th><th scope="col">What happens to your input</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><a href="sigai-plankton.html">SIG.AI Plankton Classifier</a></th><td>SIG.AI’s hosted service</td><td>Classifying sends the original PNG and your selected model options to the server. It processes the crop in memory. A separate contribution action lets you save a crop for research.</td></tr>
+        <tr><th scope="row"><a href="sigai-plankton.html">SIG.AI Plankton Classifier</a> and <a href="ifcb-classifier.html#try">SIG.AI IFCB Classifier</a></th><td>SIG.AI’s hosted service</td><td>Classifying sends the PNG and any options you select to the server. If you send your own image, SIG.AI keeps a copy with no expiry, after you agree. Built-in examples are not kept.</td></tr>
         <tr><th scope="row"><a href="try-plankton.html">WHOI Northeast Shelf classifier</a></th><td>Your browser</td><td>Your crop stays on your device. When you run the classifier, your browser requests the model weights from Hugging Face.</td></tr>
         <tr><th scope="row"><a href="try-trained-plankton.html">Morphology baseline</a> and <a href="try-mobilenet.html">MobileNet export</a></th><td>Your browser</td><td>Your image and any model file you open are used on your device.</td></tr>
         <tr><th scope="row"><a href="plankscope.html">PlankScope comparison</a></th><td>Your browser</td><td>The selected CSV files are compared locally.</td></tr>
@@ -72,31 +72,40 @@
 </section>
 
 <section class="wrap hub-section hub-split privacy-split" aria-labelledby="uploads">
-  <div><h2 id="uploads">Classifying a crop</h2></div>
+  <div><h2 id="uploads">Classifying and <br>keeping your image</h2></div>
   <div class="privacy-body">
-    <p>Choosing a file displays its name in your browser. Selecting <strong>Classify crop</strong> sends the PNG bytes, including any embedded metadata, to the SIG.AI service on Vercel. Use a microscope crop you have permission to process and remove personal or sensitive information before sending it.</p>
-    <p>The application returns predictions without saving the submitted crop or its prediction results. This applies to your own PNGs and the built-in examples. The optional reference and collection settings change how the model ranks the image. A recommendation for expert review appears in your result; you choose whether to share it with an expert.</p>
-    <p>A connected research agent can choose a public example or send a PNG you provide to the same in-memory classifier. The agent tool returns predictions and the image fingerprint. Training contributions require a separate action on this site. Your agent provider may retain its own copy of tool inputs or results under its policies.</p>
-    <p>Downloading the prediction JSON saves a copy on your device. It includes an image fingerprint and, for your own upload, the file name. Review it before sharing.</p>
+    <p>Choosing a file displays its name in your browser. Selecting <strong>Classify</strong> sends the PNG bytes, including any embedded metadata, to SIG.AI’s service on Vercel. Send only microscope images you have the right to share. Do not send images of people, or images that contain personal or sensitive information.</p>
+    <p><strong>Your agreement.</strong> Before you classify your own image, you agree that SIG.AI keeps it and may use it to train and evaluate its classifiers, including future versions. Without that agreement, the service declines your image. You can still classify the built-in examples, and the browser-based trials keep your images on your device.</p>
+    <p><strong>What we keep.</strong> The service keeps the image pixels, re-encoded without the file’s metadata. It names the copy by the image fingerprint: the SHA-256 of the file you sent, which appears with your result. It does not keep the file name, your IP address or the prediction. Built-in examples are SIG.AI’s own images and are not kept.</p>
+    <p><strong>How long.</strong> There is no expiry. We keep the image until you ask us to delete it.</p>
+    <p><strong>Who has access.</strong> SIG.AI restricts the collection to authorized project personnel who work on its classifiers or administer its storage. Vercel hosts it in a private Blob store in the Washington, D.C., United States region (iad1). Kept images have no public download link.</p>
+    <p><strong>Research agents.</strong> A connected research agent can classify a public example without any agreement. To send your own image, the agent must confirm that you agree to these terms. Your agent provider may keep its own copy of tool inputs or results under its policies.</p>
+    <p>Downloading the prediction JSON saves a copy on your device. It includes the image fingerprint and, for your own upload, the file name. Review it before sharing.</p>
+  </div>
+</section>
+
+<section class="wrap hub-section hub-split privacy-split" aria-labelledby="delete">
+  <div><h2 id="delete">Deleting an image <br>you sent</h2></div>
+  <div class="privacy-body">
+    <p>Email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> with the image fingerprint (SHA-256) shown with your result and in the prediction download. If you no longer have it, attach the original file and we will find the match. We will delete the kept copy and confirm by email.</p>
+    <p>Deletion cannot undo training or evaluation completed before it. Copies you download to your own device are under your control.</p>
   </div>
 </section>
 
 <section class="wrap hub-section hub-split privacy-split" aria-labelledby="contributions">
-  <div><h2 id="contributions">Contributing an image <br>for research</h2></div>
+  <div><h2 id="contributions">Contributions made <br>before November 29, 2026</h2></div>
   <div class="privacy-body">
-    <p>After classifying your own image, you can separately give SIG.AI permission to store its pixels and use them to train and evaluate plankton classifiers. Contribute only if you hold the rights or have permission for both uses. Research contributions began with this release on November 26, 2026 (UTC). Built-in examples are excluded.</p>
-    <p><strong>What is stored.</strong> The contribution service re-encodes the image to discard the original PNG metadata. It saves the resulting crop with a receipt identifier, the consent version and timing information for expiry. The contribution record excludes the uploaded file name, IP address and classifier predictions.</p>
-    <p><strong>Who has access.</strong> SIG.AI restricts the research collection to authorized project personnel working on the classifier or administering its storage. Vercel hosts it in a private Blob store in the Washington, D.C., United States region (iad1). Individual contributions have no public download link.</p>
-    <p><strong>Retention.</strong> A contribution expires 28 days after submission. A daily cleanup removes expired records. You can remove yours sooner using its receipt. If our storage service is temporarily unavailable, expiry or withdrawal may be delayed; email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> and we will remove the contribution as soon as storage is available again.</p>
+    <p>From November 26 to 29, 2026, the classifier page offered a separate, optional step to contribute a crop for training and evaluation. Those contributions keep the terms they were given under. Each expires 28 days after it was sent, and a daily cleanup removes it.</p>
+    <p><strong>What was stored.</strong> The crop’s pixels without the original PNG metadata, with a receipt identifier, the consent version and the time it was sent. Not the file name, IP address or predictions. They are stored in the same private Blob store.</p>
   </div>
 </section>
 
 <section class="wrap hub-section hub-split privacy-split" aria-labelledby="withdraw">
-  <div><h2 id="withdraw">Withdrawing a contribution</h2></div>
+  <div><h2 id="withdraw">Withdrawing an earlier <br>contribution</h2></div>
   <div class="privacy-body">
-    <p>Download the private receipt when you contribute. To delete the stored crop, open the <a href="sigai-plankton.html#withdraw-contribution">withdrawal section of the classifier</a>, select the receipt and confirm removal. Anyone with the receipt can remove that contribution. Keep it private.</p>
-    <p>The receipt contains a deletion token. The image fingerprint in an ordinary prediction download identifies the input but does not authorize deletion. If you lose the receipt, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> with the receipt ID shown on the classifier page, or resend the original crop. We will compare its pixels with stored contributions and remove any match. Every contribution is removed automatically 28 days after submission in any case. Keep the secret token out of email and public issues.</p>
-    <p>Withdrawal deletes the crop stored under that receipt. To prevent an interrupted upload from restoring it, the service temporarily keeps a marker containing only the receipt identifier. The daily cleanup removes markers at least one day old, normally within two days of withdrawal. It cannot undo training or evaluation that was completed before withdrawal. Copies you download to your own device are under your control.</p>
+    <p>To delete an earlier contribution before it expires, open the <a href="sigai-plankton.html#withdraw-contribution">withdrawal section of the classifier</a>, select the receipt you downloaded and confirm removal. Anyone with the receipt can remove that contribution. Keep it private.</p>
+    <p>If you lost the receipt, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> with the receipt ID shown on the classifier page, or attach the original crop. We will remove any match. Keep the secret deletion token out of email and public issues.</p>
+    <p>To stop an interrupted upload from restoring a withdrawn contribution, the service briefly keeps a marker containing only the receipt identifier. The daily cleanup removes it, normally within two days. Withdrawal cannot undo training or evaluation completed before it.</p>
   </div>
 </section>
 
@@ -120,8 +129,8 @@
 <section class="wrap hub-section hub-split privacy-split" aria-labelledby="contact">
   <div><h2 id="contact">Contact SIG.AI Ocean</h2></div>
   <div class="privacy-body">
-    <p>For a contribution or privacy question, a correction or a licensing concern, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>. To report a security issue privately, use the same address with “Security” in the subject line.</p>
-    <p>SIG.AI Ocean is operated by sig.ai inc. This page describes how SIG.AI Ocean (ocean.sig.ai) handles data and research contributions, and it governs where it differs from the company-wide <a href="https://sig.ai/privacy">privacy policy</a>. Data, models and text on this site carry the licenses shown with them, and the MCP server, llms.txt and JSON downloads are offered for automated access under those licenses.</p>
+    <p>To delete an image, or for a privacy question, a correction or a licensing concern, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>. To report a security issue privately, use the same address with “Security” in the subject line.</p>
+    <p>SIG.AI Ocean is operated by sig.ai inc. This page describes how SIG.AI Ocean (ocean.sig.ai) handles data and the images people send, and it governs where it differs from the company-wide <a href="https://sig.ai/privacy">privacy policy</a>. Data, models and text on this site carry the licenses shown with them, and the MCP server, llms.txt and JSON downloads are offered for automated access under those licenses.</p>
   </div>
 </section>
 </main>

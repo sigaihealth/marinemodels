@@ -10,7 +10,7 @@ Classifier suggestions and forecasts on this site are provisional and meant for 
 - [Source atlas data (JSON)](https://ocean.sig.ai/assets/ocean-sources.json): the same records as one JSON array, with fields name, kind, lane_name, other_lane_slugs (for entries also listed under other lanes), operator, country_or_region, description, license, licence_group, registration, sign_up (none, account, restricted or unknown), access_method, access_url, example_access, source_url and check.
 - [Model workspace](https://ocean.sig.ai/model-catalog.html): ocean models tested in depth, grouped by task, with inputs, outputs, licences, compute needs and evaluation protocols.
 - [Model workspace data (JSON)](https://ocean.sig.ai/assets/model-catalog.json): the model workspace records.
-- [SIG.AI IFCB Classifier](https://ocean.sig.ai/ifcb-classifier.html): model card and test results for SIG.AI's 134-class Imaging FlowCytobot classifier. The weights are not public; researchers can request them from ocean@sig.ai.
+- [SIG.AI IFCB Classifier](https://ocean.sig.ai/ifcb-classifier.html): a hosted trial, model card and test results for SIG.AI's 134-class Imaging FlowCytobot classifier. The weights are not public; researchers can request them from ocean@sig.ai.
 
 ## Use the tools
 
@@ -24,7 +24,7 @@ Classifier suggestions and forecasts on this site are provisional and meant for 
 
 - [World model](https://ocean.sig.ai/world-model.html): forecasting the water column at the Pioneer array.
 - [Field studies](https://ocean.sig.ai/field-studies.html): storm studies and underwater transect reviews.
-- [Data and privacy](https://ocean.sig.ai/data-and-privacy.html): what happens to images sent to the classifier.
+- [Data and privacy](https://ocean.sig.ai/data-and-privacy.html): SIG.AI keeps images people send to its hosted classifiers, with their agreement, to train and evaluate its models; how to have one deleted.
 
 ## Optional
 

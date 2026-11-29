@@ -1,12 +1,19 @@
 # SIG.AI Plankton Classifier
 
-Researchers can choose a sample or submit a single opaque grayscale or RGB PNG crop. SIG.AI processes the original pixels on its server and returns three candidates from 101 categories. Scores rank the categories for that image. An ordinary classification processes the PNG in memory. After classifying their own image, researchers can separately opt in to contribute the crop for training and evaluation. The contribution service stores the re-encoded pixels privately and returns a withdrawal receipt. Contributions expire after 28 days and the daily cleanup removes expired records. [Contribution and withdrawal details](https://ocean.sig.ai/data-and-privacy.html#contributions). [Open the browser trial](https://ocean.sig.ai/sigai-plankton.html)
+Researchers can choose a sample or submit a single opaque grayscale or RGB PNG crop. SIG.AI processes the original pixels on its server and returns three candidates from 101 categories. Scores rank the categories for that image. Since November 29, 2026, SIG.AI keeps each image a person classifies, after they agree, with no expiry, to train and evaluate its classifiers. Built-in examples are not kept. [How SIG.AI handles images](https://ocean.sig.ai/data-and-privacy.html#uploads). [Open the browser trial](https://ocean.sig.ai/sigai-plankton.html)
 
-## Research contributions
+## Kept images and earlier contributions
 
-Selecting Classify crop never adds an image to the research collection. An explicit, separate contribution sends the PNG for metadata stripping and private storage. A researcher can download a withdrawal receipt and use it on the classifier page to remove the stored crop. A prediction JSON or image checksum is not a withdrawal receipt.
+Classifying your own image requires agreeing that SIG.AI keeps it. The service keeps the pixels, re-encoded without the file's metadata, under the SHA-256 of the file sent. It does not keep the file name, IP address or prediction. A person can have an image deleted by emailing ocean@sig.ai with that fingerprint.
 
-The collection supports future training and evaluation, within what the [privacy page](https://ocean.sig.ai/data-and-privacy.html#contributions) tells contributors. The page says the collection is held in a private Blob store in Vercel's iad1 region, reachable only by authorized project personnel, and that withdrawal deletes the stored crop. So read contributions from that store at the start of each training or evaluation run and use only the crops still present: a missing crop has expired or been withdrawn. Do not keep copies after the run or on other storage, such as the OOI JupyterHub, because the page does not mention them. If lasting working copies become necessary, the page has to say where they are held and when withdrawal reaches them before any are kept. Never put contributions in public datasets or issues.
+Contributions made through the earlier opt-in step, from November 26 to 29, 2026, keep their terms. They expire 28 days after they were sent, the daily cleanup removes them, and a receipt withdraws them sooner.
+
+The collection supports training and evaluation within what the [privacy page](https://ocean.sig.ai/data-and-privacy.html#uploads) says:
+- the images are held in a private Blob store in Vercel's iad1 region;
+- only authorized project personnel can reach them;
+- deletion removes the kept copy.
+
+So read images from that store at the start of each training or evaluation run, and use only those still present. Do not keep copies after the run or on other storage, such as the OOI JupyterHub, because the page does not mention them. If lasting working copies become necessary, the page must first say where they are held and how deletion reaches them. Never put kept images in public datasets or issues.
 
 ## Optional IFCB reference check
 

@@ -4,7 +4,7 @@ Version 3.0.0, 29 November 2026. [Model card on ocean.sig.ai](https://ocean.sig.
 
 The SIG.AI IFCB Classifier identifies single Imaging FlowCytobot (IFCB) images. It names phytoplankton and microzooplankton at genus level where it can, and otherwise a higher group, detritus or an imaging artifact. Version 3 has 134 classes.
 
-**Access.** The weights are not public. Researchers can request the current model by email to [ocean@sig.ai](mailto:ocean@sig.ai). Please give your name, institution and intended use. Academic use is free with citation and credit to SIG.AI. Commercial use needs an agreement with SIG.AI. See the [license](../LICENSE) and [how to cite](../CITATION.cff).
+**Access.** Anyone can classify an image with the [hosted trial](https://ocean.sig.ai/ifcb-classifier.html#try), which runs on SIG.AI's server. SIG.AI keeps images people send to the trial, with their agreement ([data and privacy](https://ocean.sig.ai/data-and-privacy.html#uploads)). The weights are not public. Researchers can request the current model by email to [ocean@sig.ai](mailto:ocean@sig.ai). Please give your name, institution and intended use. Academic use is free with citation and credit to SIG.AI. Commercial use needs an agreement with SIG.AI. See the [license](../LICENSE) and [how to cite](../CITATION.cff).
 
 ## Summary
 

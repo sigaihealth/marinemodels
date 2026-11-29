@@ -15,7 +15,7 @@ const example = readFileSync(require.resolve("../site/assets/whoi-coscinodiscus-
 const upstream = [];
 const state = {model_sha256: "a".repeat(64), ctd_through: "2026-11-25T04:00:00Z", storms: [{paired: 20}], study_complete: false};
 async function fixtureFetch(url, opts) {
-  upstream.push({url, method: opts.method || "GET"});
+  upstream.push({url, method: opts.method || "GET", consent: opts.headers?.["X-Upload-Consent"]});
   if (url === "https://ocean.sig.ai/assets/whoi-coscinodiscus-reference.png") return new Response(example);
   if (url === "https://ocean.sig.ai/api/plankton/predict") {
     assert.deepEqual(Buffer.from(opts.body), example);
@@ -23,7 +23,7 @@ async function fixtureFetch(url, opts) {
     assert.equal(opts.headers["Content-Type"], "image/png");
     return Response.json({model: "SIG.AI Plankton Classifier", version: "fixture", score_type: "softmax",
       image_sha256: sampleHashes.whoi, candidates: [{label: "one", score: 0.6}, {label: "two", score: 0.3}, {label: "three", score: 0.1}],
-      extra_private_field: "must not be returned"});
+      retained: Boolean(opts.headers["X-Upload-Consent"]), extra_private_field: "must not be returned"});
   }
   if (url === "https://raw.githubusercontent.com/sigaihealth/marinemodels/pioneer-storm-scores/state.json") return Response.json(state);
   throw new Error("Unexpected upstream route");
@@ -107,8 +107,15 @@ test("OC3M covers valid reflectance, ties and the strict ratio boundary", async 
 test("single PNG inference uses only the prediction service and never echoes image bytes", async () => {
   const before = upstream.length;
   const sample = await call("classify_plankton", {sample: "whoi"});
-  const own = await call("classify_plankton", {png_base64: example.toString("base64")});
+  const own = await call("classify_plankton", {png_base64: example.toString("base64"), agree_to_storage: true});
   assert.equal(sample.image_sha256, sampleHashes.whoi);
+  // A sample is never kept and needs no agreement; a caller's own PNG is sent only with the person's agreement.
+  assert.deepEqual(upstream.slice(before).filter(r => r.url.endsWith("/predict")).map(r => r.consent),
+    [undefined, "keep-train-evaluate-v2"]);
+  assert.equal(sample.kept_by_sigai, undefined);
+  assert.equal(own.kept_by_sigai, true);
+  assert.match(own.deletion, /ocean@sig\.ai/);
+  assert.equal(own.retained, undefined);
   assert.equal(sample.input.roi, samples.whoi.roi);
   assert.deepEqual(sample.candidates, own.candidates);
   assert.equal(own.extra_private_field, undefined);
@@ -116,7 +123,8 @@ test("single PNG inference uses only the prediction service and never echoes ima
   assert.deepEqual(upstream.slice(before).map(r => r.url), [
     "https://ocean.sig.ai/assets/whoi-coscinodiscus-reference.png",
     "https://ocean.sig.ai/api/plankton/predict", "https://ocean.sig.ai/api/plankton/predict"]);
-  for (const args of [{}, {sample: "whoi", png_base64: "eA=="}, {png_base64: "eA=="}, {url: "https://example.org/crop.png"}]) {
+  for (const args of [{}, {sample: "whoi", png_base64: "eA=="}, {png_base64: "eA=="}, {url: "https://example.org/crop.png"},
+    {png_base64: example.toString("base64")}, {png_base64: example.toString("base64"), agree_to_storage: false}]) {
     assert.equal((await client.callTool({name: "classify_plankton", arguments: args})).isError, true);
   }
   assert.equal(upstream.length, before + 3);
