@@ -362,7 +362,7 @@
         <dt>Input</dt><dd>One grayscale IFCB region of interest, centered at its own pixel scale on a 192×192 canvas filled with its median border gray. Larger cells are scaled down to fit.</dd>
         <dt>Output</dt><dd>Probabilities for 134 classes: mostly WoRMS genera, plus higher groups, detritus and imaging artifacts.</dd>
         <dt>Access type</dt><dd>Browser trial</dd>
-        <dt>Availability</dt><dd>Anyone can classify a sample or their own image through the browser; inference runs on SIG.AI&#x27;s server. The weights are not public. Researchers can request the current model from ocean@sig.ai.</dd>
+        <dt>Availability</dt><dd>Anyone can classify a sample or their own image through the browser, and research agents can use the MCP server&#x27;s classify_ifcb tool; inference runs on SIG.AI&#x27;s server. The weights are not public. Researchers can request the current model from ocean@sig.ai.</dd>
         <dt>License scope</dt><dd>Free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai. Training images come from 108 IFCB collections, each with its own terms.</dd>
         <dt>Compute</dt><dd>EfficientNet-B0 with 4.18 million parameters; the ONNX file is 16.7 MB. Trained for 3 hours on the OOI NVIDIA L40S. The public trial runs on SIG.AI&#x27;s server.</dd>
         <dt>Evaluation</dt><dd>On 111,705 new samples from its training collections: accuracy 0.948, macro-F1 0.945. Version 2 scored 0.695 on four collection groups it had not seen. On the 54 classes both models name, version 2 scored 0.748 and WHOI v2.4 0.680.</dd>

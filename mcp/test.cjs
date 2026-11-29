@@ -25,6 +25,16 @@ async function fixtureFetch(url, opts) {
       image_sha256: sampleHashes.whoi, candidates: [{label: "one", score: 0.6}, {label: "two", score: 0.3}, {label: "three", score: 0.1}],
       retained: Boolean(opts.headers["X-Upload-Consent"]), extra_private_field: "must not be returned"});
   }
+  if (url === "https://ocean.sig.ai/api/plankton/ifcb") {
+    assert.deepEqual(Buffer.from(opts.body), example);
+    assert.equal(opts.method, "POST");
+    assert.equal(opts.headers["Content-Type"], "image/png");
+    return Response.json({model: "SIG.AI IFCB Classifier", version: "3.0.0", score_type: "softmax", image_sha256: sampleHashes.whoi,
+      candidates: [{label: "Coscinodiscus", score: 0.93}, {label: "Guinardia", score: 0.002}, {label: "Thalassiosira", score: 0.0018},
+        {label: "Prorocentrum", score: 0.0017}, {label: "Tripos", score: 0.001}],
+      merged_labels: {Tripos: ["Tripos", "Ceratium"], Cylindrotheca: ["Cylindrotheca", "Ceratoneis"]},
+      retained: Boolean(opts.headers["X-Upload-Consent"]), extra_private_field: "must not be returned"});
+  }
   if (url === "https://raw.githubusercontent.com/sigaihealth/marinemodels/pioneer-storm-scores/state.json") return Response.json(state);
   throw new Error("Unexpected upstream route");
 }
@@ -50,7 +60,7 @@ async function call(name, args = {}) {
 
 test("MCP handshake, tool discovery, dataset directory and source links", async () => {
   const {tools} = await client.listTools();
-  assert.equal(tools.length, 8);
+  assert.equal(tools.length, 9);
   const {resources} = await client.listResources();
   const data = JSON.parse((await client.readResource({uri: resources[0].uri})).contents[0].text);
   assert.deepEqual(data, (await call("list_datasets")).datasets);
@@ -128,6 +138,34 @@ test("single PNG inference uses only the prediction service and never echoes ima
     assert.equal((await client.callTool({name: "classify_plankton", arguments: args})).isError, true);
   }
   assert.equal(upstream.length, before + 3);
+});
+
+test("IFCB inference uses only the v3 service, needs agreement for a caller's PNG and returns five candidates", async () => {
+  const before = upstream.length;
+  const sample = await call("classify_ifcb", {sample: "whoi"});
+  const own = await call("classify_ifcb", {png_base64: example.toString("base64"), agree_to_storage: true});
+  assert.equal(sample.model, "SIG.AI IFCB Classifier");
+  assert.equal(sample.mode, "ifcb_134_class");
+  assert.equal(sample.candidates.length, 5);
+  assert.deepEqual(sample.merged_labels.Tripos, ["Tripos", "Ceratium"]);
+  assert.equal(sample.input.instrument, "IFCB");
+  assert.equal(sample.kept_by_sigai, undefined);
+  assert.equal(own.kept_by_sigai, true);
+  assert.equal(own.extra_private_field, undefined);
+  assert.ok(!JSON.stringify(own).includes(example.toString("base64")));
+  assert.deepEqual(upstream.slice(before).map(r => [r.url, r.consent]), [
+    ["https://ocean.sig.ai/assets/whoi-coscinodiscus-reference.png", undefined],
+    ["https://ocean.sig.ai/api/plankton/ifcb", undefined],
+    ["https://ocean.sig.ai/api/plankton/ifcb", "keep-train-evaluate-v2"]]);
+  // The ZooScan sample is not an IFCB image; a caller's PNG needs the person's agreement.
+  for (const args of [{sample: "pelgas"}, {png_base64: example.toString("base64")}, {sample: "whoi", png_base64: "eA=="}, {}]) {
+    assert.equal((await client.callTool({name: "classify_ifcb", arguments: args})).isError, true);
+  }
+  assert.equal(upstream.length, before + 3);
+  const {tools} = await client.listTools();
+  for (const name of ["classify_plankton", "classify_ifcb"]) {
+    assert.equal(tools.find(t => t.name === name).annotations.readOnlyHint, false, name + " keeps images, so it is not read-only");
+  }
 });
 
 test("HTTP endpoint rejects unsupported methods and unrelated browser origins", async () => {
