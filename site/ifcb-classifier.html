@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092e34">
+  <meta name="description" content="Model card and test results for the SIG.AI IFCB Classifier, a 134-class Imaging FlowCytobot plankton classifier. Researchers can request the model from SIG.AI.">
+  <title>SIG.AI IFCB Classifier · SIG.AI Ocean</title>
+  <link rel="stylesheet" href="assets/ocean.css">
+  <link rel="stylesheet" href="assets/ifcb-classifier.css">
+<link rel="stylesheet" href="assets/navigation.css">
+<!-- ocean-sharing:start -->
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="canonical" href="https://ocean.sig.ai/ifcb-classifier.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SIG.AI Ocean">
+<meta property="og:title" content="SIG.AI IFCB Classifier · SIG.AI Ocean">
+<meta property="og:description" content="Model card and test results for the SIG.AI IFCB Classifier, a 134-class Imaging FlowCytobot plankton classifier. Researchers can request the model from SIG.AI.">
+<meta property="og:url" content="https://ocean.sig.ai/ifcb-classifier.html">
+<meta property="og:image" content="https://ocean.sig.ai/assets/ocean-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SIG.AI IFCB Classifier · SIG.AI Ocean">
+<meta name="twitter:description" content="Model card and test results for the SIG.AI IFCB Classifier, a 134-class Imaging FlowCytobot plankton classifier. Researchers can request the model from SIG.AI.">
+<meta name="twitter:image" content="https://ocean.sig.ai/assets/ocean-share.jpg">
+<meta name="twitter:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
+<!-- ocean-sharing:end -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="masthead"><!-- ocean-nav:start -->
+<div class="ocean-header"><div class="ocean-bar">
+  <a class="ocean-brand" href="./" aria-label="SIG.AI Ocean home">SIG.AI<span>Ocean</span></a>
+  <nav aria-label="Main navigation">
+    <a href="world-model.html">World model</a>
+    <a href="model-catalog.html">Model workspace</a>
+    <a href="plankton-lab.html" aria-current="location">Plankton lab</a>
+    <a href="field-studies.html">Field studies</a>
+    <a href="collaborate.html">Contribute</a>
+  </nav>
+</div></div>
+<div class="ocean-context"><div class="ocean-bar">
+  <nav aria-label="Breadcrumb"><a href="plankton-lab.html">Plankton lab</a> <span class="ocean-separator" aria-hidden="true">/</span> <span class="ocean-current" aria-current="page">SIG.AI IFCB Classifier</span></nav>
+</div></div>
+<!-- ocean-nav:end --></div>
+<main id="main">
+  <div class="cover"><div class="wrap card-intro">
+    <p class="eyebrow station">Imaging FlowCytobot · 134 classes · version 3</p>
+    <h1>SIG.AI IFCB Classifier</h1>
+    <p class="standfirst">A classifier for single Imaging FlowCytobot images, trained on 965,396 expert-labeled images from 108 collections. On new samples from those collections, it chose the expert’s class 94.8% of the time. Researchers can request the model.</p>
+    <div class="card-actions"><a class="primary" href="mailto:ocean@sig.ai?subject=SIG.AI%20IFCB%20Classifier%20access%20request">Request the model</a><a class="text-link" href="#results">See the results</a></div>
+  </div></div>
+
+  <section class="wrap card-section" aria-labelledby="access-title">
+    <h2 id="access-title">Access</h2>
+    <p>The model is not public. To request it, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> with your name, institution and intended use. We share the current version as an ONNX file (16.7 MB, input normalization included), with the PyTorch checkpoint, the class list and a release record with SHA-256 checksums.</p>
+    <p>Academic use is free if you cite the model and credit SIG.AI. Commercial use needs an agreement with SIG.AI. The training images come from public collections, and each keeps its own terms.</p>
+  </section>
+
+  <section class="wrap card-section" aria-labelledby="card-title">
+    <h2 id="card-title">Model card</h2>
+    <dl class="card-facts">
+      <div><dt>Version</dt><dd>3.0.0, November 29, 2026</dd></div>
+      <div><dt>Task</dt><dd>Identify a single IFCB image. Phytoplankton and microzooplankton are named at genus level where possible, otherwise as a higher group. Detritus and imaging artifacts have their own classes.</dd></div>
+      <div><dt>Architecture</dt><dd>EfficientNet-B0 fine-tuned from ImageNet weights, with 4.18 million parameters.</dd></div>
+      <div><dt>Input</dt><dd>One grayscale region of interest, centered on a 192 × 192 canvas filled with the median gray of its border. Smaller cells keep their pixel scale, because size distinguishes many taxa. Larger cells are scaled down to fit.</dd></div>
+      <div><dt>Output</dt><dd>Probabilities for 134 classes.</dd></div>
+      <div><dt>Training data</dt><dd>965,396 images, at most 20,000 per class, from 108 IFCB collections. These include 100 EcoTaxa projects, WHOI’s Northeast Shelf 2022 training set, SYKE, DAPlankton, MedPlanktonSet, the SMHI and Northern Red Sea libraries and two compilations. Labels were matched to WoRMS genera.</dd></div>
+      <div><dt>Training</dt><dd>3 hours and 240,811 steps on one NVIDIA L40S. We kept the checkpoint with the best validation macro-F1 (0.933).</dd></div>
+      <div><dt>Intended use</dt><dd>Research. Suggest classes for expert review. Check results against labeled images from your own instrument before counting cells.</dd></div>
+      <div><dt>License</dt><dd>SIG.AI Ocean Academic License. <a href="https://github.com/sigaihealth/marinemodels/blob/main/LICENSE">License</a> · <a href="https://github.com/sigaihealth/marinemodels/blob/main/CITATION.cff">How to cite</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap card-section" id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Results</h2>
+    <p>The test images are new samples from the collections the model trained on. Version 3 has not been tested on a collection it has never seen. Version 2 was trained with four collection groups held out, so its results on those groups are the best estimate for a new collection.</p>
+    <div class="card-tables">
+      <div>
+        <table>
+          <caption>Version 3 on 111,705 test images</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Score</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Accuracy</th><td>0.948</td></tr>
+            <tr><th scope="row">Top-5 accuracy</th><td>0.997</td></tr>
+            <tr><th scope="row">Macro-F1</th><td>0.945</td></tr>
+          </tbody>
+        </table>
+        <p>Test images are capped at 2,500 per class, so rare classes count far more than in a real sample.</p>
+      </div>
+      <div>
+        <table>
+          <caption>Version 2 on collection groups it had not seen</caption>
+          <thead><tr><th scope="col">Group</th><th scope="col">Images</th><th scope="col">Accuracy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MedPlanktonSet (Mediterranean)</th><td>31,620</td><td>0.708</td></tr>
+            <tr><th scope="row">Northern Red Sea</th><td>5,230</td><td>0.569</td></tr>
+            <tr><th scope="row">SMHI (Skagerrak, Kattegat, Baltic)</th><td>29,681</td><td>0.729</td></tr>
+            <tr><th scope="row">Tara Oceans Polar Circle (Arctic)</th><td>29,639</td><td>0.668</td></tr>
+            <tr><th scope="row">All four</th><td>96,170</td><td>0.695</td></tr>
+          </tbody>
+        </table>
+        <p>Many of these errors name the same cell at a different depth, for example Dinophyceae for <i>Heterocapsa</i>.</p>
+      </div>
+      <div>
+        <table>
+          <caption>Versions 2 and 3 on the same unseen test images</caption>
+          <thead><tr><th scope="col">Images</th><th scope="col">Count</th><th scope="col">v2</th><th scope="col">v3</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Collections both trained on</th><td>64,451</td><td>0.964</td><td>0.964</td></tr>
+            <tr><th scope="row">Collections only v3 trained on</th><td>5,244</td><td>0.709</td><td>0.972</td></tr>
+          </tbody>
+        </table>
+        <p>Both versions use the same split, and neither trained on these images. Version 3 trained on other samples from the four groups that version 2 held out. The gain shows what a collection’s own labeled images are worth.</p>
+      </div>
+      <div>
+        <table>
+          <caption>Version 2 and WHOI v2.4 on the same unseen collections</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SIG.AI IFCB Classifier v2</th><td>0.748</td></tr>
+            <tr><th scope="row">WHOI Northeast Shelf IFCB v2.4</th><td>0.680</td></tr>
+          </tbody>
+        </table>
+        <p>14,080 images from the four held-out groups, in the 54 classes both models name. Difference +0.068 (95% interval +0.017 to +0.127). WHOI was better on 18 of 51 classes, including <i>Dactyliosolen</i> and <i>Kryptoperidinium</i>.</p>
+      </div>
+    </div>
+    <h3>Most frequent confusions</h3>
+    <p>Single <i>Phaeocystis</i> cells and small flagellates were confused with each other 569 times. Detritus and artifacts were confused 239 times. Most other errors name the same organism more or less specifically, such as <i>Thalassiosira</i> and “centric diatom, unidentified.” The weakest classes with many test images were <i>Coscinodiscus</i> (F1 0.810), <i>Phaeocystis</i> (0.817) and “artefact or unclear” (0.817).</p>
+    <a class="text-link" href="https://github.com/sigaihealth/marinemodels/blob/main/docs/ifcb_classifier_v3.md">Read the full results, methods and list of collections</a>
+  </section>
+
+  <section class="wrap card-section" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+      <li><strong>Untested on unseen collections.</strong> Expect about 70% accuracy on a collection the model has not seen. Validate it on labeled images from your own instrument.</li>
+      <li><strong>Naming splits.</strong> Collections follow different taxonomies, so two class pairs partly hold the same organisms: <i>Ceratium</i> and <i>Tripos</i>, and <i>Ceratoneis</i> and <i>Cylindrotheca</i>. Add each pair’s probabilities and report one name.</li>
+      <li><strong>Small test sets.</strong> <i>Balanion</i>, <i>Paratontonia</i> and <i>Tintinnopsis</i> have no test images. Scores for classes with fewer than 25 test images, such as <i>Pseudochattonella</i>, are unreliable.</li>
+      <li><strong>Single-collection classes.</strong> Seven classes come from one collection each. They may have learned that collection’s imaging as much as the organism.</li>
+      <li><strong>Familiar labels for unfamiliar organisms.</strong> The model can give a familiar class with high confidence to an organism it has never seen. Treat its output as suggestions for expert review.</li>
+    </ul>
+  </section>
+
+  <section class="wrap card-section" aria-labelledby="classes-title">
+    <h2 id="classes-title">Classes</h2>
+    <details class="card-classes">
+      <summary>Show all 134 classes</summary>
+      <ul class="class-list">
+        <li>Acanthoica</li>
+        <li>Alexandrium</li>
+        <li>Amoeba</li>
+        <li>Amphidinium</li>
+        <li>Apedinella</li>
+        <li>Aphanizomenon</li>
+        <li>Apocalathium</li>
+        <li>Asterionella</li>
+        <li>Asterionellopsis</li>
+        <li>Asteromphalus</li>
+        <li>Attheya</li>
+        <li>Bacteriastrum</li>
+        <li>Bacterosira</li>
+        <li>Balanion</li>
+        <li>Calciopappus</li>
+        <li>Cerataulina</li>
+        <li>Ceratium</li>
+        <li>Ceratoneis</li>
+        <li>Chaetoceros</li>
+        <li>Chloroplast</li>
+        <li>Chroococcales</li>
+        <li>Chroococcus</li>
+        <li>Chrysochromulina</li>
+        <li>Chrysotila</li>
+        <li>Ciliophora</li>
+        <li>Climacocylis</li>
+        <li>Coccolithophyceae</li>
+        <li>Corethron</li>
+        <li>Corymbellus</li>
+        <li>Coscinodiscus</li>
+        <li>Cryptophyceae</li>
+        <li>Cyclotella</li>
+        <li>Cylindrotheca</li>
+        <li>Cymatosiraceae</li>
+        <li>Dactyliosolen</li>
+        <li>Delphineis</li>
+        <li>Diatoma</li>
+        <li>Dictyocha</li>
+        <li>Dictyochales</li>
+        <li>Dinobryon</li>
+        <li>Dinophyceae</li>
+        <li>Dinophysis</li>
+        <li>Diploneis</li>
+        <li>Ditylum</li>
+        <li>Dolichospermum/Anabaenopsis</li>
+        <li>Dunaliella</li>
+        <li>Entomoneis</li>
+        <li>Ephemera</li>
+        <li>Eucampia</li>
+        <li>Euglena</li>
+        <li>Euglenida</li>
+        <li>Eutintinnus</li>
+        <li>Eutreptiella</li>
+        <li>Fragilariopsis</li>
+        <li>Gephyrocapsa</li>
+        <li>Gonyaulax</li>
+        <li>Guinardia</li>
+        <li>Gymnodinium</li>
+        <li>Gyrodinium</li>
+        <li>Haptophyta</li>
+        <li>Haslea</li>
+        <li>Hemiaulus</li>
+        <li>Heterocapsa</li>
+        <li>Heterosigma</li>
+        <li>Karenia</li>
+        <li>Katodinium</li>
+        <li>Kryptoperidinium</li>
+        <li>Laboea</li>
+        <li>Lauderia</li>
+        <li>Leptocylindrus</li>
+        <li>Levanderina</li>
+        <li>Licmophora</li>
+        <li>Lingulaulax</li>
+        <li>Margalefidinium</li>
+        <li>Melosira</li>
+        <li>Membraneis</li>
+        <li>Meringosphaera</li>
+        <li>Mesodinium</li>
+        <li>Monoraphidium</li>
+        <li>Nanoneis</li>
+        <li>Navicula</li>
+        <li>Nephroselmis</li>
+        <li>Nitzschia</li>
+        <li>Nodularia</li>
+        <li>Octactis</li>
+        <li>Oocystis</li>
+        <li>Oscillatoriales</li>
+        <li>Oxytoxum</li>
+        <li>Paralia</li>
+        <li>Paratontonia</li>
+        <li>Pauliella</li>
+        <li>Peridiniella</li>
+        <li>Phaeocystis</li>
+        <li>Plagiogrammopsis</li>
+        <li>Pleurosigma</li>
+        <li>Proboscia</li>
+        <li>Prorocentrum</li>
+        <li>Proterythropsis</li>
+        <li>Protoperidinium</li>
+        <li>Pseudo-nitzschia</li>
+        <li>Pseudochattonella</li>
+        <li>Pseudopedinella</li>
+        <li>Pseudosolenia</li>
+        <li>Pterosperma</li>
+        <li>Pyramimonas</li>
+        <li>Rhizosolenia</li>
+        <li>Scrippsiella</li>
+        <li>Skeletonema</li>
+        <li>Snowella/Woronichinia</li>
+        <li>Stenosemella</li>
+        <li>Strombidium</li>
+        <li>Syracosphaera</li>
+        <li>Tenuicylindrus</li>
+        <li>Tetraselmis</li>
+        <li>Thalassionema</li>
+        <li>Thalassiosira</li>
+        <li>Tintinnopsis</li>
+        <li>Torodinium</li>
+        <li>Trieres</li>
+        <li>Tripos</li>
+        <li>Warnowia</li>
+        <li>artefact or unclear</li>
+        <li>bead</li>
+        <li>bubble</li>
+        <li>centric diatom, unidentified</li>
+        <li>cyst</li>
+        <li>detritus</li>
+        <li>diatom, unidentified</li>
+        <li>fiber</li>
+        <li>green flagellate, unidentified</li>
+        <li>other non-living</li>
+        <li>pennate diatom, unidentified</li>
+        <li>small flagellate</li>
+        <li>small unicells</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap">
+  <div class="footer-head"><a href="index.html" class="wordmark"><strong>SIG.AI</strong><span>Ocean</span></a><div class="links"><a href="plankton-lab.html">Compare plankton models</a><a href="model-catalog.html">Model workspace</a><a href="data-and-privacy.html">Data and privacy</a><a href="mailto:ocean@sig.ai">ocean@sig.ai</a></div></div>
+  <p>Training images come from the IFCB collections listed in the <a href="https://github.com/sigaihealth/marinemodels/blob/main/docs/ifcb_classifier_v3.md#collections">full results</a>. Thank you to the teams who labeled and shared them.</p>
+  <p>The SIG.AI IFCB Classifier is free for academic use if you cite it and credit SIG.AI. For commercial use, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>. <a href="https://github.com/sigaihealth/marinemodels/blob/main/LICENSE">License</a> · <a href="https://github.com/sigaihealth/marinemodels/blob/main/CITATION.cff">How to cite</a></p>
+</div></footer>
+</body>
+</html>

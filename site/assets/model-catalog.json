@@ -336,6 +336,23 @@
     },
     {
       "lane": 5,
+      "name": "SIG.AI IFCB Classifier v3",
+      "task": "Classify single IFCB images into 134 plankton, detritus and artifact classes.",
+      "input": "One grayscale IFCB region of interest, centered at its own pixel scale on a 192×192 canvas filled with its median border gray. Larger cells are scaled down to fit.",
+      "output": "Probabilities for 134 classes: mostly WoRMS genera, plus higher groups, detritus and imaging artifacts.",
+      "compute": "EfficientNet-B0 with 4.18 million parameters; the ONNX file is 16.7 MB. Trained for 3 hours on the OOI NVIDIA L40S.",
+      "access": "The weights are not public. Researchers can request the current model from ocean@sig.ai.",
+      "license": "Free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai. Training images come from 108 IFCB collections, each with its own terms.",
+      "benchmark": "On 111,705 new samples from its training collections: accuracy 0.948, macro-F1 0.945. Version 2 scored 0.695 on four collection groups it had not seen. On the 54 classes both models name, version 2 scored 0.748 and WHOI v2.4 0.680.",
+      "source": "https://ocean.sig.ai/ifcb-classifier.html",
+      "artifact": "",
+      "notes": "Version 3.0.0, November 29, 2026. Not tested on a collection it has not seen. Ceratium and Tripos, and Ceratoneis and Cylindrotheca, partly hold the same organisms; add each pair's scores.",
+      "accessGroup": "On request",
+      "action": "Read the SIG.AI IFCB model card",
+      "actionUrl": "ifcb-classifier.html"
+    },
+    {
+      "lane": 5,
       "name": "MobileNetV2 + MLP₆₀₀ (plankton benchmark)",
       "task": "Train a lightweight plankton image classifier per instrument.",
       "input": "Single grayscale ROI with aspect-preserving resize, border-median padding to 224×224 and three identical channels.",
