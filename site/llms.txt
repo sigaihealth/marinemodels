@@ -1,15 +1,16 @@
 # SIG.AI Ocean
 
-> Research workspace for marine AI from SIG.AI: a catalog of tested ocean models, a source atlas of 640 marine datasets, models, benchmarks and data services, plankton image classifiers, archived ocean forecasts and storm studies at the Ocean Observatories Initiative Pioneer array.
+> Research workspace for marine AI from SIG.AI: a catalog of tested ocean models, a source atlas of 641 marine datasets, models, benchmarks and data services, plankton image classifiers, archived ocean forecasts and storm studies at the Ocean Observatories Initiative Pioneer array.
 
 Classifier suggestions and forecasts on this site are provisional and meant for expert review. Images, data and models from other organizations keep their own licences, which are listed with each item. SIG.AI’s own models and code are free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai ([license](https://github.com/sigaihealth/marinemodels/blob/main/LICENSE), [how to cite](https://github.com/sigaihealth/marinemodels/blob/main/CITATION.cff)).
 
 ## Find data and models
 
-- [Source atlas](https://ocean.sig.ai/ocean-sources.html): 640 marine datasets, AI models, benchmarks and data services with licence, sign-up requirement, access method and a dated link check for each.
+- [Source atlas](https://ocean.sig.ai/ocean-sources.html): 641 marine datasets, AI models, benchmarks and data services with licence, sign-up requirement, access method and a dated link check for each.
 - [Source atlas data (JSON)](https://ocean.sig.ai/assets/ocean-sources.json): the same records as one JSON array, with fields name, kind, lane_name, other_lane_slugs (for entries also listed under other lanes), operator, country_or_region, description, license, licence_group, registration, sign_up (none, account, restricted or unknown), access_method, access_url, example_access, source_url and check.
 - [Model workspace](https://ocean.sig.ai/model-catalog.html): ocean models tested in depth, grouped by task, with inputs, outputs, licences, compute needs and evaluation protocols.
 - [Model workspace data (JSON)](https://ocean.sig.ai/assets/model-catalog.json): the model workspace records.
+- [SIG.AI IFCB Classifier](https://ocean.sig.ai/ifcb-classifier.html): model card and test results for SIG.AI's 134-class Imaging FlowCytobot classifier. The weights are not public; researchers can request them from ocean@sig.ai.
 
 ## Use the tools
 

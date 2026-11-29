@@ -69,7 +69,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.2.0"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.2.1"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   function tool(name, title, description, inputSchema, execute, openWorldHint = false) {
