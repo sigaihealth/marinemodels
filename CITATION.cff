@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use SIG.AI models or code, cite them as below and credit SIG.AI. Academic use is free; for commercial use, email ocean@sig.ai."
+title: "SIG.AI Ocean models and code"
+type: software
+authors:
+  - name: "sig.ai inc."
+    website: "https://sig.ai"
+contact:
+  - name: "SIG.AI Ocean"
+    email: "ocean@sig.ai"
+url: "https://ocean.sig.ai"
+repository-code: "https://github.com/sigaihealth/marinemodels"
+license-url: "https://github.com/sigaihealth/marinemodels/blob/main/LICENSE"
+date-released: "2026-11-29"

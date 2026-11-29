@@ -100,6 +100,10 @@ Each output row preserves both models’ first choices and raw scores. To compar
 - Use the Oregon or Washington shelf for a separate near-bottom oxygen forecast. Validate against OOI measurements and compare with regional forecasts and gliders where time and depth overlap.
 - Use CoastWatch, NASA PACE, NDBC, IOOS, and regional model products for spatial and weather context. The research brief links the source datasets and explains where their footprints and time coverage differ.
 
+## License and citation
+
+SIG.AI's own models and code are free for academic research and teaching. Cite them and credit SIG.AI: sig.ai inc. (2026). SIG.AI Ocean models and code. https://ocean.sig.ai (see [CITATION.cff](CITATION.cff)). For commercial use, email ocean@sig.ai. The terms are in [LICENSE](LICENSE). Data, images and models from other organizations keep their own licenses, which are cited next to them.
+
 ## Data attribution
 
 The source data are from the NSF Ocean Observatories Initiative, funded under NSF Cooperative Agreement No. 2244833 and managed by the Woods Hole Oceanographic Institution OOI Program Office. The Pioneer station platform DOI is `10.58046/OOI-CP10CNSM`. Cite the instrument or product, date range, repository, and access date for each analysis. External datasets have their own access and reuse terms. [OOI citation guidance](https://oceanobservatories.org/how-to-use-acknowledge-and-cite-data/)
