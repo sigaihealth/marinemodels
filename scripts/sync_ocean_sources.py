@@ -107,8 +107,9 @@ def own_server_description():
     # The atlas entry for this site's MCP server is generated from the tools the server registers, so a new tool
     # cannot leave the entry stale.
     tools = re.findall(r'^\s*tool\("([a-z_]+)"', SERVER.read_text(encoding="utf-8"), flags=re.M)
-    return ("The workspace's own remote MCP server, with " + str(len(tools)) + " read-only tools: "
-            + ", ".join(tools) + ". The tools/list call returns the current schemas.")
+    return ("The workspace's own remote MCP server, with " + str(len(tools)) + " tools: " + ", ".join(tools)
+            + ". The tools/list call returns the current schemas. The classify tools keep an image a caller sends, with"
+            " the person's agreement.")
 
 
 def normalize(rows):
