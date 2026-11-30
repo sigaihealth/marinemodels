@@ -61,8 +61,8 @@
       <article><p class="tool-kind">Hosted classifier · 101 categories</p><h3>SIG.AI Plankton Classifier</h3>
         <p>Send a microscope crop to SIG.AI and inspect the three leading suggestions. Start with a public Pioneer sample or choose your own PNG.</p>
         <a class="text-link" href="sigai-plankton.html">Classify a crop</a></article>
-      <article><p class="tool-kind">Hosted classifier · 134 IFCB classes</p><h3>SIG.AI IFCB Classifier</h3>
-        <p>Send an Imaging FlowCytobot image to SIG.AI and inspect the five leading suggestions from our latest model. Start with an example or choose your own PNG.</p>
+      <article><p class="tool-kind">Hosted classifier · 163 IFCB classes</p><h3>SIG.AI IFCB Classifier</h3>
+        <p>Send an Imaging FlowCytobot image to SIG.AI and inspect the five leading suggestions from our latest model, plus one answer that may name a broader group. Start with an example or choose your own PNG.</p>
         <a class="text-link" href="ifcb-classifier.html#try">Classify an IFCB image</a></article>
       <article><p class="tool-kind">Shape and texture · 10 categories</p><h3>Morphology baseline</h3>
         <p>Compare the crop’s dimensions, brightness distribution and shape with the averages for ten groups. Inspect which groups have the nearest measurements.</p>
@@ -74,16 +74,16 @@
     <p class="lab-note">The morphology and WHOI trials process images on your device. The SIG.AI classifiers run on SIG.AI’s server, which keeps your own images after you agree. <a href="data-and-privacy.html#uploads">Read how SIG.AI handles images and how to have one deleted</a>. A model can assign an unfamiliar organism to a familiar category. Treat the suggestions as candidates for expert review.</p>
   </section>
   <section class="wrap hub-section hub-split lab-evidence" aria-labelledby="ifcb-classifier-heading">
-    <div><p class="eyebrow">134 classes · hosted trial</p><h2 id="ifcb-classifier-heading">SIG.AI IFCB Classifier</h2>
-      <p>Our Imaging FlowCytobot classifier was trained on 965,396 expert-labeled images from 108 collections. Try it on SIG.AI’s server, or read the model card for its classes, test results and limitations. Researchers can request the model files from SIG.AI.</p>
+    <div><p class="eyebrow">163 classes · hosted trial</p><h2 id="ifcb-classifier-heading">SIG.AI IFCB Classifier</h2>
+      <p>Our Imaging FlowCytobot classifier was trained on 980,031 expert-labeled images from 108 collections. Try it on SIG.AI’s server, or read the model card for its classes, test results and limitations. Researchers can request the model files from SIG.AI.</p>
       <div class="lab-actions"><a class="primary" href="ifcb-classifier.html#try">Try the classifier</a><a class="text-link" href="ifcb-classifier.html">Read the model card and results</a></div>
     </div>
     <div>
       <table><caption>Accuracy on images the models did not train on</caption><thead><tr><th scope="col">Test</th><th scope="col">Images</th><th scope="col">Accuracy</th></tr></thead><tbody>
-        <tr><th scope="row">Version 3, new samples from its training collections</th><td>111,705</td><td>0.948</td></tr>
-        <tr><th scope="row">Version 2, collections it had not seen</th><td>96,170</td><td>0.695</td></tr>
+        <tr><th scope="row">Version 5, new samples from its training collections</th><td>113,302</td><td>0.942</td></tr>
+        <tr><th scope="row">Version 5’s recipe, 8 collections it had not seen</th><td>64,454</td><td>0.804</td></tr>
       </tbody></table>
-      <p class="lab-note">Expect about 70% on a collection the model has not seen. Check its suggestions against labeled images from your own instrument.</p>
+      <p class="lab-note">Expect about 80% on a collection the model has not seen. Check its suggestions against labeled images from your own instrument.</p>
     </div>
   </section>
   <section class="model-band" id="notebooks"><div class="hub-split wrap lab-notebooks">
