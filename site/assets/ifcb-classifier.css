@@ -55,6 +55,7 @@ main>.card-section:first-of-type{border-top:0}
 .card-section .ifcb-result h3{margin:0 0 .6rem}
 #ifcb-status{font-weight:600;color:var(--ink)}
 #ifcb-status.error{color:#8d3024}
+.ifcb-answer{margin:.6rem 0 0;font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
 .ifcb-scores{margin:.8rem 0 .6rem;padding:0;list-style:none;border-top:1px solid #9db5a9}
 .ifcb-scores li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #adc2b7;padding:.55rem 0;font-weight:600;overflow-wrap:anywhere}
 .ifcb-scores li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}

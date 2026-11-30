@@ -29,10 +29,10 @@ async function fixtureFetch(url, opts) {
     assert.deepEqual(Buffer.from(opts.body), example);
     assert.equal(opts.method, "POST");
     assert.equal(opts.headers["Content-Type"], "image/png");
-    return Response.json({model: "SIG.AI IFCB Classifier", version: "3.0.0", score_type: "softmax", image_sha256: sampleHashes.whoi,
-      candidates: [{label: "Coscinodiscus", score: 0.93}, {label: "Guinardia", score: 0.002}, {label: "Thalassiosira", score: 0.0018},
-        {label: "Prorocentrum", score: 0.0017}, {label: "Tripos", score: 0.001}],
-      merged_labels: {Tripos: ["Tripos", "Ceratium"], Cylindrotheca: ["Cylindrotheca", "Ceratoneis"]},
+    return Response.json({model: "SIG.AI IFCB Classifier", version: "5.0.0", score_type: "softmax", image_sha256: sampleHashes.whoi,
+      candidates: [{label: "Coscinodiscus", score: 0.88}, {label: "Thalassiosira", score: 0.02}, {label: "Chrysochromulina", score: 0.01},
+        {label: "Dictyochales", score: 0.005}, {label: "Gyrodinium", score: 0.004}],
+      views: 8, answer: {label: "Coscinodiscus", rank: "Genus", level: "class", score: 0.88, threshold: 0.7},
       retained: Boolean(opts.headers["X-Upload-Consent"]), extra_private_field: "must not be returned"});
   }
   if (url === "https://raw.githubusercontent.com/sigaihealth/marinemodels/pioneer-storm-scores/state.json") return Response.json(state);
@@ -140,14 +140,16 @@ test("single PNG inference uses only the prediction service and never echoes ima
   assert.equal(upstream.length, before + 3);
 });
 
-test("IFCB inference uses only the v3 service, needs agreement for a caller's PNG and returns five candidates", async () => {
+test("IFCB inference uses only the hosted service, needs agreement for a caller's PNG and returns five candidates", async () => {
   const before = upstream.length;
   const sample = await call("classify_ifcb", {sample: "whoi"});
   const own = await call("classify_ifcb", {png_base64: example.toString("base64"), agree_to_storage: true});
   assert.equal(sample.model, "SIG.AI IFCB Classifier");
-  assert.equal(sample.mode, "ifcb_134_class");
+  assert.equal(sample.mode, "ifcb_163_class");
   assert.equal(sample.candidates.length, 5);
-  assert.deepEqual(sample.merged_labels.Tripos, ["Tripos", "Ceratium"]);
+  assert.equal(sample.views, 8);
+  assert.deepEqual(sample.answer, {label: "Coscinodiscus", rank: "Genus", level: "class", score: 0.88, threshold: 0.7});
+  assert.equal(sample.merged_labels, undefined);
   assert.equal(sample.input.instrument, "IFCB");
   assert.equal(sample.kept_by_sigai, undefined);
   assert.equal(own.kept_by_sigai, true);

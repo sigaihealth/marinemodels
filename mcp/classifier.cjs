@@ -44,6 +44,11 @@ const ifcbPrediction = z.object({
   score_type: z.literal("softmax"),
   candidates: z.array(candidate).length(5),
   merged_labels: z.record(z.string(), z.array(z.string())).optional(),
+  views: z.union([z.literal(1), z.literal(8)]),
+  answer: z.object({
+    label: z.string().min(1), rank: z.string(), level: z.enum(["class", "group"]),
+    score: z.number().min(0).max(1), threshold: z.number().min(0.5).max(1)
+  }),
   image_sha256: z.string(),
   retained: z.boolean().optional()
 });
@@ -102,15 +107,18 @@ async function classifyIfcb(args, fetcher) {
   if (args.sample && !ifcbSamples.includes(args.sample)) throw new Error("Choose an IFCB sample: " + ifcbSamples.join(", ") + ".");
   const {data, kept, input} = await send(args, fetcher, "/api/plankton/ifcb", ifcbPrediction);
   if (new Set(data.candidates.map(c => c.label)).size !== 5 ||
-      data.candidates.some((c, i) => i && c.score > data.candidates[i - 1].score)) {
+      data.candidates.some((c, i) => i && c.score > data.candidates[i - 1].score) ||
+      data.answer.score < data.answer.threshold) {
     throw new Error("The classifier returned an unverified prediction.");
   }
   return {
-    ...data, status: "unreviewed_model_prediction", mode: "ifcb_134_class", ...kept, input,
-    interpretation: "Five ranked suggestions from a classifier trained on 108 IFCB collections. On new samples from those " +
-      "collections it chose the expert's class 94.8% of the time; expect about 70% on a collection it has not seen. " +
-      "merged_labels lists class pairs that name the same organisms in different collections. Expert review is needed " +
-      "for a biological identification.",
+    ...data, status: "unreviewed_model_prediction", mode: "ifcb_163_class", ...kept, input,
+    interpretation: "Five ranked suggestions and one answer from a classifier trained on 108 IFCB collections; scores are " +
+      "averaged over the image's 8 flips and quarter turns. answer names the most specific class or group of the WoRMS " +
+      "class tree whose summed probability reaches its threshold (0.7), so an uncertain cell is named at a broader level. " +
+      "On new samples from the training collections the top class matched the expert 94.2% of the time and the answer " +
+      "was wrong 2.3% of the time; on 8 collections the same recipe never saw, the top class matched 80.4% and the " +
+      "answer was wrong 7.3%. Expert review is needed for a biological identification.",
     source: origin + "/ifcb-classifier.html", privacy: origin + "/data-and-privacy.html#uploads"
   };
 }

@@ -110,7 +110,14 @@ function checked(data, sha) {
   for (const [label, names] of Object.entries(data.merged_labels || {})) {
     if (Array.isArray(names) && names.every(name => typeof name === "string")) merged[label] = names;
   }
-  return {rows, merged, version: data.version, retained: data.retained === true};
+  // One answer: the most specific class or WoRMS group whose summed probability reaches the threshold.
+  const a = data.answer;
+  if (!a || typeof a.label !== "string" || !a.label.trim() || !["class", "group"].includes(a.level) ||
+      !Number.isFinite(a.score) || !Number.isFinite(a.threshold) || a.score < a.threshold || a.score > 1 ||
+      ![1, 8].includes(data.views)) throw new Error(bad);
+  const answer = {label: a.label, rank: typeof a.rank === "string" ? a.rank : "", level: a.level, score: a.score,
+    threshold: a.threshold};
+  return {rows, merged, answer, views: data.views, version: data.version, retained: data.retained === true};
 }
 
 function show(result, image, sha, size) {
@@ -125,21 +132,29 @@ function show(result, image, sha, size) {
     return row;
   });
   get("ifcb-scores").replaceChildren(...items);
+  const a = result.answer;
+  const rank = a.rank && !["root", "group"].includes(a.rank) ? " (" + a.rank.toLowerCase() + ")" : "";
+  const level = a.level === "group"
+    ? " No single class reaches " + Math.round(a.threshold * 100) + "%, so this is the most specific group that does."
+    : "";
+  get("ifcb-answer").textContent = "Answer: " + a.label + rank + ", " + a.score.toFixed(3) + "." + level;
   const kept = !image.file ? "Built-in examples are not kept."
     : result.retained ? "SIG.AI kept a copy of this image. To have it deleted, email ocean@sig.ai with this fingerprint."
       : "This image was not kept.";
-  get("ifcb-meta").textContent = "Model version " + result.version + " · Image fingerprint (SHA-256) " + sha + " · " + kept;
+  get("ifcb-meta").textContent = "Model version " + result.version + " · Scores averaged over " + result.views +
+    (result.views === 1 ? " view" : " flips and turns") + " · Image fingerprint (SHA-256) " + sha + " · " + kept;
   const record = {
     model: "SIG.AI IFCB Classifier", version: result.version, status: "provisional_model_suggestions",
     image: image.file ? image.title : image.id, input_sha256: sha, size_px: [size.width, size.height],
     ...(image.file ? {kept_by_sigai: result.retained} : {roi_id: image.roi || image.id,
       source: image.source || "https://ifcb-data.oceanobservatories.org/data/" + image.id + ".png"}),
-    candidates: result.rows, merged_labels: result.merged
+    answer: result.answer, views: result.views, candidates: result.rows,
+    ...(Object.keys(result.merged).length ? {merged_labels: result.merged} : {})
   };
   downloadUrl = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2) + "\n"], {type: "application/json"}));
   get("ifcb-download").href = downloadUrl;
   get("ifcb-results").hidden = false;
-  say("Five provisional suggestions.");
+  say("One answer and five provisional suggestions.");
 }
 
 form.querySelectorAll('input[name="ifcb-sample"]').forEach(input => input.addEventListener("change", () => {
