@@ -42,7 +42,7 @@ SECTION_LINKS = {
     "pioneer-storm": (("Observations", "observations"), ("Pioneer models", "models"), ("Roadmap", "roadmap")),
     "whale-habitat": (("Survey models", "models"), ("2010 shift", "shift"), ("Forecasts", "forecasts")),
     "ocean-stories": (("Whales", "whales"), ("Fish", "fish"), ("Salmon", "salmon"), ("Plankton", "plankton"),
-                      ("Weather", "weather")),
+                      ("Weather", "weather"), ("Forecasts", "forecasts")),
 }
 REPORT_TEMPLATES = {
     "pioneer_playback": ROOT / "pioneer_playback.html.in",
