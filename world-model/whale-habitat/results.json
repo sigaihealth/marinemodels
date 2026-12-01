@@ -1,0 +1,3448 @@
+{
+ "generated_utc": "2026-12-01T21:38:28Z",
+ "survey": {
+  "name": "NOAA NEFSC North Atlantic Right Whale Sighting Survey (NARWSS)",
+  "years": [
+   2006,
+   2015
+  ],
+  "cell_days": 35034,
+  "first_day": "2006-01-02",
+  "last_day": "2015-12-26"
+ },
+ "outlook_runs": [
+  "20261201T095128Z",
+  "legacy-step256948"
+ ],
+ "species": [
+  {
+   "id": "right",
+   "name": "right whale",
+   "scientific_name": "Eubalaena glacialis",
+   "cell_days_with_species": 1329,
+   "share_of_cell_days": 0.0379,
+   "survey_models": {
+    "effort_only": {
+     "auc_held_out_years": 0.643,
+     "auc_trained_2006_2010_tested_2011_2015": 0.602,
+     "expected_share_2011_2015": 0.057
+    },
+    "place_and_season": {
+     "auc_held_out_years": 0.787,
+     "auc_trained_2006_2010_tested_2011_2015": 0.742,
+     "expected_share_2011_2015": 0.051
+    },
+    "ocean_conditions_and_prey": {
+     "auc_held_out_years": 0.769,
+     "auc_trained_2006_2010_tested_2011_2015": 0.713,
+     "expected_share_2011_2015": 0.033
+    },
+    "place_conditions_and_prey": {
+     "auc_held_out_years": 0.778,
+     "auc_trained_2006_2010_tested_2011_2015": 0.73,
+     "expected_share_2011_2015": 0.034
+    },
+    "presence_only_old_design": {
+     "auc_held_out_years": 0.695,
+     "auc_trained_2006_2010_tested_2011_2015": 0.662
+    },
+    "duke_density_model": {
+     "auc_held_out_years": 0.787,
+     "auc_trained_2006_2010_tested_2011_2015": 0.795
+    }
+   },
+   "shift_2010": {
+    "seen_2006_2010": 0.0497,
+    "seen_2011_2015": 0.0241,
+    "expected_2011_2015": {
+     "place and season": {
+      "expected_share": 0.051,
+      "auc_2011_2015": 0.742
+     },
+     "ocean conditions and prey; bottom temperature as is": {
+      "expected_share": 0.0327,
+      "auc_2011_2015": 0.706,
+      "seed_range": 0.0011
+     },
+     "ocean conditions and prey; bottom temperature trend corrected": {
+      "expected_share": 0.0322,
+      "auc_2011_2015": 0.704,
+      "seed_range": 0.003
+     },
+     "ocean conditions and prey; bottom temperature corrected year by year": {
+      "expected_share": 0.0335,
+      "auc_2011_2015": 0.706,
+      "seed_range": 0.0034
+     },
+     "ocean conditions and prey; bottom temperature left out": {
+      "expected_share": 0.0457,
+      "auc_2011_2015": 0.696,
+      "seed_range": 0.0105
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0331,
+      "auc_2011_2015": 0.712
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.0344,
+      "auc_2011_2015": 0.699
+     },
+     "both; bottom temperature as is": {
+      "expected_share": 0.0315,
+      "auc_2011_2015": 0.722,
+      "seed_range": 0.0044
+     },
+     "both; bottom temperature trend corrected": {
+      "expected_share": 0.0325,
+      "auc_2011_2015": 0.725,
+      "seed_range": 0.0015
+     },
+     "both; bottom temperature corrected year by year": {
+      "expected_share": 0.0342,
+      "auc_2011_2015": 0.72,
+      "seed_range": 0.0027
+     },
+     "both; bottom temperature left out": {
+      "expected_share": 0.0449,
+      "auc_2011_2015": 0.726,
+      "seed_range": 0.0028
+     },
+     "both; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0342,
+      "auc_2011_2015": 0.728
+     },
+     "both; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.0352,
+      "auc_2011_2015": 0.718
+     }
+    }
+   },
+   "forecasts_1_14_days": [
+    {
+     "source": "GLORYS on the day",
+     "lead_days": 0,
+     "auc": 0.787,
+     "agreement": 1.0,
+     "auc_with_place": 0.8,
+     "agreement_with_place": 1.0
+    },
+    {
+     "source": "world model",
+     "lead_days": 1,
+     "auc": 0.784,
+     "agreement": 0.992,
+     "auc_with_place": 0.798,
+     "agreement_with_place": 0.994,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.04,
+      "surface_temperature_degC": 0.06,
+      "mixed_layer_depth_m": 1.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 3,
+     "auc": 0.784,
+     "agreement": 0.985,
+     "auc_with_place": 0.798,
+     "agreement_with_place": 0.988,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.087,
+      "surface_temperature_degC": 0.107,
+      "mixed_layer_depth_m": 2.8
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 7,
+     "auc": 0.783,
+     "agreement": 0.979,
+     "auc_with_place": 0.798,
+     "agreement_with_place": 0.981,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.142,
+      "surface_temperature_degC": 0.167,
+      "mixed_layer_depth_m": 3.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 14,
+     "auc": 0.785,
+     "agreement": 0.964,
+     "auc_with_place": 0.798,
+     "agreement_with_place": 0.97,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.212,
+      "surface_temperature_degC": 0.324,
+      "mixed_layer_depth_m": 5.4
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 1,
+     "auc": 0.787,
+     "agreement": 0.986,
+     "auc_with_place": 0.8,
+     "agreement_with_place": 0.988,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.061,
+      "surface_temperature_degC": 0.209,
+      "mixed_layer_depth_m": 2.9
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 3,
+     "auc": 0.786,
+     "agreement": 0.968,
+     "auc_with_place": 0.797,
+     "agreement_with_place": 0.973,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.148,
+      "surface_temperature_degC": 0.443,
+      "mixed_layer_depth_m": 5.3
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 7,
+     "auc": 0.785,
+     "agreement": 0.947,
+     "auc_with_place": 0.796,
+     "agreement_with_place": 0.951,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.263,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.7
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 14,
+     "auc": 0.785,
+     "agreement": 0.922,
+     "auc_with_place": 0.797,
+     "agreement_with_place": 0.925,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.416,
+      "surface_temperature_degC": 1.446,
+      "mixed_layer_depth_m": 8.7
+     }
+    },
+    {
+     "source": "climatology",
+     "lead_days": null,
+     "auc": 0.763,
+     "agreement": 0.871,
+     "auc_with_place": 0.779,
+     "agreement_with_place": 0.889,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.876,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.1
+     }
+    },
+    {
+     "source": "place and season only",
+     "lead_days": null,
+     "auc": 0.776
+    }
+   ],
+   "outlooks_8_90_days": {
+    "20261201T095128Z": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.781,
+      "agreement": 1.0,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.758,
+      "agreement": 0.882,
+      "auc_with_place": 0.769,
+      "agreement_with_place": 0.878,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.78,
+      "agreement": 0.977,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 0.976,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.777,
+      "agreement": 0.942,
+      "auc_with_place": 0.789,
+      "agreement_with_place": 0.943,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.3,
+       "surface_temperature_degC": 0.594,
+       "mixed_layer_depth_m": 7.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.77,
+      "agreement": 0.924,
+      "auc_with_place": 0.783,
+      "agreement_with_place": 0.918,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.558,
+       "surface_temperature_degC": 1.14,
+       "mixed_layer_depth_m": 11.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.76,
+      "agreement": 0.891,
+      "auc_with_place": 0.777,
+      "agreement_with_place": 0.886,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.795,
+       "surface_temperature_degC": 1.434,
+       "mixed_layer_depth_m": 14.3
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.78,
+      "agreement": 0.977,
+      "auc_with_place": 0.793,
+      "agreement_with_place": 0.976,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.6
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.777,
+      "agreement": 0.941,
+      "auc_with_place": 0.788,
+      "agreement_with_place": 0.948,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.312,
+       "surface_temperature_degC": 0.484,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.767,
+      "agreement": 0.914,
+      "auc_with_place": 0.78,
+      "agreement_with_place": 0.915,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.635,
+       "surface_temperature_degC": 0.755,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.761,
+      "agreement": 0.897,
+      "auc_with_place": 0.774,
+      "agreement_with_place": 0.895,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.774,
+       "surface_temperature_degC": 0.8,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.776,
+      "agreement": 0.945,
+      "auc_with_place": 0.788,
+      "agreement_with_place": 0.948,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.767,
+      "agreement": 0.928,
+      "auc_with_place": 0.782,
+      "agreement_with_place": 0.926,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.767,
+      "agreement": 0.911,
+      "auc_with_place": 0.779,
+      "agreement_with_place": 0.905,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.764,
+      "agreement": 0.903,
+      "auc_with_place": 0.775,
+      "agreement_with_place": 0.894,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.782
+     }
+    ],
+    "legacy-step256948": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.781,
+      "agreement": 1.0,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.758,
+      "agreement": 0.882,
+      "auc_with_place": 0.769,
+      "agreement_with_place": 0.878,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.78,
+      "agreement": 0.974,
+      "auc_with_place": 0.791,
+      "agreement_with_place": 0.973,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.182,
+       "surface_temperature_degC": 0.239,
+       "mixed_layer_depth_m": 4.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.774,
+      "agreement": 0.937,
+      "auc_with_place": 0.786,
+      "agreement_with_place": 0.932,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.348,
+       "surface_temperature_degC": 0.88,
+       "mixed_layer_depth_m": 8.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.767,
+      "agreement": 0.901,
+      "auc_with_place": 0.782,
+      "agreement_with_place": 0.898,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.632,
+       "surface_temperature_degC": 1.497,
+       "mixed_layer_depth_m": 13.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.761,
+      "agreement": 0.888,
+      "auc_with_place": 0.777,
+      "agreement_with_place": 0.877,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.942,
+       "surface_temperature_degC": 1.759,
+       "mixed_layer_depth_m": 16.4
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.778,
+      "agreement": 0.975,
+      "auc_with_place": 0.791,
+      "agreement_with_place": 0.973,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.183,
+       "surface_temperature_degC": 0.222,
+       "mixed_layer_depth_m": 4.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.775,
+      "agreement": 0.931,
+      "auc_with_place": 0.786,
+      "agreement_with_place": 0.938,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.381,
+       "surface_temperature_degC": 0.585,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.765,
+      "agreement": 0.906,
+      "auc_with_place": 0.778,
+      "agreement_with_place": 0.908,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.692,
+       "surface_temperature_degC": 0.789,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.762,
+      "agreement": 0.89,
+      "auc_with_place": 0.773,
+      "agreement_with_place": 0.89,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.809,
+       "surface_temperature_degC": 0.817,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.776,
+      "agreement": 0.945,
+      "auc_with_place": 0.788,
+      "agreement_with_place": 0.948,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.767,
+      "agreement": 0.928,
+      "auc_with_place": 0.782,
+      "agreement_with_place": 0.926,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.767,
+      "agreement": 0.911,
+      "auc_with_place": 0.779,
+      "agreement_with_place": 0.905,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.764,
+      "agreement": 0.903,
+      "auc_with_place": 0.775,
+      "agreement_with_place": 0.894,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.782
+     }
+    ]
+   }
+  },
+  {
+   "id": "humpback",
+   "name": "humpback whale",
+   "scientific_name": "Megaptera novaeangliae",
+   "cell_days_with_species": 1592,
+   "share_of_cell_days": 0.0454,
+   "survey_models": {
+    "effort_only": {
+     "auc_held_out_years": 0.606,
+     "auc_trained_2006_2010_tested_2011_2015": 0.614,
+     "expected_share_2011_2015": 0.052
+    },
+    "place_and_season": {
+     "auc_held_out_years": 0.799,
+     "auc_trained_2006_2010_tested_2011_2015": 0.757,
+     "expected_share_2011_2015": 0.05
+    },
+    "ocean_conditions_and_prey": {
+     "auc_held_out_years": 0.764,
+     "auc_trained_2006_2010_tested_2011_2015": 0.73,
+     "expected_share_2011_2015": 0.051
+    },
+    "place_conditions_and_prey": {
+     "auc_held_out_years": 0.795,
+     "auc_trained_2006_2010_tested_2011_2015": 0.757,
+     "expected_share_2011_2015": 0.049
+    },
+    "presence_only_old_design": {
+     "auc_held_out_years": 0.705,
+     "auc_trained_2006_2010_tested_2011_2015": 0.638
+    },
+    "duke_density_model": {
+     "auc_held_out_years": 0.771,
+     "auc_trained_2006_2010_tested_2011_2015": 0.74
+    }
+   },
+   "shift_2010": {
+    "seen_2006_2010": 0.0483,
+    "seen_2011_2015": 0.0421,
+    "expected_2011_2015": {
+     "place and season": {
+      "expected_share": 0.0499,
+      "auc_2011_2015": 0.757
+     },
+     "ocean conditions and prey; bottom temperature as is": {
+      "expected_share": 0.0501,
+      "auc_2011_2015": 0.727,
+      "seed_range": 0.0036
+     },
+     "ocean conditions and prey; bottom temperature trend corrected": {
+      "expected_share": 0.0458,
+      "auc_2011_2015": 0.723,
+      "seed_range": 0.0008
+     },
+     "ocean conditions and prey; bottom temperature corrected year by year": {
+      "expected_share": 0.0502,
+      "auc_2011_2015": 0.728,
+      "seed_range": 0.004
+     },
+     "ocean conditions and prey; bottom temperature left out": {
+      "expected_share": 0.052,
+      "auc_2011_2015": 0.726,
+      "seed_range": 0.0034
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0508,
+      "auc_2011_2015": 0.729
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.0514,
+      "auc_2011_2015": 0.731
+     },
+     "both; bottom temperature as is": {
+      "expected_share": 0.0495,
+      "auc_2011_2015": 0.755,
+      "seed_range": 0.0018
+     },
+     "both; bottom temperature trend corrected": {
+      "expected_share": 0.0481,
+      "auc_2011_2015": 0.756,
+      "seed_range": 0.0031
+     },
+     "both; bottom temperature corrected year by year": {
+      "expected_share": 0.0489,
+      "auc_2011_2015": 0.753,
+      "seed_range": 0.0027
+     },
+     "both; bottom temperature left out": {
+      "expected_share": 0.0493,
+      "auc_2011_2015": 0.748,
+      "seed_range": 0.0041
+     },
+     "both; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.049,
+      "auc_2011_2015": 0.757
+     },
+     "both; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.049,
+      "auc_2011_2015": 0.756
+     }
+    }
+   },
+   "forecasts_1_14_days": [
+    {
+     "source": "GLORYS on the day",
+     "lead_days": 0,
+     "auc": 0.779,
+     "agreement": 1.0,
+     "auc_with_place": 0.81,
+     "agreement_with_place": 1.0
+    },
+    {
+     "source": "world model",
+     "lead_days": 1,
+     "auc": 0.776,
+     "agreement": 0.986,
+     "auc_with_place": 0.81,
+     "agreement_with_place": 0.989,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.04,
+      "surface_temperature_degC": 0.06,
+      "mixed_layer_depth_m": 1.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 3,
+     "auc": 0.776,
+     "agreement": 0.981,
+     "auc_with_place": 0.809,
+     "agreement_with_place": 0.986,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.087,
+      "surface_temperature_degC": 0.107,
+      "mixed_layer_depth_m": 2.8
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 7,
+     "auc": 0.777,
+     "agreement": 0.976,
+     "auc_with_place": 0.809,
+     "agreement_with_place": 0.982,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.142,
+      "surface_temperature_degC": 0.167,
+      "mixed_layer_depth_m": 3.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 14,
+     "auc": 0.777,
+     "agreement": 0.968,
+     "auc_with_place": 0.809,
+     "agreement_with_place": 0.977,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.212,
+      "surface_temperature_degC": 0.324,
+      "mixed_layer_depth_m": 5.4
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 1,
+     "auc": 0.777,
+     "agreement": 0.99,
+     "auc_with_place": 0.809,
+     "agreement_with_place": 0.994,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.061,
+      "surface_temperature_degC": 0.209,
+      "mixed_layer_depth_m": 2.9
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 3,
+     "auc": 0.777,
+     "agreement": 0.978,
+     "auc_with_place": 0.807,
+     "agreement_with_place": 0.987,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.148,
+      "surface_temperature_degC": 0.443,
+      "mixed_layer_depth_m": 5.3
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 7,
+     "auc": 0.776,
+     "agreement": 0.958,
+     "auc_with_place": 0.806,
+     "agreement_with_place": 0.977,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.263,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.7
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 14,
+     "auc": 0.772,
+     "agreement": 0.933,
+     "auc_with_place": 0.805,
+     "agreement_with_place": 0.961,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.416,
+      "surface_temperature_degC": 1.446,
+      "mixed_layer_depth_m": 8.7
+     }
+    },
+    {
+     "source": "climatology",
+     "lead_days": null,
+     "auc": 0.777,
+     "agreement": 0.943,
+     "auc_with_place": 0.81,
+     "agreement_with_place": 0.967,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.876,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.1
+     }
+    },
+    {
+     "source": "place and season only",
+     "lead_days": null,
+     "auc": 0.801
+    }
+   ],
+   "outlooks_8_90_days": {
+    "20261201T095128Z": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.773,
+      "agreement": 1.0,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.773,
+      "agreement": 0.961,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.969,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.773,
+      "agreement": 0.986,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.983,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.771,
+      "agreement": 0.973,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.973,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.3,
+       "surface_temperature_degC": 0.594,
+       "mixed_layer_depth_m": 7.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.776,
+      "agreement": 0.956,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.958,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.558,
+       "surface_temperature_degC": 1.14,
+       "mixed_layer_depth_m": 11.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.774,
+      "agreement": 0.944,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.951,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.795,
+       "surface_temperature_degC": 1.434,
+       "mixed_layer_depth_m": 14.3
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.772,
+      "agreement": 0.986,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.982,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.6
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.772,
+      "agreement": 0.977,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.977,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.312,
+       "surface_temperature_degC": 0.484,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.775,
+      "agreement": 0.966,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.971,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.635,
+       "surface_temperature_degC": 0.755,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.774,
+      "agreement": 0.963,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.969,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.774,
+       "surface_temperature_degC": 0.8,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.774,
+      "agreement": 0.976,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.98,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.777,
+      "agreement": 0.968,
+      "auc_with_place": 0.809,
+      "agreement_with_place": 0.974,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.776,
+      "agreement": 0.961,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.969,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.773,
+      "agreement": 0.959,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.969,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.797
+     }
+    ],
+    "legacy-step256948": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.773,
+      "agreement": 1.0,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.773,
+      "agreement": 0.961,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.969,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.772,
+      "agreement": 0.985,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.98,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.182,
+       "surface_temperature_degC": 0.239,
+       "mixed_layer_depth_m": 4.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.77,
+      "agreement": 0.968,
+      "auc_with_place": 0.805,
+      "agreement_with_place": 0.968,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.348,
+       "surface_temperature_degC": 0.88,
+       "mixed_layer_depth_m": 8.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.772,
+      "agreement": 0.951,
+      "auc_with_place": 0.805,
+      "agreement_with_place": 0.952,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.632,
+       "surface_temperature_degC": 1.497,
+       "mixed_layer_depth_m": 13.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.775,
+      "agreement": 0.939,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.941,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.942,
+       "surface_temperature_degC": 1.759,
+       "mixed_layer_depth_m": 16.4
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.771,
+      "agreement": 0.985,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.981,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.183,
+       "surface_temperature_degC": 0.222,
+       "mixed_layer_depth_m": 4.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.772,
+      "agreement": 0.975,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.976,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.381,
+       "surface_temperature_degC": 0.585,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.775,
+      "agreement": 0.965,
+      "auc_with_place": 0.809,
+      "agreement_with_place": 0.971,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.692,
+       "surface_temperature_degC": 0.789,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.773,
+      "agreement": 0.962,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.969,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.809,
+       "surface_temperature_degC": 0.817,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.774,
+      "agreement": 0.976,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.98,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.777,
+      "agreement": 0.968,
+      "auc_with_place": 0.809,
+      "agreement_with_place": 0.974,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.776,
+      "agreement": 0.961,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.969,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.773,
+      "agreement": 0.959,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.969,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.797
+     }
+    ]
+   }
+  },
+  {
+   "id": "fin",
+   "name": "fin whale",
+   "scientific_name": "Balaenoptera physalus",
+   "cell_days_with_species": 1186,
+   "share_of_cell_days": 0.0339,
+   "survey_models": {
+    "effort_only": {
+     "auc_held_out_years": 0.624,
+     "auc_trained_2006_2010_tested_2011_2015": 0.571,
+     "expected_share_2011_2015": 0.041
+    },
+    "place_and_season": {
+     "auc_held_out_years": 0.674,
+     "auc_trained_2006_2010_tested_2011_2015": 0.635,
+     "expected_share_2011_2015": 0.038
+    },
+    "ocean_conditions_and_prey": {
+     "auc_held_out_years": 0.691,
+     "auc_trained_2006_2010_tested_2011_2015": 0.663,
+     "expected_share_2011_2015": 0.037
+    },
+    "place_conditions_and_prey": {
+     "auc_held_out_years": 0.699,
+     "auc_trained_2006_2010_tested_2011_2015": 0.665,
+     "expected_share_2011_2015": 0.037
+    },
+    "presence_only_old_design": {
+     "auc_held_out_years": 0.537,
+     "auc_trained_2006_2010_tested_2011_2015": 0.5
+    },
+    "duke_density_model": {
+     "auc_held_out_years": 0.673,
+     "auc_trained_2006_2010_tested_2011_2015": 0.66
+    }
+   },
+   "shift_2010": {
+    "seen_2006_2010": 0.0368,
+    "seen_2011_2015": 0.0303,
+    "expected_2011_2015": {
+     "place and season": {
+      "expected_share": 0.0384,
+      "auc_2011_2015": 0.635
+     },
+     "ocean conditions and prey; bottom temperature as is": {
+      "expected_share": 0.0358,
+      "auc_2011_2015": 0.661,
+      "seed_range": 0.0025
+     },
+     "ocean conditions and prey; bottom temperature trend corrected": {
+      "expected_share": 0.0355,
+      "auc_2011_2015": 0.656,
+      "seed_range": 0.004
+     },
+     "ocean conditions and prey; bottom temperature corrected year by year": {
+      "expected_share": 0.0355,
+      "auc_2011_2015": 0.657,
+      "seed_range": 0.0039
+     },
+     "ocean conditions and prey; bottom temperature left out": {
+      "expected_share": 0.0369,
+      "auc_2011_2015": 0.646,
+      "seed_range": 0.0023
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0373,
+      "auc_2011_2015": 0.661
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.0375,
+      "auc_2011_2015": 0.66
+     },
+     "both; bottom temperature as is": {
+      "expected_share": 0.0344,
+      "auc_2011_2015": 0.658,
+      "seed_range": 0.0044
+     },
+     "both; bottom temperature trend corrected": {
+      "expected_share": 0.0346,
+      "auc_2011_2015": 0.66,
+      "seed_range": 0.001
+     },
+     "both; bottom temperature corrected year by year": {
+      "expected_share": 0.0348,
+      "auc_2011_2015": 0.657,
+      "seed_range": 0.0018
+     },
+     "both; bottom temperature left out": {
+      "expected_share": 0.0352,
+      "auc_2011_2015": 0.649,
+      "seed_range": 0.0025
+     },
+     "both; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0366,
+      "auc_2011_2015": 0.662
+     },
+     "both; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.0364,
+      "auc_2011_2015": 0.665
+     }
+    }
+   },
+   "forecasts_1_14_days": [
+    {
+     "source": "GLORYS on the day",
+     "lead_days": 0,
+     "auc": 0.696,
+     "agreement": 1.0,
+     "auc_with_place": 0.713,
+     "agreement_with_place": 1.0
+    },
+    {
+     "source": "world model",
+     "lead_days": 1,
+     "auc": 0.695,
+     "agreement": 0.992,
+     "auc_with_place": 0.713,
+     "agreement_with_place": 0.991,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.04,
+      "surface_temperature_degC": 0.06,
+      "mixed_layer_depth_m": 1.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 3,
+     "auc": 0.695,
+     "agreement": 0.986,
+     "auc_with_place": 0.713,
+     "agreement_with_place": 0.986,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.087,
+      "surface_temperature_degC": 0.107,
+      "mixed_layer_depth_m": 2.8
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 7,
+     "auc": 0.695,
+     "agreement": 0.979,
+     "auc_with_place": 0.712,
+     "agreement_with_place": 0.98,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.142,
+      "surface_temperature_degC": 0.167,
+      "mixed_layer_depth_m": 3.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 14,
+     "auc": 0.695,
+     "agreement": 0.971,
+     "auc_with_place": 0.71,
+     "agreement_with_place": 0.973,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.212,
+      "surface_temperature_degC": 0.324,
+      "mixed_layer_depth_m": 5.4
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 1,
+     "auc": 0.696,
+     "agreement": 0.99,
+     "auc_with_place": 0.714,
+     "agreement_with_place": 0.992,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.061,
+      "surface_temperature_degC": 0.209,
+      "mixed_layer_depth_m": 2.9
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 3,
+     "auc": 0.698,
+     "agreement": 0.975,
+     "auc_with_place": 0.715,
+     "agreement_with_place": 0.98,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.148,
+      "surface_temperature_degC": 0.443,
+      "mixed_layer_depth_m": 5.3
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 7,
+     "auc": 0.696,
+     "agreement": 0.958,
+     "auc_with_place": 0.714,
+     "agreement_with_place": 0.965,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.263,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.7
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 14,
+     "auc": 0.696,
+     "agreement": 0.937,
+     "auc_with_place": 0.716,
+     "agreement_with_place": 0.95,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.416,
+      "surface_temperature_degC": 1.446,
+      "mixed_layer_depth_m": 8.7
+     }
+    },
+    {
+     "source": "climatology",
+     "lead_days": null,
+     "auc": 0.699,
+     "agreement": 0.882,
+     "auc_with_place": 0.712,
+     "agreement_with_place": 0.892,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.876,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.1
+     }
+    },
+    {
+     "source": "place and season only",
+     "lead_days": null,
+     "auc": 0.673
+    }
+   ],
+   "outlooks_8_90_days": {
+    "20261201T095128Z": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.686,
+      "agreement": 1.0,
+      "auc_with_place": 0.705,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.69,
+      "agreement": 0.89,
+      "auc_with_place": 0.703,
+      "agreement_with_place": 0.913,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.687,
+      "agreement": 0.967,
+      "auc_with_place": 0.704,
+      "agreement_with_place": 0.976,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.689,
+      "agreement": 0.948,
+      "auc_with_place": 0.708,
+      "agreement_with_place": 0.959,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.3,
+       "surface_temperature_degC": 0.594,
+       "mixed_layer_depth_m": 7.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.686,
+      "agreement": 0.92,
+      "auc_with_place": 0.705,
+      "agreement_with_place": 0.932,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.558,
+       "surface_temperature_degC": 1.14,
+       "mixed_layer_depth_m": 11.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.686,
+      "agreement": 0.904,
+      "auc_with_place": 0.703,
+      "agreement_with_place": 0.916,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.795,
+       "surface_temperature_degC": 1.434,
+       "mixed_layer_depth_m": 14.3
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.688,
+      "agreement": 0.967,
+      "auc_with_place": 0.705,
+      "agreement_with_place": 0.977,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.6
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.687,
+      "agreement": 0.948,
+      "auc_with_place": 0.705,
+      "agreement_with_place": 0.959,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.312,
+       "surface_temperature_degC": 0.484,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.69,
+      "agreement": 0.915,
+      "auc_with_place": 0.705,
+      "agreement_with_place": 0.933,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.635,
+       "surface_temperature_degC": 0.755,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.689,
+      "agreement": 0.902,
+      "auc_with_place": 0.702,
+      "agreement_with_place": 0.92,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.774,
+       "surface_temperature_degC": 0.8,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.69,
+      "agreement": 0.954,
+      "auc_with_place": 0.708,
+      "agreement_with_place": 0.959,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.692,
+      "agreement": 0.934,
+      "auc_with_place": 0.707,
+      "agreement_with_place": 0.945,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.691,
+      "agreement": 0.917,
+      "auc_with_place": 0.704,
+      "agreement_with_place": 0.932,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.692,
+      "agreement": 0.905,
+      "auc_with_place": 0.704,
+      "agreement_with_place": 0.923,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.669
+     }
+    ],
+    "legacy-step256948": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.686,
+      "agreement": 1.0,
+      "auc_with_place": 0.705,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.69,
+      "agreement": 0.89,
+      "auc_with_place": 0.703,
+      "agreement_with_place": 0.913,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.687,
+      "agreement": 0.966,
+      "auc_with_place": 0.703,
+      "agreement_with_place": 0.975,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.182,
+       "surface_temperature_degC": 0.239,
+       "mixed_layer_depth_m": 4.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.689,
+      "agreement": 0.945,
+      "auc_with_place": 0.708,
+      "agreement_with_place": 0.953,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.348,
+       "surface_temperature_degC": 0.88,
+       "mixed_layer_depth_m": 8.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.692,
+      "agreement": 0.919,
+      "auc_with_place": 0.708,
+      "agreement_with_place": 0.927,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.632,
+       "surface_temperature_degC": 1.497,
+       "mixed_layer_depth_m": 13.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.687,
+      "agreement": 0.892,
+      "auc_with_place": 0.701,
+      "agreement_with_place": 0.907,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.942,
+       "surface_temperature_degC": 1.759,
+       "mixed_layer_depth_m": 16.4
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.688,
+      "agreement": 0.966,
+      "auc_with_place": 0.704,
+      "agreement_with_place": 0.975,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.183,
+       "surface_temperature_degC": 0.222,
+       "mixed_layer_depth_m": 4.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.689,
+      "agreement": 0.947,
+      "auc_with_place": 0.706,
+      "agreement_with_place": 0.956,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.381,
+       "surface_temperature_degC": 0.585,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.693,
+      "agreement": 0.914,
+      "auc_with_place": 0.705,
+      "agreement_with_place": 0.929,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.692,
+       "surface_temperature_degC": 0.789,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.688,
+      "agreement": 0.898,
+      "auc_with_place": 0.701,
+      "agreement_with_place": 0.918,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.809,
+       "surface_temperature_degC": 0.817,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.69,
+      "agreement": 0.954,
+      "auc_with_place": 0.708,
+      "agreement_with_place": 0.959,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.692,
+      "agreement": 0.934,
+      "auc_with_place": 0.707,
+      "agreement_with_place": 0.945,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.691,
+      "agreement": 0.917,
+      "auc_with_place": 0.704,
+      "agreement_with_place": 0.932,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.692,
+      "agreement": 0.905,
+      "auc_with_place": 0.704,
+      "agreement_with_place": 0.923,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.669
+     }
+    ]
+   }
+  },
+  {
+   "id": "sei",
+   "name": "sei whale",
+   "scientific_name": "Balaenoptera borealis",
+   "cell_days_with_species": 601,
+   "share_of_cell_days": 0.0172,
+   "survey_models": {
+    "effort_only": {
+     "auc_held_out_years": 0.61,
+     "auc_trained_2006_2010_tested_2011_2015": 0.577,
+     "expected_share_2011_2015": 0.021
+    },
+    "place_and_season": {
+     "auc_held_out_years": 0.795,
+     "auc_trained_2006_2010_tested_2011_2015": 0.787,
+     "expected_share_2011_2015": 0.022
+    },
+    "ocean_conditions_and_prey": {
+     "auc_held_out_years": 0.79,
+     "auc_trained_2006_2010_tested_2011_2015": 0.764,
+     "expected_share_2011_2015": 0.016
+    },
+    "place_conditions_and_prey": {
+     "auc_held_out_years": 0.795,
+     "auc_trained_2006_2010_tested_2011_2015": 0.762,
+     "expected_share_2011_2015": 0.017
+    },
+    "presence_only_old_design": {
+     "auc_held_out_years": 0.773,
+     "auc_trained_2006_2010_tested_2011_2015": 0.719
+    },
+    "duke_density_model": {
+     "auc_held_out_years": 0.786,
+     "auc_trained_2006_2010_tested_2011_2015": 0.77
+    }
+   },
+   "shift_2010": {
+    "seen_2006_2010": 0.0186,
+    "seen_2011_2015": 0.0155,
+    "expected_2011_2015": {
+     "place and season": {
+      "expected_share": 0.0222,
+      "auc_2011_2015": 0.787
+     },
+     "ocean conditions and prey; bottom temperature as is": {
+      "expected_share": 0.0158,
+      "auc_2011_2015": 0.761,
+      "seed_range": 0.0007
+     },
+     "ocean conditions and prey; bottom temperature trend corrected": {
+      "expected_share": 0.015,
+      "auc_2011_2015": 0.764,
+      "seed_range": 0.0005
+     },
+     "ocean conditions and prey; bottom temperature corrected year by year": {
+      "expected_share": 0.0155,
+      "auc_2011_2015": 0.763,
+      "seed_range": 0.002
+     },
+     "ocean conditions and prey; bottom temperature left out": {
+      "expected_share": 0.0215,
+      "auc_2011_2015": 0.767,
+      "seed_range": 0.0017
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0161,
+      "auc_2011_2015": 0.764
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.0169,
+      "auc_2011_2015": 0.761
+     },
+     "both; bottom temperature as is": {
+      "expected_share": 0.0163,
+      "auc_2011_2015": 0.77,
+      "seed_range": 0.0022
+     },
+     "both; bottom temperature trend corrected": {
+      "expected_share": 0.0151,
+      "auc_2011_2015": 0.77,
+      "seed_range": 0.0026
+     },
+     "both; bottom temperature corrected year by year": {
+      "expected_share": 0.0164,
+      "auc_2011_2015": 0.769,
+      "seed_range": 0.0032
+     },
+     "both; bottom temperature left out": {
+      "expected_share": 0.0205,
+      "auc_2011_2015": 0.776,
+      "seed_range": 0.0038
+     },
+     "both; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0175,
+      "auc_2011_2015": 0.763
+     },
+     "both; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.018,
+      "auc_2011_2015": 0.761
+     }
+    }
+   },
+   "forecasts_1_14_days": [
+    {
+     "source": "GLORYS on the day",
+     "lead_days": 0,
+     "auc": 0.782,
+     "agreement": 1.0,
+     "auc_with_place": 0.795,
+     "agreement_with_place": 1.0
+    },
+    {
+     "source": "world model",
+     "lead_days": 1,
+     "auc": 0.782,
+     "agreement": 0.977,
+     "auc_with_place": 0.795,
+     "agreement_with_place": 0.984,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.04,
+      "surface_temperature_degC": 0.06,
+      "mixed_layer_depth_m": 1.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 3,
+     "auc": 0.782,
+     "agreement": 0.963,
+     "auc_with_place": 0.795,
+     "agreement_with_place": 0.968,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.087,
+      "surface_temperature_degC": 0.107,
+      "mixed_layer_depth_m": 2.8
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 7,
+     "auc": 0.783,
+     "agreement": 0.951,
+     "auc_with_place": 0.797,
+     "agreement_with_place": 0.945,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.142,
+      "surface_temperature_degC": 0.167,
+      "mixed_layer_depth_m": 3.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 14,
+     "auc": 0.785,
+     "agreement": 0.922,
+     "auc_with_place": 0.797,
+     "agreement_with_place": 0.918,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.212,
+      "surface_temperature_degC": 0.324,
+      "mixed_layer_depth_m": 5.4
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 1,
+     "auc": 0.782,
+     "agreement": 0.971,
+     "auc_with_place": 0.793,
+     "agreement_with_place": 0.975,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.061,
+      "surface_temperature_degC": 0.209,
+      "mixed_layer_depth_m": 2.9
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 3,
+     "auc": 0.782,
+     "agreement": 0.94,
+     "auc_with_place": 0.791,
+     "agreement_with_place": 0.948,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.148,
+      "surface_temperature_degC": 0.443,
+      "mixed_layer_depth_m": 5.3
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 7,
+     "auc": 0.783,
+     "agreement": 0.897,
+     "auc_with_place": 0.796,
+     "agreement_with_place": 0.906,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.263,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.7
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 14,
+     "auc": 0.781,
+     "agreement": 0.827,
+     "auc_with_place": 0.793,
+     "agreement_with_place": 0.846,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.416,
+      "surface_temperature_degC": 1.446,
+      "mixed_layer_depth_m": 8.7
+     }
+    },
+    {
+     "source": "climatology",
+     "lead_days": null,
+     "auc": 0.785,
+     "agreement": 0.837,
+     "auc_with_place": 0.798,
+     "agreement_with_place": 0.872,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.876,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.1
+     }
+    },
+    {
+     "source": "place and season only",
+     "lead_days": null,
+     "auc": 0.789
+    }
+   ],
+   "outlooks_8_90_days": {
+    "20261201T095128Z": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.778,
+      "agreement": 1.0,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.78,
+      "agreement": 0.841,
+      "auc_with_place": 0.795,
+      "agreement_with_place": 0.875,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.777,
+      "agreement": 0.953,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 0.964,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.776,
+      "agreement": 0.911,
+      "auc_with_place": 0.788,
+      "agreement_with_place": 0.922,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.3,
+       "surface_temperature_degC": 0.594,
+       "mixed_layer_depth_m": 7.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.773,
+      "agreement": 0.872,
+      "auc_with_place": 0.784,
+      "agreement_with_place": 0.883,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.558,
+       "surface_temperature_degC": 1.14,
+       "mixed_layer_depth_m": 11.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.777,
+      "agreement": 0.834,
+      "auc_with_place": 0.786,
+      "agreement_with_place": 0.854,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.795,
+       "surface_temperature_degC": 1.434,
+       "mixed_layer_depth_m": 14.3
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.778,
+      "agreement": 0.951,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 0.966,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.6
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.778,
+      "agreement": 0.905,
+      "auc_with_place": 0.79,
+      "agreement_with_place": 0.922,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.312,
+       "surface_temperature_degC": 0.484,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.778,
+      "agreement": 0.885,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 0.905,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.635,
+       "surface_temperature_degC": 0.755,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.779,
+      "agreement": 0.873,
+      "auc_with_place": 0.794,
+      "agreement_with_place": 0.895,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.774,
+       "surface_temperature_degC": 0.8,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.782,
+      "agreement": 0.907,
+      "auc_with_place": 0.793,
+      "agreement_with_place": 0.925,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.781,
+      "agreement": 0.882,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 0.905,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.78,
+      "agreement": 0.872,
+      "auc_with_place": 0.796,
+      "agreement_with_place": 0.899,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.778,
+      "agreement": 0.866,
+      "auc_with_place": 0.795,
+      "agreement_with_place": 0.894,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.783
+     }
+    ],
+    "legacy-step256948": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.778,
+      "agreement": 1.0,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.78,
+      "agreement": 0.841,
+      "auc_with_place": 0.795,
+      "agreement_with_place": 0.875,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.779,
+      "agreement": 0.938,
+      "auc_with_place": 0.793,
+      "agreement_with_place": 0.95,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.182,
+       "surface_temperature_degC": 0.239,
+       "mixed_layer_depth_m": 4.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.779,
+      "agreement": 0.872,
+      "auc_with_place": 0.79,
+      "agreement_with_place": 0.883,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.348,
+       "surface_temperature_degC": 0.88,
+       "mixed_layer_depth_m": 8.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.774,
+      "agreement": 0.845,
+      "auc_with_place": 0.784,
+      "agreement_with_place": 0.852,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.632,
+       "surface_temperature_degC": 1.497,
+       "mixed_layer_depth_m": 13.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.781,
+      "agreement": 0.812,
+      "auc_with_place": 0.79,
+      "agreement_with_place": 0.821,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.942,
+       "surface_temperature_degC": 1.759,
+       "mixed_layer_depth_m": 16.4
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.78,
+      "agreement": 0.941,
+      "auc_with_place": 0.793,
+      "agreement_with_place": 0.953,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.183,
+       "surface_temperature_degC": 0.222,
+       "mixed_layer_depth_m": 4.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.782,
+      "agreement": 0.897,
+      "auc_with_place": 0.794,
+      "agreement_with_place": 0.907,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.381,
+       "surface_temperature_degC": 0.585,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.78,
+      "agreement": 0.87,
+      "auc_with_place": 0.795,
+      "agreement_with_place": 0.893,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.692,
+       "surface_temperature_degC": 0.789,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.779,
+      "agreement": 0.86,
+      "auc_with_place": 0.793,
+      "agreement_with_place": 0.888,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.809,
+       "surface_temperature_degC": 0.817,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.782,
+      "agreement": 0.907,
+      "auc_with_place": 0.793,
+      "agreement_with_place": 0.925,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.781,
+      "agreement": 0.882,
+      "auc_with_place": 0.792,
+      "agreement_with_place": 0.905,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.78,
+      "agreement": 0.872,
+      "auc_with_place": 0.796,
+      "agreement_with_place": 0.899,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.778,
+      "agreement": 0.866,
+      "auc_with_place": 0.795,
+      "agreement_with_place": 0.894,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.783
+     }
+    ]
+   }
+  },
+  {
+   "id": "minke",
+   "name": "minke whale",
+   "scientific_name": "Balaenoptera acutorostrata",
+   "cell_days_with_species": 694,
+   "share_of_cell_days": 0.0198,
+   "survey_models": {
+    "effort_only": {
+     "auc_held_out_years": 0.689,
+     "auc_trained_2006_2010_tested_2011_2015": 0.654,
+     "expected_share_2011_2015": 0.021
+    },
+    "place_and_season": {
+     "auc_held_out_years": 0.799,
+     "auc_trained_2006_2010_tested_2011_2015": 0.75,
+     "expected_share_2011_2015": 0.02
+    },
+    "ocean_conditions_and_prey": {
+     "auc_held_out_years": 0.802,
+     "auc_trained_2006_2010_tested_2011_2015": 0.761,
+     "expected_share_2011_2015": 0.02
+    },
+    "place_conditions_and_prey": {
+     "auc_held_out_years": 0.813,
+     "auc_trained_2006_2010_tested_2011_2015": 0.766,
+     "expected_share_2011_2015": 0.019
+    },
+    "presence_only_old_design": {
+     "auc_held_out_years": 0.758,
+     "auc_trained_2006_2010_tested_2011_2015": 0.679
+    },
+    "duke_density_model": {
+     "auc_held_out_years": 0.776,
+     "auc_trained_2006_2010_tested_2011_2015": 0.754
+    }
+   },
+   "shift_2010": {
+    "seen_2006_2010": 0.0191,
+    "seen_2011_2015": 0.0207,
+    "expected_2011_2015": {
+     "place and season": {
+      "expected_share": 0.0199,
+      "auc_2011_2015": 0.75
+     },
+     "ocean conditions and prey; bottom temperature as is": {
+      "expected_share": 0.0209,
+      "auc_2011_2015": 0.766,
+      "seed_range": 0.002
+     },
+     "ocean conditions and prey; bottom temperature trend corrected": {
+      "expected_share": 0.0196,
+      "auc_2011_2015": 0.764,
+      "seed_range": 0.0019
+     },
+     "ocean conditions and prey; bottom temperature corrected year by year": {
+      "expected_share": 0.0204,
+      "auc_2011_2015": 0.77,
+      "seed_range": 0.0024
+     },
+     "ocean conditions and prey; bottom temperature left out": {
+      "expected_share": 0.0205,
+      "auc_2011_2015": 0.769,
+      "seed_range": 0.0012
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0201,
+      "auc_2011_2015": 0.76
+     },
+     "ocean conditions and prey; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.0204,
+      "auc_2011_2015": 0.763
+     },
+     "both; bottom temperature as is": {
+      "expected_share": 0.0193,
+      "auc_2011_2015": 0.768,
+      "seed_range": 0.0012
+     },
+     "both; bottom temperature trend corrected": {
+      "expected_share": 0.0188,
+      "auc_2011_2015": 0.767,
+      "seed_range": 0.002
+     },
+     "both; bottom temperature corrected year by year": {
+      "expected_share": 0.018,
+      "auc_2011_2015": 0.766,
+      "seed_range": 0.0022
+     },
+     "both; bottom temperature left out": {
+      "expected_share": 0.0183,
+      "auc_2011_2015": 0.772,
+      "seed_range": 0.0023
+     },
+     "both; bottom temperature trained as is, fed trend corrected 2011-2015 values": {
+      "expected_share": 0.0193,
+      "auc_2011_2015": 0.765
+     },
+     "both; bottom temperature trained as is, fed corrected year by year 2011-2015 values": {
+      "expected_share": 0.0194,
+      "auc_2011_2015": 0.766
+     }
+    }
+   },
+   "forecasts_1_14_days": [
+    {
+     "source": "GLORYS on the day",
+     "lead_days": 0,
+     "auc": 0.796,
+     "agreement": 1.0,
+     "auc_with_place": 0.81,
+     "agreement_with_place": 1.0
+    },
+    {
+     "source": "world model",
+     "lead_days": 1,
+     "auc": 0.796,
+     "agreement": 0.989,
+     "auc_with_place": 0.811,
+     "agreement_with_place": 0.989,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.04,
+      "surface_temperature_degC": 0.06,
+      "mixed_layer_depth_m": 1.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 3,
+     "auc": 0.795,
+     "agreement": 0.982,
+     "auc_with_place": 0.81,
+     "agreement_with_place": 0.983,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.087,
+      "surface_temperature_degC": 0.107,
+      "mixed_layer_depth_m": 2.8
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 7,
+     "auc": 0.795,
+     "agreement": 0.974,
+     "auc_with_place": 0.81,
+     "agreement_with_place": 0.974,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.142,
+      "surface_temperature_degC": 0.167,
+      "mixed_layer_depth_m": 3.7
+     }
+    },
+    {
+     "source": "world model",
+     "lead_days": 14,
+     "auc": 0.796,
+     "agreement": 0.957,
+     "auc_with_place": 0.81,
+     "agreement_with_place": 0.954,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.212,
+      "surface_temperature_degC": 0.324,
+      "mixed_layer_depth_m": 5.4
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 1,
+     "auc": 0.795,
+     "agreement": 0.985,
+     "auc_with_place": 0.809,
+     "agreement_with_place": 0.988,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.061,
+      "surface_temperature_degC": 0.209,
+      "mixed_layer_depth_m": 2.9
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 3,
+     "auc": 0.796,
+     "agreement": 0.971,
+     "auc_with_place": 0.809,
+     "agreement_with_place": 0.976,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.148,
+      "surface_temperature_degC": 0.443,
+      "mixed_layer_depth_m": 5.3
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 7,
+     "auc": 0.795,
+     "agreement": 0.95,
+     "auc_with_place": 0.806,
+     "agreement_with_place": 0.96,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.263,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.7
+     }
+    },
+    {
+     "source": "persistence",
+     "lead_days": 14,
+     "auc": 0.798,
+     "agreement": 0.925,
+     "auc_with_place": 0.808,
+     "agreement_with_place": 0.941,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.416,
+      "surface_temperature_degC": 1.446,
+      "mixed_layer_depth_m": 8.7
+     }
+    },
+    {
+     "source": "climatology",
+     "lead_days": null,
+     "auc": 0.797,
+     "agreement": 0.936,
+     "auc_with_place": 0.811,
+     "agreement_with_place": 0.954,
+     "mean_abs_difference_from_glorys": {
+      "bottom_temperature_degC": 0.876,
+      "surface_temperature_degC": 0.821,
+      "mixed_layer_depth_m": 6.1
+     }
+    },
+    {
+     "source": "place and season only",
+     "lead_days": null,
+     "auc": 0.796
+    }
+   ],
+   "outlooks_8_90_days": {
+    "20261201T095128Z": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.789,
+      "agreement": 1.0,
+      "auc_with_place": 0.804,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.791,
+      "agreement": 0.941,
+      "auc_with_place": 0.804,
+      "agreement_with_place": 0.958,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.789,
+      "agreement": 0.973,
+      "auc_with_place": 0.804,
+      "agreement_with_place": 0.964,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.789,
+      "agreement": 0.937,
+      "auc_with_place": 0.803,
+      "agreement_with_place": 0.934,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.3,
+       "surface_temperature_degC": 0.594,
+       "mixed_layer_depth_m": 7.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.789,
+      "agreement": 0.903,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.911,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.558,
+       "surface_temperature_degC": 1.14,
+       "mixed_layer_depth_m": 11.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.787,
+      "agreement": 0.884,
+      "auc_with_place": 0.803,
+      "agreement_with_place": 0.896,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.795,
+       "surface_temperature_degC": 1.434,
+       "mixed_layer_depth_m": 14.3
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.79,
+      "agreement": 0.974,
+      "auc_with_place": 0.803,
+      "agreement_with_place": 0.967,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.165,
+       "surface_temperature_degC": 0.176,
+       "mixed_layer_depth_m": 3.6
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.79,
+      "agreement": 0.945,
+      "auc_with_place": 0.804,
+      "agreement_with_place": 0.945,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.312,
+       "surface_temperature_degC": 0.484,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.794,
+      "agreement": 0.944,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.953,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.635,
+       "surface_temperature_degC": 0.755,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.792,
+      "agreement": 0.94,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.948,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.774,
+       "surface_temperature_degC": 0.8,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.793,
+      "agreement": 0.957,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.962,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.793,
+      "agreement": 0.945,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.941,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.791,
+      "agreement": 0.938,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.936,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.792,
+      "agreement": 0.938,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.941,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.791
+     }
+    ],
+    "legacy-step256948": [
+     {
+      "source": "GLORYS on the day",
+      "lead_days": 0,
+      "auc": 0.789,
+      "agreement": 1.0,
+      "auc_with_place": 0.804,
+      "agreement_with_place": 1.0
+     },
+     {
+      "source": "climatology",
+      "lead_days": null,
+      "auc": 0.791,
+      "agreement": 0.941,
+      "auc_with_place": 0.804,
+      "agreement_with_place": 0.958,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.88,
+       "surface_temperature_degC": 0.829,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.79,
+      "agreement": 0.963,
+      "auc_with_place": 0.804,
+      "agreement_with_place": 0.958,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.182,
+       "surface_temperature_degC": 0.239,
+       "mixed_layer_depth_m": 4.4
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.785,
+      "agreement": 0.911,
+      "auc_with_place": 0.8,
+      "agreement_with_place": 0.91,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.348,
+       "surface_temperature_degC": 0.88,
+       "mixed_layer_depth_m": 8.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.79,
+      "agreement": 0.886,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.899,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.632,
+       "surface_temperature_degC": 1.497,
+       "mixed_layer_depth_m": 13.8
+      }
+     },
+     {
+      "source": "world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.784,
+      "agreement": 0.869,
+      "auc_with_place": 0.794,
+      "agreement_with_place": 0.878,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.942,
+       "surface_temperature_degC": 1.759,
+       "mixed_layer_depth_m": 16.4
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.791,
+      "agreement": 0.965,
+      "auc_with_place": 0.804,
+      "agreement_with_place": 0.962,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.183,
+       "surface_temperature_degC": 0.222,
+       "mixed_layer_depth_m": 4.0
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.79,
+      "agreement": 0.942,
+      "auc_with_place": 0.803,
+      "agreement_with_place": 0.945,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.381,
+       "surface_temperature_degC": 0.585,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.792,
+      "agreement": 0.945,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.952,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.692,
+       "surface_temperature_degC": 0.789,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped world model",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.792,
+      "agreement": 0.941,
+      "auc_with_place": 0.807,
+      "agreement_with_place": 0.943,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.809,
+       "surface_temperature_degC": 0.817,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       8,
+       14
+      ],
+      "auc": 0.793,
+      "agreement": 0.957,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.962,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.363,
+       "surface_temperature_degC": 0.582,
+       "mixed_layer_depth_m": 5.4
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       24,
+       30
+      ],
+      "auc": 0.793,
+      "agreement": 0.945,
+      "auc_with_place": 0.808,
+      "agreement_with_place": 0.941,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.533,
+       "surface_temperature_degC": 0.714,
+       "mixed_layer_depth_m": 5.8
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       54,
+       60
+      ],
+      "auc": 0.791,
+      "agreement": 0.938,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.936,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.688,
+       "surface_temperature_degC": 0.773,
+       "mixed_layer_depth_m": 6.0
+      }
+     },
+     {
+      "source": "damped persistence",
+      "lead_days": [
+       84,
+       90
+      ],
+      "auc": 0.792,
+      "agreement": 0.938,
+      "auc_with_place": 0.806,
+      "agreement_with_place": 0.941,
+      "mean_abs_difference_from_glorys": {
+       "bottom_temperature_degC": 0.75,
+       "surface_temperature_degC": 0.785,
+       "mixed_layer_depth_m": 5.9
+      }
+     },
+     {
+      "source": "place and season only",
+      "lead_days": null,
+      "auc": 0.791
+     }
+    ]
+   }
+  }
+ ],
+ "bottom_temperature_corrections": [
+  {
+   "region": "Gulf of Maine",
+   "points": 2910,
+   "years": 17,
+   "measured_trend_degC_per_decade": 0.81,
+   "glorys_trend_degC_per_decade": 1.07,
+   "trend_correction_degC_per_decade": -0.26,
+   "year_by_year_correction_2011_2015_minus_2006_2010_degC": -0.18,
+   "bottom_warming_at_surveyed_cell_days_2011_2015_minus_2006_2010_degC": {
+    "glorys_as_is": 0.99,
+    "trend_corrected": 0.85,
+    "corrected_year_by_year": 0.79
+   }
+  },
+  {
+   "region": "Georges Bank",
+   "points": 5069,
+   "years": 17,
+   "measured_trend_degC_per_decade": 1.05,
+   "glorys_trend_degC_per_decade": 0.84,
+   "trend_correction_degC_per_decade": 0.21,
+   "year_by_year_correction_2011_2015_minus_2006_2010_degC": -0.29,
+   "bottom_warming_at_surveyed_cell_days_2011_2015_minus_2006_2010_degC": {
+    "glorys_as_is": 1.08,
+    "trend_corrected": 1.2,
+    "corrected_year_by_year": 0.74
+   }
+  },
+  {
+   "region": "Mid-Atlantic Bight",
+   "points": 8220,
+   "years": 18,
+   "measured_trend_degC_per_decade": 0.86,
+   "glorys_trend_degC_per_decade": 0.85,
+   "trend_correction_degC_per_decade": 0.0,
+   "year_by_year_correction_2011_2015_minus_2006_2010_degC": -0.34,
+   "bottom_warming_at_surveyed_cell_days_2011_2015_minus_2006_2010_degC": {
+    "glorys_as_is": 0.19,
+    "trend_corrected": 0.19,
+    "corrected_year_by_year": -0.31
+   }
+  }
+ ]
+}

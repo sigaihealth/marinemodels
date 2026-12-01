@@ -1,0 +1,2275 @@
+{
+ "generated_utc": "2026-12-01T21:38:28Z",
+ "leads_shown": [
+  1,
+  3,
+  7,
+  14,
+  21,
+  30,
+  45,
+  60,
+  75,
+  90
+ ],
+ "runs": [
+  {
+   "run_id": "legacy-step256948",
+   "root": "nes",
+   "against_glorys_issue_days_from_2021": {
+    "surface_temperature": {
+     "units": "degC",
+     "rows": [
+      {
+       "lead_days": 1,
+       "rmse": {
+        "world_model": 0.277,
+        "damped_world_model": 0.278,
+        "damped_persistence": 0.626,
+        "anomaly_persistence": 0.595,
+        "climatology": 1.909
+       },
+       "world_model_bias": 0.009,
+       "world_model_anomaly_r": 0.989
+      },
+      {
+       "lead_days": 3,
+       "rmse": {
+        "world_model": 0.72,
+        "damped_world_model": 0.718,
+        "damped_persistence": 1.14,
+        "anomaly_persistence": 1.195,
+        "climatology": 1.924
+       },
+       "world_model_bias": 0.059,
+       "world_model_anomaly_r": 0.928
+      },
+      {
+       "lead_days": 7,
+       "rmse": {
+        "world_model": 1.272,
+        "damped_world_model": 1.258,
+        "damped_persistence": 1.479,
+        "anomaly_persistence": 1.638,
+        "climatology": 1.911
+       },
+       "world_model_bias": 0.196,
+       "world_model_anomaly_r": 0.773
+      },
+      {
+       "lead_days": 14,
+       "rmse": {
+        "world_model": 1.818,
+        "damped_world_model": 1.738,
+        "damped_persistence": 1.696,
+        "anomaly_persistence": 1.993,
+        "climatology": 1.91
+       },
+       "world_model_bias": 0.389,
+       "world_model_anomaly_r": 0.539
+      },
+      {
+       "lead_days": 21,
+       "rmse": {
+        "world_model": 2.085,
+        "damped_world_model": 1.868,
+        "damped_persistence": 1.776,
+        "anomaly_persistence": 2.161,
+        "climatology": 1.909
+       },
+       "world_model_bias": 0.542,
+       "world_model_anomaly_r": 0.404
+      },
+      {
+       "lead_days": 30,
+       "rmse": {
+        "world_model": 2.315,
+        "damped_world_model": 1.892,
+        "damped_persistence": 1.82,
+        "anomaly_persistence": 2.269,
+        "climatology": 1.912
+       },
+       "world_model_bias": 0.71,
+       "world_model_anomaly_r": 0.29
+      },
+      {
+       "lead_days": 45,
+       "rmse": {
+        "world_model": 2.565,
+        "damped_world_model": 1.896,
+        "damped_persistence": 1.866,
+        "anomaly_persistence": 2.398,
+        "climatology": 1.919
+       },
+       "world_model_bias": 0.913,
+       "world_model_anomaly_r": 0.189
+      },
+      {
+       "lead_days": 60,
+       "rmse": {
+        "world_model": 2.742,
+        "damped_world_model": 1.895,
+        "damped_persistence": 1.872,
+        "anomaly_persistence": 2.445,
+        "climatology": 1.914
+       },
+       "world_model_bias": 1.068,
+       "world_model_anomaly_r": 0.133
+      },
+      {
+       "lead_days": 75,
+       "rmse": {
+        "world_model": 2.902,
+        "damped_world_model": 1.899,
+        "damped_persistence": 1.882,
+        "anomaly_persistence": 2.5,
+        "climatology": 1.912
+       },
+       "world_model_bias": 1.184,
+       "world_model_anomaly_r": 0.099
+      },
+      {
+       "lead_days": 90,
+       "rmse": {
+        "world_model": 3.073,
+        "damped_world_model": 1.902,
+        "damped_persistence": 1.878,
+        "anomaly_persistence": 2.504,
+        "climatology": 1.908
+       },
+       "world_model_bias": 1.289,
+       "world_model_anomaly_r": 0.061
+      }
+     ],
+     "world_model_worse_than_climatology_from_day": 16,
+     "damped_persistence_beats_damped_world_model_from_day": 13,
+     "share_of_anomaly_kept": [
+      {
+       "lead_days": 1,
+       "world_model": 1.0,
+       "persistence": 0.84
+      },
+      {
+       "lead_days": 3,
+       "world_model": 1.0,
+       "persistence": 0.78
+      },
+      {
+       "lead_days": 7,
+       "world_model": 0.99,
+       "persistence": 0.62
+      },
+      {
+       "lead_days": 14,
+       "world_model": 0.93,
+       "persistence": 0.45
+      },
+      {
+       "lead_days": 21,
+       "world_model": 0.8,
+       "persistence": 0.36
+      },
+      {
+       "lead_days": 30,
+       "world_model": 0.58,
+       "persistence": 0.28
+      },
+      {
+       "lead_days": 45,
+       "world_model": 0.33,
+       "persistence": 0.21
+      },
+      {
+       "lead_days": 60,
+       "world_model": 0.19,
+       "persistence": 0.17
+      },
+      {
+       "lead_days": 75,
+       "world_model": 0.12,
+       "persistence": 0.15
+      },
+      {
+       "lead_days": 90,
+       "world_model": 0.08,
+       "persistence": 0.14
+      }
+     ]
+    },
+    "bottom_temperature": {
+     "units": "degC",
+     "rows": [
+      {
+       "lead_days": 1,
+       "rmse": {
+        "world_model": 0.113,
+        "damped_world_model": 0.113,
+        "damped_persistence": 0.184,
+        "anomaly_persistence": 0.175,
+        "climatology": 0.915
+       },
+       "world_model_bias": 0.002,
+       "world_model_anomaly_r": 0.992
+      },
+      {
+       "lead_days": 3,
+       "rmse": {
+        "world_model": 0.31,
+        "damped_world_model": 0.31,
+        "damped_persistence": 0.353,
+        "anomaly_persistence": 0.357,
+        "climatology": 0.917
+       },
+       "world_model_bias": 0.009,
+       "world_model_anomaly_r": 0.941
+      },
+      {
+       "lead_days": 7,
+       "rmse": {
+        "world_model": 0.507,
+        "damped_world_model": 0.505,
+        "damped_persistence": 0.504,
+        "anomaly_persistence": 0.524,
+        "climatology": 0.913
+       },
+       "world_model_bias": 0.022,
+       "world_model_anomaly_r": 0.838
+      },
+      {
+       "lead_days": 14,
+       "rmse": {
+        "world_model": 0.694,
+        "damped_world_model": 0.681,
+        "damped_persistence": 0.627,
+        "anomaly_persistence": 0.671,
+        "climatology": 0.913
+       },
+       "world_model_bias": 0.048,
+       "world_model_anomaly_r": 0.697
+      },
+      {
+       "lead_days": 21,
+       "rmse": {
+        "world_model": 0.821,
+        "damped_world_model": 0.774,
+        "damped_persistence": 0.697,
+        "anomaly_persistence": 0.764,
+        "climatology": 0.914
+       },
+       "world_model_bias": 0.072,
+       "world_model_anomaly_r": 0.587
+      },
+      {
+       "lead_days": 30,
+       "rmse": {
+        "world_model": 0.962,
+        "damped_world_model": 0.84,
+        "damped_persistence": 0.764,
+        "anomaly_persistence": 0.858,
+        "climatology": 0.921
+       },
+       "world_model_bias": 0.108,
+       "world_model_anomaly_r": 0.468
+      },
+      {
+       "lead_days": 45,
+       "rmse": {
+        "world_model": 1.115,
+        "damped_world_model": 0.868,
+        "damped_persistence": 0.81,
+        "anomaly_persistence": 0.937,
+        "climatology": 0.917
+       },
+       "world_model_bias": 0.16,
+       "world_model_anomaly_r": 0.35
+      },
+      {
+       "lead_days": 60,
+       "rmse": {
+        "world_model": 1.239,
+        "damped_world_model": 0.879,
+        "damped_persistence": 0.832,
+        "anomaly_persistence": 0.979,
+        "climatology": 0.915
+       },
+       "world_model_bias": 0.206,
+       "world_model_anomaly_r": 0.276
+      },
+      {
+       "lead_days": 75,
+       "rmse": {
+        "world_model": 1.342,
+        "damped_world_model": 0.885,
+        "damped_persistence": 0.848,
+        "anomaly_persistence": 1.019,
+        "climatology": 0.913
+       },
+       "world_model_bias": 0.247,
+       "world_model_anomaly_r": 0.228
+      },
+      {
+       "lead_days": 90,
+       "rmse": {
+        "world_model": 1.442,
+        "damped_world_model": 0.89,
+        "damped_persistence": 0.856,
+        "anomaly_persistence": 1.042,
+        "climatology": 0.91
+       },
+       "world_model_bias": 0.291,
+       "world_model_anomaly_r": 0.185
+      }
+     ],
+     "world_model_worse_than_climatology_from_day": 28,
+     "damped_persistence_beats_damped_world_model_from_day": 7,
+     "share_of_anomaly_kept": [
+      {
+       "lead_days": 1,
+       "world_model": 1.0,
+       "persistence": 0.92
+      },
+      {
+       "lead_days": 3,
+       "world_model": 0.99,
+       "persistence": 0.9
+      },
+      {
+       "lead_days": 7,
+       "world_model": 0.99,
+       "persistence": 0.8
+      },
+      {
+       "lead_days": 14,
+       "world_model": 0.96,
+       "persistence": 0.68
+      },
+      {
+       "lead_days": 21,
+       "world_model": 0.87,
+       "persistence": 0.61
+      },
+      {
+       "lead_days": 30,
+       "world_model": 0.7,
+       "persistence": 0.52
+      },
+      {
+       "lead_days": 45,
+       "world_model": 0.47,
+       "persistence": 0.43
+      },
+      {
+       "lead_days": 60,
+       "world_model": 0.33,
+       "persistence": 0.37
+      },
+      {
+       "lead_days": 75,
+       "world_model": 0.23,
+       "persistence": 0.33
+      },
+      {
+       "lead_days": 90,
+       "world_model": 0.17,
+       "persistence": 0.3
+      }
+     ]
+    },
+    "mixed_layer_depth": {
+     "units": "m",
+     "rows": [
+      {
+       "lead_days": 1,
+       "rmse": {
+        "world_model": 13.55,
+        "damped_world_model": 13.538,
+        "damped_persistence": 17.824,
+        "anomaly_persistence": 17.574,
+        "climatology": 30.414
+       },
+       "world_model_bias": -1.087,
+       "world_model_anomaly_r": 0.896
+      },
+      {
+       "lead_days": 3,
+       "rmse": {
+        "world_model": 23.165,
+        "damped_world_model": 23.092,
+        "damped_persistence": 25.185,
+        "anomaly_persistence": 28.755,
+        "climatology": 30.275
+       },
+       "world_model_bias": -3.27,
+       "world_model_anomaly_r": 0.665
+      },
+      {
+       "lead_days": 7,
+       "rmse": {
+        "world_model": 29.581,
+        "damped_world_model": 29.25,
+        "damped_persistence": 28.252,
+        "anomaly_persistence": 34.187,
+        "climatology": 30.434
+       },
+       "world_model_bias": -6.091,
+       "world_model_anomaly_r": 0.434
+      },
+      {
+       "lead_days": 14,
+       "rmse": {
+        "world_model": 33.612,
+        "damped_world_model": 31.865,
+        "damped_persistence": 29.513,
+        "anomaly_persistence": 37.399,
+        "climatology": 30.429
+       },
+       "world_model_bias": -6.606,
+       "world_model_anomaly_r": 0.249
+      },
+      {
+       "lead_days": 21,
+       "rmse": {
+        "world_model": 34.846,
+        "damped_world_model": 31.21,
+        "damped_persistence": 30.054,
+        "anomaly_persistence": 39.819,
+        "climatology": 30.427
+       },
+       "world_model_bias": -6.277,
+       "world_model_anomaly_r": 0.184
+      },
+      {
+       "lead_days": 30,
+       "rmse": {
+        "world_model": 36.146,
+        "damped_world_model": 30.366,
+        "damped_persistence": 29.896,
+        "anomaly_persistence": 40.557,
+        "climatology": 30.11
+       },
+       "world_model_bias": -6.093,
+       "world_model_anomaly_r": 0.109
+      },
+      {
+       "lead_days": 45,
+       "rmse": {
+        "world_model": 36.728,
+        "damped_world_model": 29.721,
+        "damped_persistence": 29.744,
+        "anomaly_persistence": 41.756,
+        "climatology": 29.807
+       },
+       "world_model_bias": -4.428,
+       "world_model_anomaly_r": 0.086
+      },
+      {
+       "lead_days": 60,
+       "rmse": {
+        "world_model": 35.864,
+        "damped_world_model": 28.44,
+        "damped_persistence": 28.505,
+        "anomaly_persistence": 41.424,
+        "climatology": 28.481
+       },
+       "world_model_bias": -2.163,
+       "world_model_anomaly_r": 0.105
+      },
+      {
+       "lead_days": 75,
+       "rmse": {
+        "world_model": 35.844,
+        "damped_world_model": 27.463,
+        "damped_persistence": 27.529,
+        "anomaly_persistence": 40.883,
+        "climatology": 27.465
+       },
+       "world_model_bias": -0.161,
+       "world_model_anomaly_r": 0.123
+      },
+      {
+       "lead_days": 90,
+       "rmse": {
+        "world_model": 37.616,
+        "damped_world_model": 27.213,
+        "damped_persistence": 27.283,
+        "anomaly_persistence": 40.929,
+        "climatology": 27.24
+       },
+       "world_model_bias": 0.021,
+       "world_model_anomaly_r": 0.105
+      }
+     ],
+     "world_model_worse_than_climatology_from_day": 8,
+     "damped_persistence_beats_damped_world_model_from_day": 6,
+     "share_of_anomaly_kept": [
+      {
+       "lead_days": 1,
+       "world_model": 0.96,
+       "persistence": 0.57
+      },
+      {
+       "lead_days": 3,
+       "world_model": 0.95,
+       "persistence": 0.49
+      },
+      {
+       "lead_days": 7,
+       "world_model": 0.9,
+       "persistence": 0.29
+      },
+      {
+       "lead_days": 14,
+       "world_model": 0.75,
+       "persistence": 0.17
+      },
+      {
+       "lead_days": 21,
+       "world_model": 0.53,
+       "persistence": 0.13
+      },
+      {
+       "lead_days": 30,
+       "world_model": 0.28,
+       "persistence": 0.1
+      },
+      {
+       "lead_days": 45,
+       "world_model": 0.1,
+       "persistence": 0.05
+      },
+      {
+       "lead_days": 60,
+       "world_model": 0.04,
+       "persistence": 0.04
+      },
+      {
+       "lead_days": 75,
+       "world_model": 0.02,
+       "persistence": 0.02
+      },
+      {
+       "lead_days": 90,
+       "world_model": 0.01,
+       "persistence": 0.01
+      }
+     ]
+    }
+   },
+   "bottom_temperature_against_noaa": {
+    "mean_abs_error_by_lead_1_90_days": {
+     "Gulf of Maine": [
+      {
+       "lead_days": "1-7",
+       "forecasts": 2910,
+       "world_model": 0.876,
+       "damped_world_model": 0.874,
+       "damped_persistence": 0.87,
+       "climatology": 0.958,
+       "glorys_on_the_day": 0.877
+      },
+      {
+       "lead_days": "8-14",
+       "forecasts": 2910,
+       "world_model": 0.874,
+       "damped_world_model": 0.865,
+       "damped_persistence": 0.879,
+       "climatology": 0.958,
+       "glorys_on_the_day": 0.877
+      },
+      {
+       "lead_days": "15-30",
+       "forecasts": 6690,
+       "world_model": 0.918,
+       "damped_world_model": 0.869,
+       "damped_persistence": 0.894,
+       "climatology": 0.965,
+       "glorys_on_the_day": 0.883
+      },
+      {
+       "lead_days": "31-60",
+       "forecasts": 12554,
+       "world_model": 1.048,
+       "damped_world_model": 0.891,
+       "damped_persistence": 0.884,
+       "climatology": 0.962,
+       "glorys_on_the_day": 0.879
+      },
+      {
+       "lead_days": "61-90",
+       "forecasts": 12207,
+       "world_model": 1.202,
+       "damped_world_model": 0.927,
+       "damped_persistence": 0.888,
+       "climatology": 0.956,
+       "glorys_on_the_day": 0.878
+      }
+     ],
+     "Georges Bank": [
+      {
+       "lead_days": "1-7",
+       "forecasts": 5069,
+       "world_model": 1.399,
+       "damped_world_model": 1.396,
+       "damped_persistence": 1.389,
+       "climatology": 1.439,
+       "glorys_on_the_day": 1.405
+      },
+      {
+       "lead_days": "8-14",
+       "forecasts": 5069,
+       "world_model": 1.4,
+       "damped_world_model": 1.389,
+       "damped_persistence": 1.377,
+       "climatology": 1.439,
+       "glorys_on_the_day": 1.405
+      },
+      {
+       "lead_days": "15-30",
+       "forecasts": 11435,
+       "world_model": 1.438,
+       "damped_world_model": 1.375,
+       "damped_persistence": 1.389,
+       "climatology": 1.438,
+       "glorys_on_the_day": 1.403
+      },
+      {
+       "lead_days": "31-60",
+       "forecasts": 21863,
+       "world_model": 1.621,
+       "damped_world_model": 1.403,
+       "damped_persistence": 1.401,
+       "climatology": 1.438,
+       "glorys_on_the_day": 1.407
+      },
+      {
+       "lead_days": "61-90",
+       "forecasts": 21495,
+       "world_model": 1.876,
+       "damped_world_model": 1.439,
+       "damped_persistence": 1.42,
+       "climatology": 1.444,
+       "glorys_on_the_day": 1.414
+      }
+     ],
+     "Mid-Atlantic Bight": [
+      {
+       "lead_days": "1-7",
+       "forecasts": 8220,
+       "world_model": 1.61,
+       "damped_world_model": 1.607,
+       "damped_persistence": 1.684,
+       "climatology": 1.789,
+       "glorys_on_the_day": 1.612
+      },
+      {
+       "lead_days": "8-14",
+       "forecasts": 8220,
+       "world_model": 1.629,
+       "damped_world_model": 1.618,
+       "damped_persistence": 1.747,
+       "climatology": 1.789,
+       "glorys_on_the_day": 1.612
+      },
+      {
+       "lead_days": "15-30",
+       "forecasts": 18888,
+       "world_model": 1.798,
+       "damped_world_model": 1.721,
+       "damped_persistence": 1.731,
+       "climatology": 1.775,
+       "glorys_on_the_day": 1.604
+      },
+      {
+       "lead_days": "31-60",
+       "forecasts": 35422,
+       "world_model": 2.192,
+       "damped_world_model": 1.835,
+       "damped_persistence": 1.757,
+       "climatology": 1.786,
+       "glorys_on_the_day": 1.609
+      },
+      {
+       "lead_days": "61-90",
+       "forecasts": 34294,
+       "world_model": 2.644,
+       "damped_world_model": 1.873,
+       "damped_persistence": 1.801,
+       "climatology": 1.812,
+       "glorys_on_the_day": 1.628
+      }
+     ],
+     "all": [
+      {
+       "lead_days": "1-7",
+       "forecasts": 16199,
+       "world_model": 1.412,
+       "damped_world_model": 1.409,
+       "damped_persistence": 1.446,
+       "climatology": 1.53,
+       "glorys_on_the_day": 1.415
+      },
+      {
+       "lead_days": "8-14",
+       "forecasts": 16199,
+       "world_model": 1.422,
+       "damped_world_model": 1.411,
+       "damped_persistence": 1.475,
+       "climatology": 1.53,
+       "glorys_on_the_day": 1.415
+      },
+      {
+       "lead_days": "15-30",
+       "forecasts": 37013,
+       "world_model": 1.528,
+       "damped_world_model": 1.46,
+       "damped_persistence": 1.474,
+       "climatology": 1.524,
+       "glorys_on_the_day": 1.411
+      },
+      {
+       "lead_days": "31-60",
+       "forecasts": 69839,
+       "world_model": 1.808,
+       "damped_world_model": 1.53,
+       "damped_persistence": 1.489,
+       "climatology": 1.529,
+       "glorys_on_the_day": 1.414
+      },
+      {
+       "lead_days": "61-90",
+       "forecasts": 67996,
+       "world_model": 2.143,
+       "damped_world_model": 1.566,
+       "damped_persistence": 1.517,
+       "climatology": 1.542,
+       "glorys_on_the_day": 1.426
+      }
+     ]
+    },
+    "by_week_1_30_days": {
+     "Gulf of Maine": [
+      {
+       "source": "GLORYS on the day",
+       "lead_days": "0",
+       "points": 2910,
+       "bias": 0.203,
+       "mean_abs_error": 0.877,
+       "rmse": 1.201,
+       "anomaly_r": 0.46
+      },
+      {
+       "source": "climatology",
+       "lead_days": "-",
+       "points": 2910,
+       "bias": 0.195,
+       "mean_abs_error": 0.958,
+       "rmse": 1.238,
+       "anomaly_r": null
+      },
+      {
+       "source": "world model",
+       "lead_days": "1-7",
+       "points": 2910,
+       "bias": 0.201,
+       "mean_abs_error": 0.876,
+       "rmse": 1.196,
+       "anomaly_r": 0.461
+      },
+      {
+       "source": "persistence",
+       "lead_days": "1-7",
+       "points": 2910,
+       "bias": 0.188,
+       "mean_abs_error": 0.92,
+       "rmse": 1.258,
+       "anomaly_r": 0.415
+      },
+      {
+       "source": "world model",
+       "lead_days": "8-14",
+       "points": 2910,
+       "bias": 0.211,
+       "mean_abs_error": 0.874,
+       "rmse": 1.186,
+       "anomaly_r": 0.475
+      },
+      {
+       "source": "persistence",
+       "lead_days": "8-14",
+       "points": 2910,
+       "bias": 0.16,
+       "mean_abs_error": 1.003,
+       "rmse": 1.356,
+       "anomaly_r": 0.336
+      },
+      {
+       "source": "world model",
+       "lead_days": "15-21",
+       "points": 2910,
+       "bias": 0.218,
+       "mean_abs_error": 0.892,
+       "rmse": 1.21,
+       "anomaly_r": 0.455
+      },
+      {
+       "source": "persistence",
+       "lead_days": "15-21",
+       "points": 2910,
+       "bias": 0.14,
+       "mean_abs_error": 1.079,
+       "rmse": 1.454,
+       "anomaly_r": 0.27
+      },
+      {
+       "source": "world model",
+       "lead_days": "22-30",
+       "points": 3780,
+       "bias": 0.198,
+       "mean_abs_error": 0.939,
+       "rmse": 1.266,
+       "anomaly_r": 0.42
+      },
+      {
+       "source": "persistence",
+       "lead_days": "22-30",
+       "points": 3780,
+       "bias": 0.033,
+       "mean_abs_error": 1.167,
+       "rmse": 1.581,
+       "anomaly_r": 0.222
+      }
+     ],
+     "Georges Bank": [
+      {
+       "source": "GLORYS on the day",
+       "lead_days": "0",
+       "points": 5069,
+       "bias": -0.058,
+       "mean_abs_error": 1.405,
+       "rmse": 1.993,
+       "anomaly_r": 0.321
+      },
+      {
+       "source": "climatology",
+       "lead_days": "-",
+       "points": 5069,
+       "bias": -0.116,
+       "mean_abs_error": 1.439,
+       "rmse": 1.933,
+       "anomaly_r": null
+      },
+      {
+       "source": "world model",
+       "lead_days": "1-7",
+       "points": 5069,
+       "bias": -0.059,
+       "mean_abs_error": 1.398,
+       "rmse": 1.982,
+       "anomaly_r": 0.324
+      },
+      {
+       "source": "persistence",
+       "lead_days": "1-7",
+       "points": 5069,
+       "bias": -0.127,
+       "mean_abs_error": 1.466,
+       "rmse": 2.056,
+       "anomaly_r": 0.266
+      },
+      {
+       "source": "world model",
+       "lead_days": "8-14",
+       "points": 5069,
+       "bias": -0.044,
+       "mean_abs_error": 1.4,
+       "rmse": 1.98,
+       "anomaly_r": 0.322
+      },
+      {
+       "source": "persistence",
+       "lead_days": "8-14",
+       "points": 5069,
+       "bias": -0.219,
+       "mean_abs_error": 1.576,
+       "rmse": 2.177,
+       "anomaly_r": 0.184
+      },
+      {
+       "source": "world model",
+       "lead_days": "15-21",
+       "points": 5069,
+       "bias": 0.004,
+       "mean_abs_error": 1.419,
+       "rmse": 2.004,
+       "anomaly_r": 0.306
+      },
+      {
+       "source": "persistence",
+       "lead_days": "15-21",
+       "points": 5069,
+       "bias": -0.317,
+       "mean_abs_error": 1.707,
+       "rmse": 2.307,
+       "anomaly_r": 0.112
+      },
+      {
+       "source": "world model",
+       "lead_days": "22-30",
+       "points": 6366,
+       "bias": 0.032,
+       "mean_abs_error": 1.453,
+       "rmse": 2.034,
+       "anomaly_r": 0.281
+      },
+      {
+       "source": "persistence",
+       "lead_days": "22-30",
+       "points": 6366,
+       "bias": -0.418,
+       "mean_abs_error": 1.842,
+       "rmse": 2.482,
+       "anomaly_r": 0.027
+      }
+     ],
+     "Mid-Atlantic Bight": [
+      {
+       "source": "GLORYS on the day",
+       "lead_days": "0",
+       "points": 8220,
+       "bias": 0.126,
+       "mean_abs_error": 1.612,
+       "rmse": 2.356,
+       "anomaly_r": 0.388
+      },
+      {
+       "source": "climatology",
+       "lead_days": "-",
+       "points": 8220,
+       "bias": 0.078,
+       "mean_abs_error": 1.789,
+       "rmse": 2.419,
+       "anomaly_r": null
+      },
+      {
+       "source": "world model",
+       "lead_days": "1-7",
+       "points": 8220,
+       "bias": 0.109,
+       "mean_abs_error": 1.61,
+       "rmse": 2.346,
+       "anomaly_r": 0.392
+      },
+      {
+       "source": "persistence",
+       "lead_days": "1-7",
+       "points": 8220,
+       "bias": 0.042,
+       "mean_abs_error": 1.757,
+       "rmse": 2.51,
+       "anomaly_r": 0.301
+      },
+      {
+       "source": "world model",
+       "lead_days": "8-14",
+       "points": 8220,
+       "bias": 0.108,
+       "mean_abs_error": 1.629,
+       "rmse": 2.358,
+       "anomaly_r": 0.382
+      },
+      {
+       "source": "persistence",
+       "lead_days": "8-14",
+       "points": 8220,
+       "bias": -0.102,
+       "mean_abs_error": 1.954,
+       "rmse": 2.702,
+       "anomaly_r": 0.212
+      },
+      {
+       "source": "world model",
+       "lead_days": "15-21",
+       "points": 8220,
+       "bias": 0.105,
+       "mean_abs_error": 1.726,
+       "rmse": 2.452,
+       "anomaly_r": 0.324
+      },
+      {
+       "source": "persistence",
+       "lead_days": "15-21",
+       "points": 8220,
+       "bias": -0.235,
+       "mean_abs_error": 2.062,
+       "rmse": 2.804,
+       "anomaly_r": 0.18
+      },
+      {
+       "source": "world model",
+       "lead_days": "22-30",
+       "points": 10668,
+       "bias": 0.088,
+       "mean_abs_error": 1.853,
+       "rmse": 2.572,
+       "anomaly_r": 0.232
+      },
+      {
+       "source": "persistence",
+       "lead_days": "22-30",
+       "points": 10668,
+       "bias": -0.383,
+       "mean_abs_error": 2.272,
+       "rmse": 3.051,
+       "anomaly_r": 0.099
+      }
+     ],
+     "all": [
+      {
+       "source": "GLORYS on the day",
+       "lead_days": "0",
+       "points": 16199,
+       "bias": 0.082,
+       "mean_abs_error": 1.415,
+       "rmse": 2.078,
+       "anomaly_r": 0.374
+      },
+      {
+       "source": "climatology",
+       "lead_days": "-",
+       "points": 16199,
+       "bias": 0.038,
+       "mean_abs_error": 1.53,
+       "rmse": 2.101,
+       "anomaly_r": null
+      },
+      {
+       "source": "world model",
+       "lead_days": "1-7",
+       "points": 16199,
+       "bias": 0.073,
+       "mean_abs_error": 1.412,
+       "rmse": 2.069,
+       "anomaly_r": 0.378
+      },
+      {
+       "source": "persistence",
+       "lead_days": "1-7",
+       "points": 16199,
+       "bias": 0.015,
+       "mean_abs_error": 1.516,
+       "rmse": 2.192,
+       "anomaly_r": 0.299
+      },
+      {
+       "source": "world model",
+       "lead_days": "8-14",
+       "points": 16199,
+       "bias": 0.079,
+       "mean_abs_error": 1.422,
+       "rmse": 2.074,
+       "anomaly_r": 0.372
+      },
+      {
+       "source": "persistence",
+       "lead_days": "8-14",
+       "points": 16199,
+       "bias": -0.092,
+       "mean_abs_error": 1.665,
+       "rmse": 2.349,
+       "anomaly_r": 0.213
+      },
+      {
+       "source": "world model",
+       "lead_days": "15-21",
+       "points": 16199,
+       "bias": 0.093,
+       "mean_abs_error": 1.48,
+       "rmse": 2.138,
+       "anomaly_r": 0.329
+      },
+      {
+       "source": "persistence",
+       "lead_days": "15-21",
+       "points": 16199,
+       "bias": -0.193,
+       "mean_abs_error": 1.774,
+       "rmse": 2.456,
+       "anomaly_r": 0.168
+      },
+      {
+       "source": "world model",
+       "lead_days": "22-30",
+       "points": 20814,
+       "bias": 0.091,
+       "mean_abs_error": 1.565,
+       "rmse": 2.224,
+       "anomaly_r": 0.26
+      },
+      {
+       "source": "persistence",
+       "lead_days": "22-30",
+       "points": 20814,
+       "bias": -0.318,
+       "mean_abs_error": 1.94,
+       "rmse": 2.666,
+       "anomaly_r": 0.09
+      }
+     ]
+    },
+    "points": 16199,
+    "trend_of_yearly_mean_anomaly_degC_per_decade": [
+     {
+      "region": "Gulf of Maine",
+      "years": 17,
+      "measured": 0.81,
+      "glorys": 1.07,
+      "world_model_22_30_days": 1.21
+     },
+     {
+      "region": "Georges Bank",
+      "years": 17,
+      "measured": 1.05,
+      "glorys": 0.84,
+      "world_model_22_30_days": 0.82
+     },
+     {
+      "region": "Mid-Atlantic Bight",
+      "years": 18,
+      "measured": 0.86,
+      "glorys": 0.85,
+      "world_model_22_30_days": 0.81
+     }
+    ]
+   }
+  },
+  {
+   "run_id": "20261201T095128Z",
+   "root": "nes-flux",
+   "against_glorys_issue_days_from_2021": {
+    "surface_temperature": {
+     "units": "degC",
+     "rows": [
+      {
+       "lead_days": 1,
+       "rmse": {
+        "world_model": 0.283,
+        "damped_world_model": 0.283,
+        "damped_persistence": 0.626,
+        "anomaly_persistence": 0.595,
+        "climatology": 1.909
+       },
+       "world_model_bias": 0.004,
+       "world_model_anomaly_r": 0.989
+      },
+      {
+       "lead_days": 3,
+       "rmse": {
+        "world_model": 0.727,
+        "damped_world_model": 0.726,
+        "damped_persistence": 1.14,
+        "anomaly_persistence": 1.195,
+        "climatology": 1.924
+       },
+       "world_model_bias": 0.039,
+       "world_model_anomaly_r": 0.927
+      },
+      {
+       "lead_days": 7,
+       "rmse": {
+        "world_model": 1.271,
+        "damped_world_model": 1.268,
+        "damped_persistence": 1.479,
+        "anomaly_persistence": 1.638,
+        "climatology": 1.911
+       },
+       "world_model_bias": 0.147,
+       "world_model_anomaly_r": 0.77
+      },
+      {
+       "lead_days": 14,
+       "rmse": {
+        "world_model": 1.8,
+        "damped_world_model": 1.774,
+        "damped_persistence": 1.696,
+        "anomaly_persistence": 1.993,
+        "climatology": 1.91
+       },
+       "world_model_bias": 0.309,
+       "world_model_anomaly_r": 0.537
+      },
+      {
+       "lead_days": 21,
+       "rmse": {
+        "world_model": 2.055,
+        "damped_world_model": 1.954,
+        "damped_persistence": 1.776,
+        "anomaly_persistence": 2.161,
+        "climatology": 1.909
+       },
+       "world_model_bias": 0.439,
+       "world_model_anomaly_r": 0.4
+      },
+      {
+       "lead_days": 30,
+       "rmse": {
+        "world_model": 2.256,
+        "damped_world_model": 1.972,
+        "damped_persistence": 1.82,
+        "anomaly_persistence": 2.269,
+        "climatology": 1.912
+       },
+       "world_model_bias": 0.563,
+       "world_model_anomaly_r": 0.288
+      },
+      {
+       "lead_days": 45,
+       "rmse": {
+        "world_model": 2.446,
+        "damped_world_model": 1.917,
+        "damped_persistence": 1.866,
+        "anomaly_persistence": 2.398,
+        "climatology": 1.919
+       },
+       "world_model_bias": 0.681,
+       "world_model_anomaly_r": 0.19
+      },
+      {
+       "lead_days": 60,
+       "rmse": {
+        "world_model": 2.588,
+        "damped_world_model": 1.908,
+        "damped_persistence": 1.872,
+        "anomaly_persistence": 2.445,
+        "climatology": 1.914
+       },
+       "world_model_bias": 0.759,
+       "world_model_anomaly_r": 0.122
+      },
+      {
+       "lead_days": 75,
+       "rmse": {
+        "world_model": 2.703,
+        "damped_world_model": 1.909,
+        "damped_persistence": 1.882,
+        "anomaly_persistence": 2.5,
+        "climatology": 1.912
+       },
+       "world_model_bias": 0.824,
+       "world_model_anomaly_r": 0.079
+      },
+      {
+       "lead_days": 90,
+       "rmse": {
+        "world_model": 2.804,
+        "damped_world_model": 1.906,
+        "damped_persistence": 1.878,
+        "anomaly_persistence": 2.504,
+        "climatology": 1.908
+       },
+       "world_model_bias": 0.907,
+       "world_model_anomaly_r": 0.055
+      }
+     ],
+     "world_model_worse_than_climatology_from_day": 17,
+     "damped_persistence_beats_damped_world_model_from_day": 12,
+     "share_of_anomaly_kept": [
+      {
+       "lead_days": 1,
+       "world_model": 1.0,
+       "persistence": 0.84
+      },
+      {
+       "lead_days": 3,
+       "world_model": 1.0,
+       "persistence": 0.78
+      },
+      {
+       "lead_days": 7,
+       "world_model": 1.0,
+       "persistence": 0.62
+      },
+      {
+       "lead_days": 14,
+       "world_model": 0.97,
+       "persistence": 0.45
+      },
+      {
+       "lead_days": 21,
+       "world_model": 0.91,
+       "persistence": 0.36
+      },
+      {
+       "lead_days": 30,
+       "world_model": 0.73,
+       "persistence": 0.28
+      },
+      {
+       "lead_days": 45,
+       "world_model": 0.42,
+       "persistence": 0.21
+      },
+      {
+       "lead_days": 60,
+       "world_model": 0.26,
+       "persistence": 0.17
+      },
+      {
+       "lead_days": 75,
+       "world_model": 0.18,
+       "persistence": 0.15
+      },
+      {
+       "lead_days": 90,
+       "world_model": 0.12,
+       "persistence": 0.14
+      }
+     ]
+    },
+    "bottom_temperature": {
+     "units": "degC",
+     "rows": [
+      {
+       "lead_days": 1,
+       "rmse": {
+        "world_model": 0.117,
+        "damped_world_model": 0.117,
+        "damped_persistence": 0.184,
+        "anomaly_persistence": 0.175,
+        "climatology": 0.915
+       },
+       "world_model_bias": 0.002,
+       "world_model_anomaly_r": 0.992
+      },
+      {
+       "lead_days": 3,
+       "rmse": {
+        "world_model": 0.314,
+        "damped_world_model": 0.314,
+        "damped_persistence": 0.353,
+        "anomaly_persistence": 0.357,
+        "climatology": 0.917
+       },
+       "world_model_bias": 0.009,
+       "world_model_anomaly_r": 0.94
+      },
+      {
+       "lead_days": 7,
+       "rmse": {
+        "world_model": 0.511,
+        "damped_world_model": 0.51,
+        "damped_persistence": 0.504,
+        "anomaly_persistence": 0.524,
+        "climatology": 0.913
+       },
+       "world_model_bias": 0.02,
+       "world_model_anomaly_r": 0.835
+      },
+      {
+       "lead_days": 14,
+       "rmse": {
+        "world_model": 0.695,
+        "damped_world_model": 0.689,
+        "damped_persistence": 0.627,
+        "anomaly_persistence": 0.671,
+        "climatology": 0.913
+       },
+       "world_model_bias": 0.04,
+       "world_model_anomaly_r": 0.696
+      },
+      {
+       "lead_days": 21,
+       "rmse": {
+        "world_model": 0.826,
+        "damped_world_model": 0.805,
+        "damped_persistence": 0.697,
+        "anomaly_persistence": 0.764,
+        "climatology": 0.914
+       },
+       "world_model_bias": 0.062,
+       "world_model_anomaly_r": 0.581
+      },
+      {
+       "lead_days": 30,
+       "rmse": {
+        "world_model": 0.96,
+        "damped_world_model": 0.876,
+        "damped_persistence": 0.764,
+        "anomaly_persistence": 0.858,
+        "climatology": 0.921
+       },
+       "world_model_bias": 0.091,
+       "world_model_anomaly_r": 0.466
+      },
+      {
+       "lead_days": 45,
+       "rmse": {
+        "world_model": 1.1,
+        "damped_world_model": 0.887,
+        "damped_persistence": 0.81,
+        "anomaly_persistence": 0.937,
+        "climatology": 0.917
+       },
+       "world_model_bias": 0.13,
+       "world_model_anomaly_r": 0.349
+      },
+      {
+       "lead_days": 60,
+       "rmse": {
+        "world_model": 1.195,
+        "damped_world_model": 0.885,
+        "damped_persistence": 0.832,
+        "anomaly_persistence": 0.979,
+        "climatology": 0.915
+       },
+       "world_model_bias": 0.163,
+       "world_model_anomaly_r": 0.288
+      },
+      {
+       "lead_days": 75,
+       "rmse": {
+        "world_model": 1.285,
+        "damped_world_model": 0.889,
+        "damped_persistence": 0.848,
+        "anomaly_persistence": 1.019,
+        "climatology": 0.913
+       },
+       "world_model_bias": 0.196,
+       "world_model_anomaly_r": 0.234
+      },
+      {
+       "lead_days": 90,
+       "rmse": {
+        "world_model": 1.362,
+        "damped_world_model": 0.89,
+        "damped_persistence": 0.856,
+        "anomaly_persistence": 1.042,
+        "climatology": 0.91
+       },
+       "world_model_bias": 0.24,
+       "world_model_anomaly_r": 0.203
+      }
+     ],
+     "world_model_worse_than_climatology_from_day": 28,
+     "damped_persistence_beats_damped_world_model_from_day": 7,
+     "share_of_anomaly_kept": [
+      {
+       "lead_days": 1,
+       "world_model": 1.0,
+       "persistence": 0.92
+      },
+      {
+       "lead_days": 3,
+       "world_model": 1.0,
+       "persistence": 0.9
+      },
+      {
+       "lead_days": 7,
+       "world_model": 0.99,
+       "persistence": 0.8
+      },
+      {
+       "lead_days": 14,
+       "world_model": 0.98,
+       "persistence": 0.68
+      },
+      {
+       "lead_days": 21,
+       "world_model": 0.94,
+       "persistence": 0.61
+      },
+      {
+       "lead_days": 30,
+       "world_model": 0.81,
+       "persistence": 0.52
+      },
+      {
+       "lead_days": 45,
+       "world_model": 0.56,
+       "persistence": 0.43
+      },
+      {
+       "lead_days": 60,
+       "world_model": 0.4,
+       "persistence": 0.37
+      },
+      {
+       "lead_days": 75,
+       "world_model": 0.29,
+       "persistence": 0.33
+      },
+      {
+       "lead_days": 90,
+       "world_model": 0.22,
+       "persistence": 0.3
+      }
+     ]
+    },
+    "mixed_layer_depth": {
+     "units": "m",
+     "rows": [
+      {
+       "lead_days": 1,
+       "rmse": {
+        "world_model": 13.952,
+        "damped_world_model": 13.911,
+        "damped_persistence": 17.824,
+        "anomaly_persistence": 17.574,
+        "climatology": 30.414
+       },
+       "world_model_bias": -1.308,
+       "world_model_anomaly_r": 0.89
+      },
+      {
+       "lead_days": 3,
+       "rmse": {
+        "world_model": 23.694,
+        "damped_world_model": 23.626,
+        "damped_persistence": 25.185,
+        "anomaly_persistence": 28.755,
+        "climatology": 30.275
+       },
+       "world_model_bias": -3.674,
+       "world_model_anomaly_r": 0.65
+      },
+      {
+       "lead_days": 7,
+       "rmse": {
+        "world_model": 29.973,
+        "damped_world_model": 29.754,
+        "damped_persistence": 28.252,
+        "anomaly_persistence": 34.187,
+        "climatology": 30.434
+       },
+       "world_model_bias": -6.572,
+       "world_model_anomaly_r": 0.424
+      },
+      {
+       "lead_days": 14,
+       "rmse": {
+        "world_model": 34.296,
+        "damped_world_model": 33.246,
+        "damped_persistence": 29.513,
+        "anomaly_persistence": 37.399,
+        "climatology": 30.429
+       },
+       "world_model_bias": -7.896,
+       "world_model_anomaly_r": 0.232
+      },
+      {
+       "lead_days": 21,
+       "rmse": {
+        "world_model": 35.778,
+        "damped_world_model": 32.816,
+        "damped_persistence": 30.054,
+        "anomaly_persistence": 39.819,
+        "climatology": 30.427
+       },
+       "world_model_bias": -8.543,
+       "world_model_anomaly_r": 0.167
+      },
+      {
+       "lead_days": 30,
+       "rmse": {
+        "world_model": 36.378,
+        "damped_world_model": 30.85,
+        "damped_persistence": 29.896,
+        "anomaly_persistence": 40.557,
+        "climatology": 30.11
+       },
+       "world_model_bias": -8.283,
+       "world_model_anomaly_r": 0.124
+      },
+      {
+       "lead_days": 45,
+       "rmse": {
+        "world_model": 36.952,
+        "damped_world_model": 29.784,
+        "damped_persistence": 29.744,
+        "anomaly_persistence": 41.756,
+        "climatology": 29.807
+       },
+       "world_model_bias": -7.532,
+       "world_model_anomaly_r": 0.084
+      },
+      {
+       "lead_days": 60,
+       "rmse": {
+        "world_model": 35.403,
+        "damped_world_model": 28.442,
+        "damped_persistence": 28.505,
+        "anomaly_persistence": 41.424,
+        "climatology": 28.481
+       },
+       "world_model_bias": -5.9,
+       "world_model_anomaly_r": 0.113
+      },
+      {
+       "lead_days": 75,
+       "rmse": {
+        "world_model": 34.525,
+        "damped_world_model": 27.466,
+        "damped_persistence": 27.529,
+        "anomaly_persistence": 40.883,
+        "climatology": 27.465
+       },
+       "world_model_bias": -4.841,
+       "world_model_anomaly_r": 0.144
+      },
+      {
+       "lead_days": 90,
+       "rmse": {
+        "world_model": 35.386,
+        "damped_world_model": 27.185,
+        "damped_persistence": 27.283,
+        "anomaly_persistence": 40.929,
+        "climatology": 27.24
+       },
+       "world_model_bias": -5.301,
+       "world_model_anomaly_r": 0.126
+      }
+     ],
+     "world_model_worse_than_climatology_from_day": 8,
+     "damped_persistence_beats_damped_world_model_from_day": 5,
+     "share_of_anomaly_kept": [
+      {
+       "lead_days": 1,
+       "world_model": 0.97,
+       "persistence": 0.57
+      },
+      {
+       "lead_days": 3,
+       "world_model": 0.96,
+       "persistence": 0.49
+      },
+      {
+       "lead_days": 7,
+       "world_model": 0.93,
+       "persistence": 0.29
+      },
+      {
+       "lead_days": 14,
+       "world_model": 0.84,
+       "persistence": 0.17
+      },
+      {
+       "lead_days": 21,
+       "world_model": 0.69,
+       "persistence": 0.13
+      },
+      {
+       "lead_days": 30,
+       "world_model": 0.41,
+       "persistence": 0.1
+      },
+      {
+       "lead_days": 45,
+       "world_model": 0.15,
+       "persistence": 0.05
+      },
+      {
+       "lead_days": 60,
+       "world_model": 0.07,
+       "persistence": 0.04
+      },
+      {
+       "lead_days": 75,
+       "world_model": 0.03,
+       "persistence": 0.02
+      },
+      {
+       "lead_days": 90,
+       "world_model": 0.03,
+       "persistence": 0.01
+      }
+     ]
+    }
+   },
+   "bottom_temperature_against_noaa": {
+    "mean_abs_error_by_lead_1_90_days": {
+     "Gulf of Maine": [
+      {
+       "lead_days": "1-7",
+       "forecasts": 2910,
+       "world_model": 0.873,
+       "damped_world_model": 0.872,
+       "damped_persistence": 0.87,
+       "climatology": 0.958,
+       "glorys_on_the_day": 0.877
+      },
+      {
+       "lead_days": "8-14",
+       "forecasts": 2910,
+       "world_model": 0.871,
+       "damped_world_model": 0.866,
+       "damped_persistence": 0.879,
+       "climatology": 0.958,
+       "glorys_on_the_day": 0.877
+      },
+      {
+       "lead_days": "15-30",
+       "forecasts": 6690,
+       "world_model": 0.89,
+       "damped_world_model": 0.865,
+       "damped_persistence": 0.894,
+       "climatology": 0.965,
+       "glorys_on_the_day": 0.883
+      },
+      {
+       "lead_days": "31-60",
+       "forecasts": 12554,
+       "world_model": 0.986,
+       "damped_world_model": 0.87,
+       "damped_persistence": 0.884,
+       "climatology": 0.962,
+       "glorys_on_the_day": 0.879
+      },
+      {
+       "lead_days": "61-90",
+       "forecasts": 12207,
+       "world_model": 1.092,
+       "damped_world_model": 0.906,
+       "damped_persistence": 0.888,
+       "climatology": 0.956,
+       "glorys_on_the_day": 0.878
+      }
+     ],
+     "Georges Bank": [
+      {
+       "lead_days": "1-7",
+       "forecasts": 5069,
+       "world_model": 1.398,
+       "damped_world_model": 1.397,
+       "damped_persistence": 1.389,
+       "climatology": 1.439,
+       "glorys_on_the_day": 1.405
+      },
+      {
+       "lead_days": "8-14",
+       "forecasts": 5069,
+       "world_model": 1.4,
+       "damped_world_model": 1.395,
+       "damped_persistence": 1.377,
+       "climatology": 1.439,
+       "glorys_on_the_day": 1.405
+      },
+      {
+       "lead_days": "15-30",
+       "forecasts": 11435,
+       "world_model": 1.424,
+       "damped_world_model": 1.391,
+       "damped_persistence": 1.389,
+       "climatology": 1.438,
+       "glorys_on_the_day": 1.403
+      },
+      {
+       "lead_days": "31-60",
+       "forecasts": 21863,
+       "world_model": 1.546,
+       "damped_world_model": 1.39,
+       "damped_persistence": 1.401,
+       "climatology": 1.438,
+       "glorys_on_the_day": 1.407
+      },
+      {
+       "lead_days": "61-90",
+       "forecasts": 21495,
+       "world_model": 1.736,
+       "damped_world_model": 1.432,
+       "damped_persistence": 1.42,
+       "climatology": 1.444,
+       "glorys_on_the_day": 1.414
+      }
+     ],
+     "Mid-Atlantic Bight": [
+      {
+       "lead_days": "1-7",
+       "forecasts": 8220,
+       "world_model": 1.613,
+       "damped_world_model": 1.612,
+       "damped_persistence": 1.684,
+       "climatology": 1.789,
+       "glorys_on_the_day": 1.612
+      },
+      {
+       "lead_days": "8-14",
+       "forecasts": 8220,
+       "world_model": 1.625,
+       "damped_world_model": 1.62,
+       "damped_persistence": 1.747,
+       "climatology": 1.789,
+       "glorys_on_the_day": 1.612
+      },
+      {
+       "lead_days": "15-30",
+       "forecasts": 18888,
+       "world_model": 1.734,
+       "damped_world_model": 1.693,
+       "damped_persistence": 1.731,
+       "climatology": 1.775,
+       "glorys_on_the_day": 1.604
+      },
+      {
+       "lead_days": "31-60",
+       "forecasts": 35422,
+       "world_model": 2.108,
+       "damped_world_model": 1.83,
+       "damped_persistence": 1.757,
+       "climatology": 1.786,
+       "glorys_on_the_day": 1.609
+      },
+      {
+       "lead_days": "61-90",
+       "forecasts": 34294,
+       "world_model": 2.446,
+       "damped_world_model": 1.87,
+       "damped_persistence": 1.801,
+       "climatology": 1.812,
+       "glorys_on_the_day": 1.628
+      }
+     ],
+     "all": [
+      {
+       "lead_days": "1-7",
+       "forecasts": 16199,
+       "world_model": 1.413,
+       "damped_world_model": 1.411,
+       "damped_persistence": 1.446,
+       "climatology": 1.53,
+       "glorys_on_the_day": 1.415
+      },
+      {
+       "lead_days": "8-14",
+       "forecasts": 16199,
+       "world_model": 1.419,
+       "damped_world_model": 1.414,
+       "damped_persistence": 1.475,
+       "climatology": 1.53,
+       "glorys_on_the_day": 1.415
+      },
+      {
+       "lead_days": "15-30",
+       "forecasts": 37013,
+       "world_model": 1.485,
+       "damped_world_model": 1.45,
+       "damped_persistence": 1.474,
+       "climatology": 1.524,
+       "glorys_on_the_day": 1.411
+      },
+      {
+       "lead_days": "31-60",
+       "forecasts": 69839,
+       "world_model": 1.73,
+       "damped_world_model": 1.52,
+       "damped_persistence": 1.489,
+       "climatology": 1.529,
+       "glorys_on_the_day": 1.414
+      },
+      {
+       "lead_days": "61-90",
+       "forecasts": 67996,
+       "world_model": 1.979,
+       "damped_world_model": 1.558,
+       "damped_persistence": 1.517,
+       "climatology": 1.542,
+       "glorys_on_the_day": 1.426
+      }
+     ]
+    },
+    "by_week_1_30_days": {
+     "Gulf of Maine": [
+      {
+       "source": "GLORYS on the day",
+       "lead_days": "0",
+       "points": 2910,
+       "bias": 0.203,
+       "mean_abs_error": 0.877,
+       "rmse": 1.201,
+       "anomaly_r": 0.46
+      },
+      {
+       "source": "climatology",
+       "lead_days": "-",
+       "points": 2910,
+       "bias": 0.195,
+       "mean_abs_error": 0.958,
+       "rmse": 1.238,
+       "anomaly_r": null
+      },
+      {
+       "source": "world model",
+       "lead_days": "1-7",
+       "points": 2910,
+       "bias": 0.197,
+       "mean_abs_error": 0.873,
+       "rmse": 1.193,
+       "anomaly_r": 0.462
+      },
+      {
+       "source": "persistence",
+       "lead_days": "1-7",
+       "points": 2910,
+       "bias": 0.188,
+       "mean_abs_error": 0.92,
+       "rmse": 1.258,
+       "anomaly_r": 0.415
+      },
+      {
+       "source": "world model",
+       "lead_days": "8-14",
+       "points": 2910,
+       "bias": 0.197,
+       "mean_abs_error": 0.871,
+       "rmse": 1.186,
+       "anomaly_r": 0.471
+      },
+      {
+       "source": "persistence",
+       "lead_days": "8-14",
+       "points": 2910,
+       "bias": 0.16,
+       "mean_abs_error": 1.003,
+       "rmse": 1.356,
+       "anomaly_r": 0.336
+      },
+      {
+       "source": "world model",
+       "lead_days": "15-21",
+       "points": 2910,
+       "bias": 0.193,
+       "mean_abs_error": 0.874,
+       "rmse": 1.192,
+       "anomaly_r": 0.461
+      },
+      {
+       "source": "persistence",
+       "lead_days": "15-21",
+       "points": 2910,
+       "bias": 0.14,
+       "mean_abs_error": 1.079,
+       "rmse": 1.454,
+       "anomaly_r": 0.27
+      },
+      {
+       "source": "world model",
+       "lead_days": "22-30",
+       "points": 3780,
+       "bias": 0.146,
+       "mean_abs_error": 0.902,
+       "rmse": 1.231,
+       "anomaly_r": 0.435
+      },
+      {
+       "source": "persistence",
+       "lead_days": "22-30",
+       "points": 3780,
+       "bias": 0.033,
+       "mean_abs_error": 1.167,
+       "rmse": 1.581,
+       "anomaly_r": 0.222
+      }
+     ],
+     "Georges Bank": [
+      {
+       "source": "GLORYS on the day",
+       "lead_days": "0",
+       "points": 5069,
+       "bias": -0.058,
+       "mean_abs_error": 1.405,
+       "rmse": 1.993,
+       "anomaly_r": 0.321
+      },
+      {
+       "source": "climatology",
+       "lead_days": "-",
+       "points": 5069,
+       "bias": -0.116,
+       "mean_abs_error": 1.439,
+       "rmse": 1.933,
+       "anomaly_r": null
+      },
+      {
+       "source": "world model",
+       "lead_days": "1-7",
+       "points": 5069,
+       "bias": -0.065,
+       "mean_abs_error": 1.398,
+       "rmse": 1.981,
+       "anomaly_r": 0.324
+      },
+      {
+       "source": "persistence",
+       "lead_days": "1-7",
+       "points": 5069,
+       "bias": -0.127,
+       "mean_abs_error": 1.466,
+       "rmse": 2.056,
+       "anomaly_r": 0.266
+      },
+      {
+       "source": "world model",
+       "lead_days": "8-14",
+       "points": 5069,
+       "bias": -0.072,
+       "mean_abs_error": 1.4,
+       "rmse": 1.979,
+       "anomaly_r": 0.321
+      },
+      {
+       "source": "persistence",
+       "lead_days": "8-14",
+       "points": 5069,
+       "bias": -0.219,
+       "mean_abs_error": 1.576,
+       "rmse": 2.177,
+       "anomaly_r": 0.184
+      },
+      {
+       "source": "world model",
+       "lead_days": "15-21",
+       "points": 5069,
+       "bias": -0.069,
+       "mean_abs_error": 1.413,
+       "rmse": 1.995,
+       "anomaly_r": 0.311
+      },
+      {
+       "source": "persistence",
+       "lead_days": "15-21",
+       "points": 5069,
+       "bias": -0.317,
+       "mean_abs_error": 1.707,
+       "rmse": 2.307,
+       "anomaly_r": 0.112
+      },
+      {
+       "source": "world model",
+       "lead_days": "22-30",
+       "points": 6366,
+       "bias": -0.066,
+       "mean_abs_error": 1.433,
+       "rmse": 2.012,
+       "anomaly_r": 0.29
+      },
+      {
+       "source": "persistence",
+       "lead_days": "22-30",
+       "points": 6366,
+       "bias": -0.418,
+       "mean_abs_error": 1.842,
+       "rmse": 2.482,
+       "anomaly_r": 0.027
+      }
+     ],
+     "Mid-Atlantic Bight": [
+      {
+       "source": "GLORYS on the day",
+       "lead_days": "0",
+       "points": 8220,
+       "bias": 0.126,
+       "mean_abs_error": 1.612,
+       "rmse": 2.356,
+       "anomaly_r": 0.388
+      },
+      {
+       "source": "climatology",
+       "lead_days": "-",
+       "points": 8220,
+       "bias": 0.078,
+       "mean_abs_error": 1.789,
+       "rmse": 2.419,
+       "anomaly_r": null
+      },
+      {
+       "source": "world model",
+       "lead_days": "1-7",
+       "points": 8220,
+       "bias": 0.123,
+       "mean_abs_error": 1.613,
+       "rmse": 2.355,
+       "anomaly_r": 0.387
+      },
+      {
+       "source": "persistence",
+       "lead_days": "1-7",
+       "points": 8220,
+       "bias": 0.042,
+       "mean_abs_error": 1.757,
+       "rmse": 2.51,
+       "anomaly_r": 0.301
+      },
+      {
+       "source": "world model",
+       "lead_days": "8-14",
+       "points": 8220,
+       "bias": 0.128,
+       "mean_abs_error": 1.625,
+       "rmse": 2.361,
+       "anomaly_r": 0.381
+      },
+      {
+       "source": "persistence",
+       "lead_days": "8-14",
+       "points": 8220,
+       "bias": -0.102,
+       "mean_abs_error": 1.954,
+       "rmse": 2.702,
+       "anomaly_r": 0.212
+      },
+      {
+       "source": "world model",
+       "lead_days": "15-21",
+       "points": 8220,
+       "bias": 0.123,
+       "mean_abs_error": 1.661,
+       "rmse": 2.4,
+       "anomaly_r": 0.354
+      },
+      {
+       "source": "persistence",
+       "lead_days": "15-21",
+       "points": 8220,
+       "bias": -0.235,
+       "mean_abs_error": 2.062,
+       "rmse": 2.804,
+       "anomaly_r": 0.18
+      },
+      {
+       "source": "world model",
+       "lead_days": "22-30",
+       "points": 10668,
+       "bias": 0.089,
+       "mean_abs_error": 1.79,
+       "rmse": 2.521,
+       "anomaly_r": 0.254
+      },
+      {
+       "source": "persistence",
+       "lead_days": "22-30",
+       "points": 10668,
+       "bias": -0.383,
+       "mean_abs_error": 2.272,
+       "rmse": 3.051,
+       "anomaly_r": 0.099
+      }
+     ],
+     "all": [
+      {
+       "source": "GLORYS on the day",
+       "lead_days": "0",
+       "points": 16199,
+       "bias": 0.082,
+       "mean_abs_error": 1.415,
+       "rmse": 2.078,
+       "anomaly_r": 0.374
+      },
+      {
+       "source": "climatology",
+       "lead_days": "-",
+       "points": 16199,
+       "bias": 0.038,
+       "mean_abs_error": 1.53,
+       "rmse": 2.101,
+       "anomaly_r": null
+      },
+      {
+       "source": "world model",
+       "lead_days": "1-7",
+       "points": 16199,
+       "bias": 0.078,
+       "mean_abs_error": 1.413,
+       "rmse": 2.073,
+       "anomaly_r": 0.375
+      },
+      {
+       "source": "persistence",
+       "lead_days": "1-7",
+       "points": 16199,
+       "bias": 0.015,
+       "mean_abs_error": 1.516,
+       "rmse": 2.192,
+       "anomaly_r": 0.299
+      },
+      {
+       "source": "world model",
+       "lead_days": "8-14",
+       "points": 16199,
+       "bias": 0.078,
+       "mean_abs_error": 1.419,
+       "rmse": 2.075,
+       "anomaly_r": 0.371
+      },
+      {
+       "source": "persistence",
+       "lead_days": "8-14",
+       "points": 16199,
+       "bias": -0.092,
+       "mean_abs_error": 1.665,
+       "rmse": 2.349,
+       "anomaly_r": 0.213
+      },
+      {
+       "source": "world model",
+       "lead_days": "15-21",
+       "points": 16199,
+       "bias": 0.076,
+       "mean_abs_error": 1.442,
+       "rmse": 2.103,
+       "anomaly_r": 0.35
+      },
+      {
+       "source": "persistence",
+       "lead_days": "15-21",
+       "points": 16199,
+       "bias": -0.193,
+       "mean_abs_error": 1.774,
+       "rmse": 2.456,
+       "anomaly_r": 0.168
+      },
+      {
+       "source": "world model",
+       "lead_days": "22-30",
+       "points": 20814,
+       "bias": 0.052,
+       "mean_abs_error": 1.519,
+       "rmse": 2.184,
+       "anomaly_r": 0.277
+      },
+      {
+       "source": "persistence",
+       "lead_days": "22-30",
+       "points": 20814,
+       "bias": -0.318,
+       "mean_abs_error": 1.94,
+       "rmse": 2.666,
+       "anomaly_r": 0.09
+      }
+     ]
+    },
+    "points": 16199,
+    "trend_of_yearly_mean_anomaly_degC_per_decade": [
+     {
+      "region": "Gulf of Maine",
+      "years": 17,
+      "measured": 0.81,
+      "glorys": 1.07,
+      "world_model_22_30_days": 1.18
+     },
+     {
+      "region": "Georges Bank",
+      "years": 17,
+      "measured": 1.05,
+      "glorys": 0.84,
+      "world_model_22_30_days": 0.82
+     },
+     {
+      "region": "Mid-Atlantic Bight",
+      "years": 18,
+      "measured": 0.86,
+      "glorys": 0.85,
+      "world_model_22_30_days": 0.72
+     }
+    ]
+   }
+  }
+ ]
+}

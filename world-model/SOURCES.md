@@ -1,5 +1,9 @@
 # Ocean world model evidence
 
+## Northeast US shelf
+
+The [shelf emulator's scores](shelf-emulator/README.md) from 1 to 90 days, against the GLORYS reanalysis and NOAA's measured bottom temperatures, and the [whale habitat study's results](whale-habitat/README.md).
+
 ## Pioneer event replay
 
 The November tide-and-current fit is frozen for a six-hour salinity comparison with persistence on the complete November event and the next three qualifying storms. [Confirmation protocol](pioneer-fixed-confirmation/README.md) · [Live scores](https://github.com/sigaihealth/marinemodels/blob/pioneer-storm-scores/REPORT.md)

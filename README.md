@@ -8,7 +8,8 @@ The [SIG.AI Ocean platform](https://ocean.sig.ai/) offers scientific task worksp
 
 | Workspace | What runs or opens |
 | --- | --- |
-| [Ocean world model](https://ocean.sig.ai/world-model.html) | Explore environmental conditions, marine life and the processes that link them, with observations from the Pioneer and MBARI studies. |
+| [Ocean world model](https://ocean.sig.ai/world-model.html) | Explore environmental conditions, marine life and the processes that link them, with observations from the Pioneer and MBARI studies, and the Northeast US shelf emulator's skill out to 90 days. [Emulator results](docs/shelf_emulator_skill.md) |
+| [Whale habitat study](https://ocean.sig.ai/whale-habitat.html) | Habitat models for right, humpback, fin, sei and minke whales from NOAA's aerial surveys, a test of the right whale's 2010 shift, and habitat outlooks from the shelf emulator. [Full results](docs/whale_habitat_study.md) |
 | [Plankton lab](https://ocean.sig.ai/plankton-lab.html) | Try the WHOI or morphology model in your browser. Compare WHOI, MobileNetV3 and PML image/text rankings on OOI JupyterHub. [Methods, training and validation](docs/plankton_training_lab.md) |
 | [SIG.AI Plankton Classifier](https://ocean.sig.ai/sigai-plankton.html) | Send a single microscope crop for private server-side inference and inspect three suggestions across 101 categories. |
 | [SIG.AI IFCB Classifier](https://ocean.sig.ai/ifcb-classifier.html) | Classify an IFCB image on SIG.AI's server with the 163-class classifier (version 5), and read its model card and test results. Researchers can request the weights from ocean@sig.ai. [Full results and training collections](docs/ifcb_classifier_v5.md) |
@@ -16,7 +17,7 @@ The [SIG.AI Ocean platform](https://ocean.sig.ai/) offers scientific task worksp
 | [Satellite ocean color](https://ocean.sig.ai/try-ocean-color.html) | Runs NASA's published MODIS OC3M band-ratio calculation with editable reflectance inputs. |
 | [Ocean physics](https://ocean.sig.ai/try-forecast.html) | Explores two archived GLONET forecast runs with matched GLO12 persistence at three sites and three depths. |
 | [Model workspace](https://ocean.sig.ai/model-catalog.html) | Nine task lanes with model and benchmark records, scoped licenses, compute evidence, evaluation protocols and a sortable workbook. |
-| [Agent access](mcp/README.md) | Search the workspace, read storm observations and scores, compare archived forecast series, estimate chlorophyll and run the hosted classifier through MCP. |
+| [Agent access](mcp/README.md) | Search the workspace, read storm observations and scores, compare archived forecast series, read the whale habitat study and the shelf emulator's skill, estimate chlorophyll and run the hosted classifiers through MCP. |
 | [Research contributions](https://ocean.sig.ai/collaborate.html) | Public, opt-in research links, replication requests and corrections via a structured GitHub issue. |
 
 The public site is served from `site/`. Run `python3 -m http.server 8000 --directory site` and open `http://localhost:8000` to preview it. Task definitions and model records live in `site/assets/model-catalog.json`. The browser-only plankton trials process images locally. The SIG.AI classifiers run on the server. With the uploader's agreement, SIG.AI keeps each uploaded image to train and evaluate its models, and deletes it on request ([data and privacy](https://ocean.sig.ai/data-and-privacy.html#uploads)). OOI GPU batch execution is a proposed backend for authorized research jobs.
