@@ -1,0 +1,8 @@
+.study-figure{margin:1.6rem 0 0;max-width:100%}
+.study-figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+.study-figure figcaption{margin-top:.6rem;max-width:72ch;color:var(--muted);font-size:.92rem}
+.table-scroll{max-width:100%;overflow-x:auto}
+.table-scroll table{min-width:34rem}
+.study-sources{margin:0;padding-left:1.2rem}
+.study-sources li+li{margin-top:.5rem}
+.table-scroll+ul,.table-scroll+p{margin-top:1.2rem}

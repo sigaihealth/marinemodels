@@ -60,7 +60,7 @@ async function call(name, args = {}) {
 
 test("MCP handshake, tool discovery, dataset directory and source links", async () => {
   const {tools} = await client.listTools();
-  assert.equal(tools.length, 9);
+  assert.equal(tools.length, 11);
   const {resources} = await client.listResources();
   const data = JSON.parse((await client.readResource({uri: resources[0].uri})).contents[0].text);
   assert.deepEqual(data, (await call("list_datasets")).datasets);
@@ -104,6 +104,36 @@ test("frozen scores report observation cutoffs and checksum of the exact source"
   assert.deepEqual(result.storms, state.storms);
   assert.equal(result.ctd_through, state.ctd_through);
   assert.equal(result.record_sha256, createHash("sha256").update(JSON.stringify(state)).digest("hex"));
+});
+
+test("whale habitat results give survey scores and the corrected 2010 shift, and forecast rows for one species", async () => {
+  const all = await call("get_whale_habitat_results");
+  assert.deepEqual(all.species.map(s => s.id), ["right", "humpback", "fin", "sei", "minke"]);
+  assert.ok(all.species.every(s => s.survey_models && s.shift_2010 && !s.outlooks_8_90_days));
+  assert.equal(all.survey.cell_days, 35034);
+  assert.match(all.interpretation, /training years/);
+  assert.equal(all.page, "https://ocean.sig.ai/whale-habitat.html");
+  const right = (await call("get_whale_habitat_results", {species: "right"})).species;
+  assert.equal(right.length, 1);
+  const expected = right[0].shift_2010.expected_2011_2015;
+  assert.ok(expected["ocean conditions and prey; bottom temperature left out"].expected_share >
+    expected["ocean conditions and prey; bottom temperature as is"].expected_share);
+  assert.ok(right[0].forecasts_1_14_days.some(r => r.source === "world model" && r.lead_days === 14));
+  assert.ok(Object.values(right[0].outlooks_8_90_days).every(rows => rows.some(r => r.source === "damped persistence")));
+});
+
+test("shelf emulator skill reports errors by lead against GLORYS and, for bottom temperature, NOAA's measurements", async () => {
+  const bottom = await call("get_shelf_emulator_skill", {variable: "bottom_temperature"});
+  assert.equal(bottom.model, "original");
+  assert.equal(bottom.run_id, "legacy-step256948");
+  const rows = bottom.against_glorys_issue_days_from_2021.bottom_temperature.rows;
+  assert.deepEqual(rows.map(r => r.lead_days), [1, 3, 7, 14, 21, 30, 45, 60, 75, 90]);
+  assert.ok(rows.at(-1).rmse.damped_world_model < rows.at(-1).rmse.world_model);
+  assert.equal(bottom.bottom_temperature_against_noaa.points, 16199);
+  const surface = await call("get_shelf_emulator_skill", {model: "heat_flux", variable: "surface_temperature"});
+  assert.equal(surface.run_id, "20261201T095128Z");
+  assert.deepEqual(Object.keys(surface.against_glorys_issue_days_from_2021), ["surface_temperature"]);
+  assert.equal(surface.bottom_temperature_against_noaa, undefined);
 });
 
 test("OC3M covers valid reflectance, ties and the strict ratio boundary", async () => {

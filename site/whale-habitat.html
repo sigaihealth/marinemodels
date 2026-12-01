@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092e34">
+  <meta name="description" content="Habitat models for right, humpback, fin, sei and minke whales from NOAA aerial surveys of the Northeast US shelf, a test of the right whale's 2010 shift, and habitat forecasts from SIG.AI's ocean world model.">
+  <title>Whale habitat study · SIG.AI Ocean</title>
+  <link rel="preload" href="assets/fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/ocean.css">
+  <link rel="stylesheet" href="assets/ifcb-classifier.css">
+  <link rel="stylesheet" href="assets/whale-habitat.css">
+<link rel="stylesheet" href="assets/navigation.css">
+<!-- ocean-sharing:start -->
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="canonical" href="https://ocean.sig.ai/whale-habitat.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SIG.AI Ocean">
+<meta property="og:title" content="Whale habitat study · SIG.AI Ocean">
+<meta property="og:description" content="Habitat models for right, humpback, fin, sei and minke whales from NOAA aerial surveys of the Northeast US shelf, a test of the right whale&#x27;s 2010 shift, and habitat forecasts from SIG.AI&#x27;s ocean world model.">
+<meta property="og:url" content="https://ocean.sig.ai/whale-habitat.html">
+<meta property="og:image" content="https://ocean.sig.ai/assets/ocean-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Whale habitat study · SIG.AI Ocean">
+<meta name="twitter:description" content="Habitat models for right, humpback, fin, sei and minke whales from NOAA aerial surveys of the Northeast US shelf, a test of the right whale&#x27;s 2010 shift, and habitat forecasts from SIG.AI&#x27;s ocean world model.">
+<meta name="twitter:image" content="https://ocean.sig.ai/assets/ocean-share.jpg">
+<meta name="twitter:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
+<!-- ocean-sharing:end -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="masthead"><!-- ocean-nav:start -->
+<div class="ocean-header"><div class="ocean-bar">
+  <a class="ocean-brand" href="./" aria-label="SIG.AI Ocean home">SIG.AI<span>Ocean</span></a>
+  <nav aria-label="Main navigation">
+    <a href="world-model.html">World model</a>
+    <a href="model-catalog.html">Model workspace</a>
+    <a href="plankton-lab.html">Plankton lab</a>
+    <a href="field-studies.html" aria-current="location">Field studies</a>
+    <a href="collaborate.html">Contribute</a>
+  </nav>
+</div></div>
+<div class="ocean-context"><div class="ocean-bar">
+  <nav aria-label="Breadcrumb"><a href="field-studies.html">Field studies</a> <span class="ocean-separator" aria-hidden="true">/</span> <span class="ocean-current" aria-current="page">Whale habitat study</span></nav>
+  <nav aria-label="On this page"><span class="ocean-local-label">On this page</span> <a href="#models">Survey models</a> <a href="#shift">2010 shift</a> <a href="#forecasts">Forecasts</a></nav>
+</div></div>
+<!-- ocean-nav:end --></div>
+<main id="main">
+  <div class="cover"><div class="wrap card-intro">
+    <p class="eyebrow station">Northeast US shelf · NOAA aerial surveys · 2006–2015</p>
+    <h1>Whale habitat study</h1>
+    <p class="standfirst">Where did right, humpback, fin, sei and minke whales turn up on the Northeast US shelf, and can an ocean world model forecast it? We trained habitat models on 35,034 surveyed cell-days from NOAA’s right whale aerial survey, including the many cell-days with no whales. Then we tested whether ocean conditions explain the right whale’s decline after 2010, and fed the models forecasts from SIG.AI’s shelf emulator.</p>
+    <div class="card-actions"><a class="primary" href="#shift">The 2010 shift</a><a class="text-link" href="#forecasts">Forecasts and outlooks</a><a class="text-link" href="https://github.com/sigaihealth/marinemodels/blob/main/docs/whale_habitat_study.md">Full results and methods</a></div>
+  </div></div>
+
+  <section class="wrap card-section" id="models" aria-labelledby="models-title">
+    <h2 id="models-title">Survey habitat models</h2>
+    <p>NOAA’s North Atlantic Right Whale Sighting Survey (NARWSS) records every event of every flight, so it shows where observers searched and saw nothing as well as where they saw whales. We rebuilt it on the world model’s 1/12° grid as surveyed cell-days: cells crossed on a survey line, on watch, in sea state Beaufort 4 or less. Each model also gets two detection terms: the kilometres of track searched in the cell that day and the sea state.</p>
+    <p>The models are gradient-boosted trees. Ocean conditions are surface temperature and its gradient, bottom temperature, mixed-layer depth, chlorophyll, sea level, currents, winds, waves, depth and distance from the coast. Prey is <i>Calanus</i> from NOAA’s EcoMon plankton survey. Scores are for whole years held out.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>AUC on held-out years · 0.5 is chance, 1 is perfect</caption>
+        <thead><tr><th scope="col">Species</th><th scope="col">Cell-days with it</th><th scope="col">Place, conditions and prey</th><th scope="col">Place and season only</th><th scope="col">Conditions and prey only</th><th scope="col">Sightings-only design</th><th scope="col">Duke density model</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Right whale</th><td>1,329 (3.8%)</td><td>0.778</td><td>0.787</td><td>0.769</td><td>0.695</td><td>0.787</td></tr>
+          <tr><th scope="row">Humpback whale</th><td>1,592 (4.5%)</td><td>0.795</td><td>0.799</td><td>0.764</td><td>0.705</td><td>0.771</td></tr>
+          <tr><th scope="row">Fin whale</th><td>1,186 (3.4%)</td><td>0.699</td><td>0.674</td><td>0.691</td><td>0.537</td><td>0.673</td></tr>
+          <tr><th scope="row">Sei whale</th><td>601 (1.7%)</td><td>0.795</td><td>0.795</td><td>0.790</td><td>0.773</td><td>0.786</td></tr>
+          <tr><th scope="row">Minke whale</th><td>694 (2.0%)</td><td>0.813</td><td>0.799</td><td>0.802</td><td>0.758</td><td>0.776</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Absences matter.</strong> The sightings-only design, which compared each whale’s sightings with other whales’ sightings, ranks the surveyed cell-days much worse for every species.</li>
+      <li><strong>Within a period, place and season predict about as well as ocean conditions.</strong> Conditions without place match it for fin, sei and minke whales. Depth, bottom temperature and distance from the coast are the strongest conditions; <i>Calanus</i> matters most for sei and right whales, which eat copepods.</li>
+      <li><strong>The Duke density models are not an independent check.</strong> They score 0.67–0.79 on these cell-days but were fitted on surveys that include them.</li>
+    </ul>
+    <figure class="study-figure">
+      <img src="assets/whale-right-survey-maps.png" width="1716" height="968" loading="lazy" alt="Maps of the chance that a survey sees a right whale in April and August 2015 and April 2026, from two habitat models, with the cells where the survey saw right whales marked in red">
+      <figcaption>The chance that a standard survey of a cell sees a right whale, in April and August 2015 and April 2026, inside the survey’s footprint. Top row: place, conditions and prey; bottom row: conditions and prey only. Red dots are that month’s cells where the survey saw one. The survey ended in 2015, so April 2026 is a prediction from that month’s ocean conditions alone.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap card-section" id="shift" aria-labelledby="shift-title">
+    <h2 id="shift-title">The 2010 shift</h2>
+    <p>Right whales became much rarer in the survey after 2010: 5.0% of surveyed cell-days had one in 2006–2010 and 2.4% in 2011–2015. Trained only on 2006–2010, a model of place and season expects no change (5.1%). The conditions-and-prey model expects 3.3%, about two-thirds of the decline.</p>
+    <p>That prediction leans on bottom temperature from the GLORYS reanalysis, and NOAA’s own bottom temperatures (16,199 trawl and plankton-survey measurements) show GLORYS warming the Gulf of Maine bottom about a third too fast. So we corrected it to the measurements and refitted, three seeds per fit.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>Share of 2011–2015 surveyed cell-days with the species · conditions-and-prey models trained on 2006–2010</caption>
+        <thead><tr><th scope="col">Species</th><th scope="col">Seen 2006–2010</th><th scope="col">Seen 2011–2015</th><th scope="col">Place and season only</th><th scope="col">Bottom temperature as is</th><th scope="col">Trend corrected</th><th scope="col">Corrected year by year</th><th scope="col">Left out</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Right whale</th><td>5.0%</td><td>2.4%</td><td>5.1%</td><td>3.3%</td><td>3.2%</td><td>3.3%</td><td>4.6%</td></tr>
+          <tr><th scope="row">Humpback whale</th><td>4.8%</td><td>4.2%</td><td>5.0%</td><td>5.0%</td><td>4.6%</td><td>5.0%</td><td>5.2%</td></tr>
+          <tr><th scope="row">Fin whale</th><td>3.7%</td><td>3.0%</td><td>3.8%</td><td>3.6%</td><td>3.6%</td><td>3.5%</td><td>3.7%</td></tr>
+          <tr><th scope="row">Sei whale</th><td>1.9%</td><td>1.5%</td><td>2.2%</td><td>1.6%</td><td>1.5%</td><td>1.5%</td><td>2.2%</td></tr>
+          <tr><th scope="row">Minke whale</th><td>1.9%</td><td>2.1%</td><td>2.0%</td><td>2.1%</td><td>2.0%</td><td>2.0%</td><td>2.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>The right whale result survives the correction.</strong> The model expects 3.2–3.3% whichever way bottom temperature is corrected. The measured bottom warmed too: about 0.8 °C at the surveyed Gulf of Maine cells between the two periods. GLORYS adds 0.15–0.2 °C to that.</li>
+      <li><strong>But it rests on bottom temperature.</strong> Without it the model expects 4.6%, so bottom warming carries about three-quarters of the predicted decline. Sei whales, the other copepod eater, behave the same way.</li>
+      <li><strong>Other species are unaffected.</strong> The fish and krill eaters’ smaller drops were not predicted, and minke whales held steady, as expected.</li>
+    </ul>
+    <figure class="study-figure">
+      <img src="assets/whale-shift-test.png" width="1320" height="528" loading="lazy" alt="Bar chart of the share of 2011 to 2015 cell-days with each whale species: seen in each period, and expected by models with bottom temperature as is, corrected or left out">
+      <figcaption>Seen in each period, and expected for 2011–2015 by the conditions-and-prey model trained on 2006–2010, with GLORYS’s bottom temperature as is, corrected to NOAA’s measurements, or left out.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap card-section" id="forecasts" aria-labelledby="forecasts-title">
+    <h2 id="forecasts-title">Forecasts and outlooks</h2>
+    <p>Habitat models that use only what the emulator forecasts (surface and bottom temperature, mixed-layer depth) plus depth, distance from the coast, season and the <i>Calanus</i> climatology were trained on GLORYS on the survey days, then fed forecast conditions instead.</p>
+    <ul>
+      <li><strong>Up to 14 days, a forecast is as good as knowing the conditions.</strong> For all five species, habitat from the emulator’s 14-day forecasts scores within 0.004 AUC of habitat from the actual conditions. Persistence does nearly as well, because whale habitat rests on slow-changing water.</li>
+      <li><strong>At one to three months only the right whale gains, and the gain fades.</strong> For the other species the day-of-year climatology already does as well as the actual conditions.</li>
+      <li><strong>Damping protects the maps.</strong> The emulator drifts warm at long leads, so beyond two weeks its forecasts are damped: a fitted share of their departure from the climatology is kept. Undamped, humpback, sei and minke habitat maps fall below the climatology’s by two to three months; damped forecasts and damped persistence do not.</li>
+    </ul>
+    <div class="table-scroll">
+      <table>
+        <caption>Right whale habitat · AUC, and agreement with the habitat from actual conditions · 33,769 surveyed cell-days</caption>
+        <thead><tr><th scope="col">Conditions from</th><th scope="col">AUC</th><th scope="col">Agreement</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GLORYS on the day (actual)</th><td>0.781</td><td>1</td></tr>
+          <tr><th scope="row">Day-of-year climatology</th><td>0.758</td><td>0.882</td></tr>
+          <tr><th scope="row">Damped emulator, issued 8–14 days before</th><td>0.778</td><td>0.975</td></tr>
+          <tr><th scope="row">Damped emulator, 24–30 days</th><td>0.775</td><td>0.931</td></tr>
+          <tr><th scope="row">Damped emulator, 54–60 days</th><td>0.765</td><td>0.906</td></tr>
+          <tr><th scope="row">Damped emulator, 84–90 days</th><td>0.762</td><td>0.890</td></tr>
+          <tr><th scope="row">Damped persistence, 84–90 days</th><td>0.764</td><td>0.903</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A seasonal right whale outlook should use damped persistence beyond about two weeks, and the emulator for the first one to two weeks. Its value is in the Gulf of Maine, where the bottom holds its anomalies for months. The emulator’s own scores are on the <a href="world-model.html#shelf-emulator">world model page</a>.</p>
+    <figure class="study-figure">
+      <img src="assets/whale-outlooks.png" width="1700" height="700" loading="lazy" alt="Line charts of habitat AUC and agreement against lead time for five whale species, comparing the emulator, the damped emulator, damped persistence and the climatology">
+      <figcaption>AUC (top) and agreement with the habitat from actual conditions (bottom) by lead, for each species. The dashed line is the climatology; the solid line in the top row is the actual conditions.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap card-section" id="data" aria-labelledby="data-title">
+    <h2 id="data-title">Data and methods</h2>
+    <ul class="study-sources">
+      <li><strong>Whale surveys:</strong> NOAA NEFSC North Atlantic Right Whale Sighting Survey (InPort 27526), 2006–2015 within the box 34–44° N, 76–64° W. US Government data.</li>
+      <li><strong>Density models:</strong> Duke University Marine Geospatial Ecology Lab habitat-based density models, served by NOAA CoastWatch ERDDAP, CC BY 4.0. Roberts et al. (2016) <i>Scientific Reports</i> 6:22615; for right whales, Roberts et al. (2024) <i>Marine Ecology Progress Series</i> 732:167.</li>
+      <li><strong>Prey and bottom temperature:</strong> NOAA EcoMon zooplankton and CTD data (NCEI accession 0187513) and NOAA NEFSC bottom trawl survey bottom temperatures.</li>
+      <li><strong>Ocean conditions:</strong> Copernicus Marine Service GLORYS12 reanalysis, GlobColour chlorophyll and DUACS sea level; NOAA OISST v2.1 sea surface temperature; ERA5 winds and waves from the Copernicus Climate Change Service. This study uses E.U. Copernicus Marine Service information and contains modified Copernicus Climate Change Service information.</li>
+    </ul>
+    <p>Agents can read these results with the <a href="collaborate.html#agent-access">SIG.AI Ocean MCP server</a>’s <code>get_whale_habitat_results</code> tool. The <a href="https://github.com/sigaihealth/marinemodels/blob/main/docs/whale_habitat_study.md">full write-up</a> has every table, the survey rules and the correction method.</p>
+  </section>
+
+  <section class="wrap card-section" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limitations</h2>
+    <ul>
+      <li><strong>Survey years.</strong> The survey ends in 2015, and the emulator learned from GLORYS for 2006–2020, so every forecast score here is in its training years: a best case. The emulator’s scores on later years are on the world model page.</li>
+      <li><strong>Where the survey flew.</strong> NARWSS covered mostly the Gulf of Maine and the Great South Channel; only 0.3% of its cell-days are south of 40° N.</li>
+      <li><strong>Habitat, not abundance.</strong> The models give the chance that a standard survey of a cell sees a species, not how many animals are there.</li>
+      <li><strong>Reanalysis conditions.</strong> Bottom temperature and the mixed layer come from GLORYS, which misses about 1.4 °C at a typical measured point, even though its regional mean is close.</li>
+      <li><strong>Not for management.</strong> These are research results. They do not replace NOAA’s sighting reports or dynamic management areas.</li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap footer-head"><span class="wordmark"><strong>SIG.AI</strong><span>Ocean</span></span><div class="links"><a href="collaborate.html">Share a dataset, model or finding</a><a href="https://github.com/sigaihealth/marinemodels">GitHub</a><a href="data-and-privacy.html">Data and privacy</a><a href="mailto:ocean@sig.ai">ocean@sig.ai</a></div></div></footer>
+</body>
+</html>

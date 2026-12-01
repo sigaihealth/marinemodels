@@ -5,6 +5,8 @@ const catalog = require("../site/assets/model-catalog.json");
 const atlas = require("../site/assets/ocean-sources.json");
 const archive = require("../site/assets/glonet-midatlantic-2024.json");
 const {pioneer} = require("../world-model/evidence.json");
+const whales = require("../world-model/whale-habitat/results.json");
+const shelf = require("../world-model/shelf-emulator/skill.json");
 const whoi = require("../site/assets/whoi-coscinodiscus-reference.json");
 const pelgas = require("../site/assets/pelgas-chaetognatha.json");
 const {oc3m} = require("../site/assets/oc3m.mjs");
@@ -14,6 +16,7 @@ const origin = "https://ocean.sig.ai";
 const scoresURL = "https://raw.githubusercontent.com/sigaihealth/marinemodels/pioneer-storm-scores/state.json";
 const reportURL = "https://github.com/sigaihealth/marinemodels/blob/pioneer-storm-scores/REPORT.md";
 const methodsURL = "https://github.com/sigaihealth/marinemodels/tree/main/world-model/pioneer-fixed-confirmation";
+const repoURL = "https://github.com/sigaihealth/marinemodels";
 const lanes = new Map(catalog.lanes.map(lane => [lane.id, lane]));
 const atlasLanes = [...new Set(atlas.map(s => s.lane_slug))].sort();
 const laneNames = new Map(atlas.map(s => [s.lane_slug, s.lane_name]));
@@ -21,6 +24,33 @@ const laneNames = new Map(atlas.map(s => [s.lane_slug, s.lane_name]));
 const entryLanes = s => [s.lane_slug, ...(s.other_lane_slugs || [])];
 const licenceGroups = {open: "Open", "share-alike": "Share-alike", "non-commercial-or-restricted": "Non-commercial or restricted", unclear: "Unclear"};
 const linkStatuses = ["ok", "needs login", "blocked", "rate limited", "api", "refused", "broken", "error", "unreachable", "no link"];
+// The whale habitat study and the shelf emulator's skill (docs/whale_habitat_study.md, docs/shelf_emulator_skill.md).
+const whaleInterpretation = "A habitat chance is the chance that a standard NOAA aerial survey of a 1/12-degree cell sees the " +
+  "species that day, not how many animals are there. AUC is 0.5 for chance and 1 for a perfect ranking of surveyed " +
+  "cell-days. The survey years (2006-2015) are inside the emulator's 2006-2020 training years, so forecast and outlook " +
+  "scores are a best case. The Duke density models were fitted on surveys that include these, so their AUC is not an " +
+  "independent check. Shares are fractions of surveyed cell-days. Research results, not management advice.";
+const whaleSources = [
+  {name: "NOAA NEFSC North Atlantic Right Whale Sighting Survey (InPort 27526)", license: "US Government data"},
+  {name: "Duke University MGEL habitat-based density models via NOAA CoastWatch ERDDAP", license: "CC BY 4.0; cite Roberts et al. (2016) Scientific Reports 6:22615"},
+  {name: "NOAA EcoMon zooplankton and CTD data (NCEI accession 0187513) and NEFSC bottom-trawl survey bottom temperatures", license: "US Government data"},
+  {name: "Copernicus Marine Service GLORYS12, GlobColour and DUACS; NOAA OISST v2.1; ERA5 (Copernicus Climate Change Service)", license: "Each provider's terms; Copernicus information used with attribution"}
+];
+const shelfInterpretation = "Scores against GLORYS use issue days from 2021 on, which neither the emulator nor its damping " +
+  "saw; scores against NOAA's measured bottom temperatures are mostly in the 2006-2020 training years. A damped forecast " +
+  "keeps a fitted share of the forecast's departure from the day-of-year climatology; damped persistence does the same with " +
+  "the issue day's anomaly. The emulator learns GLORYS, so its real-world skill is bounded by GLORYS's own errors (1.42 C " +
+  "mean absolute error at measured bottom points). Forecasts hold the issue day's weather. Research results, not an operational forecast.";
+const shelfSources = [
+  {name: "Copernicus Marine Service GLORYS12 reanalysis", license: "Copernicus Marine Service information, used with attribution"},
+  {name: "ERA5 (Copernicus Climate Change Service)", license: "Contains modified Copernicus Climate Change Service information"},
+  {name: "NOAA NEFSC bottom-trawl survey and EcoMon (NCEI accession 0187513) bottom temperatures", license: "US Government data"}
+];
+const shelfModels = {original: "legacy-step256948", heat_flux: "20261201T095128Z"};
+const shelfVariables = ["surface_temperature", "bottom_temperature", "mixed_layer_depth"];
+for (const runId of Object.values(shelfModels)) {
+  if (!shelf.runs.some(r => r.run_id === runId)) throw new Error("Shelf emulator results lack run " + runId);
+}
 // Shown with every archived GLONET series. It describes what the archive shows; it does not claim a cause.
 const glonetInterpretation = "The difference between GLONET and persistence shows how far GLONET's output departs from the " +
   "starting GLO12 analysis, including the offset between GLONET's 1/4° grid and GLO12's 1/12° grid. It is not a " +
@@ -69,7 +99,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.5.1"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.6.0"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
@@ -164,6 +194,30 @@ function createServer(fetcher = fetch) {
         ...state, retrieved_at_utc: new Date().toISOString(), record_sha256: createHash("sha256").update(raw).digest("hex"),
         source: scoresURL, report: reportURL, methods: methodsURL};
     }, true);
+
+  tool("get_whale_habitat_results", "Read SIG.AI's whale habitat study", "Read habitat-model results for right, humpback, fin, sei and minke whales on the Northeast US shelf, trained on NOAA's 2006-2015 aerial surveys with their absences: held-out AUC, the right whale's 2010 shift with the reanalysis bottom temperature corrected to NOAA measurements or left out, and habitat forecasts (1-14 days) and outlooks (8-90 days) from SIG.AI's shelf emulator. Without species, a summary for all five; name a species for its forecast and outlook rows.",
+    {species: z.enum(whales.species.map(s => s.id)).optional()},
+    ({species}) => ({
+      title: "Whale habitat on the Northeast US shelf", region: {latitude: [34, 44], longitude: [-76, -64], grid: "1/12 degree"},
+      survey: whales.survey, emulator_runs: whales.outlook_runs,
+      species: whales.species.filter(s => !species || s.id === species).map(s => species ? s : {
+        id: s.id, name: s.name, scientific_name: s.scientific_name, cell_days_with_species: s.cell_days_with_species,
+        share_of_cell_days: s.share_of_cell_days, survey_models: s.survey_models, shift_2010: s.shift_2010}),
+      bottom_temperature_corrections: whales.bottom_temperature_corrections, interpretation: whaleInterpretation,
+      sources: whaleSources, page: origin + "/whale-habitat.html", methods: repoURL + "/blob/main/docs/whale_habitat_study.md"}));
+
+  tool("get_shelf_emulator_skill", "Read the shelf emulator's forecast skill", "Read the SIG.AI Northeast US shelf emulator's errors from 1 to 90 days against the GLORYS reanalysis (issue days from 2021) beside damped persistence and the day-of-year climatology, the share of its anomaly worth keeping at each lead, and its bottom-temperature errors against NOAA's measurements by region. Choose the original or the heat-flux retrained model, and optionally one variable.",
+    {model: z.enum(Object.keys(shelfModels)).default("original"), variable: z.enum(shelfVariables).optional()},
+    ({model, variable}) => {
+      const run = shelf.runs.find(r => r.run_id === shelfModels[model]);
+      const glorys = run.against_glorys_issue_days_from_2021;
+      return {title: "SIG.AI Northeast US shelf emulator: skill from 1 to 90 days", model, run_id: run.run_id,
+        region: {latitude: [34, 44], longitude: [-76, -64], grid: "1/12 degree, 11 levels from 0.5 m to 541 m"},
+        against_glorys_issue_days_from_2021: variable ? {[variable]: glorys[variable]} : glorys,
+        ...(!variable || variable === "bottom_temperature" ? {bottom_temperature_against_noaa: run.bottom_temperature_against_noaa} : {}),
+        interpretation: shelfInterpretation, sources: shelfSources, page: origin + "/world-model.html#shelf-emulator",
+        methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md"};
+    });
 
   tool("estimate_chlorophyll", "Estimate chlorophyll from MODIS reflectance", "Calculate NASA's R2022 OC3M band-ratio estimate from three remote-sensing reflectances in inverse steradians.",
     {rrs443: z.number(), rrs488: z.number(), rrs547: z.number()}, ({rrs443, rrs488, rrs547}) => {

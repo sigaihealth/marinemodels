@@ -1,0 +1,14 @@
+# Northeast US shelf emulator skill
+
+`skill.json` holds the published scores of SIG.AI's Northeast US shelf emulator from 1 to 90 days. The write-up is [docs/shelf_emulator_skill.md](../../docs/shelf_emulator_skill.md) and the summary is on [the world model page](https://ocean.sig.ai/world-model.html#shelf-emulator). The SIG.AI Ocean MCP server's `get_shelf_emulator_skill` tool reads this file.
+
+Each entry in `runs[]` is one checkpoint: the original (`legacy-step256948`) and the heat-flux retrained model (`20261201T095128Z`).
+
+- `against_glorys_issue_days_from_2021`, for surface temperature, bottom temperature and mixed-layer depth:
+  - RMSE by lead for the emulator, the damped emulator, damped persistence, anomaly persistence and the climatology;
+  - the emulator's bias and anomaly correlation;
+  - the lead from which each method overtakes another;
+  - the share of the anomaly kept by the damping.
+- `bottom_temperature_against_noaa`: errors against 16,199 bottom temperatures NOAA measured, by region and lead, and the trend of the yearly mean anomaly.
+
+Temperatures are in °C and mixed-layer depth in metres.
