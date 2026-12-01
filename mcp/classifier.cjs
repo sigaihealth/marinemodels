@@ -116,9 +116,9 @@ async function classifyIfcb(args, fetcher) {
     interpretation: "Five ranked suggestions and one answer from a classifier trained on 108 IFCB collections; scores are " +
       "averaged over the image's 8 flips and quarter turns. answer names the most specific class or group of the WoRMS " +
       "class tree whose summed probability reaches its threshold (0.7), so an uncertain cell is named at a broader level. " +
-      "On new samples from the training collections the top class matched the expert 94.2% of the time and the answer " +
-      "was wrong 2.3% of the time; on 8 collections the same recipe never saw, the top class matched 80.4% and the " +
-      "answer was wrong 7.3%. Expert review is needed for a biological identification.",
+      "On new samples from the training collections the top class matched the expert 94.1% of the time and the answer " +
+      "was wrong 2.3% of the time; on 8 collections the same recipe never saw, the top class matched 81.4% and the " +
+      "answer was wrong 7.0%. Expert review is needed for a biological identification.",
     source: origin + "/ifcb-classifier.html", privacy: origin + "/data-and-privacy.html#uploads"
   };
 }
