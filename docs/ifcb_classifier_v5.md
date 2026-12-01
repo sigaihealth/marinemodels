@@ -1,6 +1,6 @@
 # SIG.AI IFCB Classifier v5: model card and results
 
-Version 5.0.0, 30 November 2026. [Model card on ocean.sig.ai](https://ocean.sig.ai/ifcb-classifier.html)
+Version 5.1.0, 1 December 2026. [Model card on ocean.sig.ai](https://ocean.sig.ai/ifcb-classifier.html)
 
 The SIG.AI IFCB Classifier identifies single Imaging FlowCytobot (IFCB) images. It names phytoplankton and microzooplankton at genus level where it can, and otherwise a higher group, detritus or an imaging artifact. Version 5 has 163 classes. Besides its five likeliest classes, it gives one answer: the most specific class or WoRMS group it is at least 70% sure of, so a cell it cannot tell apart from its relatives is named at the level it can, for example "centric diatom" rather than a guessed genus.
 
@@ -8,11 +8,13 @@ The SIG.AI IFCB Classifier identifies single Imaging FlowCytobot (IFCB) images. 
 
 Version 4 was an internal step and was not published: the same classes and data as version 5, trained with version 3's EfficientNet-B0. Version 3's results are in [ifcb_classifier_v3.md](ifcb_classifier_v3.md).
 
+Version 5.1 replaced 5.0 on 1 December 2026. It keeps 5.0's classes, training images and backbone; only the training loss changed, and it does better on collections it has not seen. See [Changes in version 5.1](#changes-in-version-51).
+
 ## Summary
 
-- **On new samples from its training collections, v5 is right 94.2% of the time.** That is 113,302 test images; top-5 accuracy is 99.6% and macro-F1 0.924. Version 4, trained on the same data with EfficientNet-B0, scored 94.7% on the same images (difference −0.005, 95% interval −0.008 to −0.002).
-- **On a collection it has not seen, expect about 80%.** Trained the same way with 8 collections held out, the model scored 0.804 on them (64,454 images), against 0.763 for EfficientNet-B0 trained on the same data. The difference is +0.041, with a 95% interval of +0.023 to +0.063. Seven of the eight collections improved.
-- **Group answers make wrong answers rarer.** At the 0.7 threshold, answers were wrong 2.3% of the time on the test images and 7.3% on the unseen collections. On the unseen collections the top class alone was wrong 12.2% of the time, counting any answer consistent with the label as right.
+- **On new samples from its training collections, v5.1 is right 94.1% of the time.** That is 113,302 test images; top-5 accuracy is 99.6% and macro-F1 0.930. Version 5.0 scored 94.2% on the same images (difference −0.001, 95% interval −0.004 to +0.001), and version 4, trained on the same data with EfficientNet-B0, 94.7%.
+- **On a collection it has not seen, expect about 81%.** Trained the same way with 8 collections held out, the model scored 0.814 on them (64,454 images). Version 5.0's recipe scored 0.804 (difference +0.009, 95% interval +0.005 to +0.015), and EfficientNet-B0, trained on the same data, 0.763. Against 5.0, six of the eight collections improved and two held level.
+- **Group answers make wrong answers rarer.** At the 0.7 threshold, answers were wrong 2.3% of the time on the test images and 7.0% on the unseen collections. On the unseen collections the top class alone was wrong 11.5% of the time, counting any answer consistent with the label as right.
 - **163 classes:** version 3's 134, plus 31 new, minus 2 merged away (Ceratium into Tripos, Ceratoneis into Cylindrotheca), so version 3's two naming splits are gone.
 
 ## Model
@@ -22,7 +24,7 @@ Version 4 was an internal step and was not published: the same classes and data 
 | Architecture | ConvNeXt-Tiny (torchvision), fine-tuned from ImageNet weights; 27.9 million parameters |
 | Input | One grayscale IFCB region of interest, centered on a 192 × 192 canvas filled with the median gray of its border. A cell smaller than the canvas keeps its own pixel scale, since size tells many taxa apart; a larger one is scaled down to fit. |
 | Output | Probabilities over 163 classes. The hosted service averages them over the image's 8 flips and quarter turns, sums them up the WoRMS class tree, and gives as its answer the deepest class or group whose sum reaches 0.7. |
-| Training | 980,031 images, at most 20,000 per class. 3 hours on one NVIDIA L40S: 140,932 steps of 128 images, learning rate 1e-4. Augmentation: flips, quarter turns, magnification by up to ±15%, blur on 30% of images, gamma 0.8 to 1.25, noise, and contrast and brightness changes. Within each class, a collection with n images is drawn in proportion to √n. The checkpoint with the best validation macro-F1 (0.930) was kept. |
+| Training | 980,031 images, at most 20,000 per class. 3 hours on one NVIDIA L40S: 140,854 steps of 128 images, learning rate 1e-4. Augmentation: flips, quarter turns, magnification by up to ±15%, blur on 30% of images, gamma 0.8 to 1.25, noise, and contrast and brightness changes. Within each class, a collection with n images is drawn in proportion to √n. For an image labeled with a group class, such as "centric diatom, unidentified", half of its loss credits any class inside that group (13 of the 15 group classes; Chaetoceros and "green flagellate, unidentified" keep plain targets). The checkpoint with the best validation macro-F1 (0.926, step 125,205) was kept. |
 | Files, on request | ONNX model (112 MB, opset 17, input normalization included; it matched PyTorch's top class on 4,096 of 4,096 check images); PyTorch checkpoint; class list; class tree; release record with SHA-256 checksums |
 | Serving cost | 36 ms per image for one view and 285 ms for 8 views, on 2 CPU threads |
 
@@ -63,7 +65,7 @@ Check the source terms before any commercial use. The table at the end lists eve
 
 | Images | Accuracy | Top-5 accuracy | Macro-F1 |
 |---:|---:|---:|---:|
-| 113,302 | **0.942** | 0.996 | 0.924 |
+| 113,302 | **0.941** | 0.996 | 0.930 |
 
 Test images are capped at 2,500 per class. So rare classes count far more than they would in a real sample, and accuracy on a real sample depends on which classes are common in it.
 
@@ -71,88 +73,88 @@ Test images are capped at 2,500 per class. So rare classes count far more than t
 
 | Collection | Test images | Accuracy |
 |---|---:|---:|
-| ecotaxa-16503-ifcb-cgfs-2024-continuous | 10,431 | 0.892 |
-| ecotaxa-12844-reference-ifcb-takuvik-arctic-subarctic-phytoplank | 7,438 | 0.946 |
+| ecotaxa-16503-ifcb-cgfs-2024-continuous | 10,431 | 0.885 |
+| ecotaxa-12844-reference-ifcb-takuvik-arctic-subarctic-phytoplank | 7,438 | 0.942 |
 | ecotaxa-14079-ifcb-seinemo-2-stations | 6,994 | 0.922 |
-| ecotaxa-14387-ifcb-la-perouse-may-2024 | 6,457 | 0.967 |
+| ecotaxa-14387-ifcb-la-perouse-may-2024 | 6,457 | 0.969 |
 | ecotaxa-10449-ifcb-la-perouse-may-2023 | 6,307 | 0.961 |
-| daplankton | 5,205 | 0.995 |
-| ecotaxa-22945-ifcb-carparc-continuous | 4,470 | 0.889 |
-| ecotaxa-14388-ifcb-la-perouse-sept-2024 | 4,261 | 0.971 |
-| ecotaxa-276-ifcb-naames01 | 3,973 | 0.932 |
-| medplanktonset | 3,877 | 0.990 |
-| syke-plankton_ifcb_2025 | 3,758 | 0.983 |
-| ecotaxa-11915-ifcb-cgfs-2023-continuous | 3,582 | 0.942 |
+| daplankton | 5,205 | 0.996 |
+| ecotaxa-22945-ifcb-carparc-continuous | 4,470 | 0.888 |
+| ecotaxa-14388-ifcb-la-perouse-sept-2024 | 4,261 | 0.972 |
+| ecotaxa-276-ifcb-naames01 | 3,973 | 0.931 |
+| medplanktonset | 3,877 | 0.988 |
+| syke-plankton_ifcb_2025 | 3,758 | 0.987 |
+| ecotaxa-11915-ifcb-cgfs-2023-continuous | 3,582 | 0.940 |
 | ecotaxa-12392-ifcb-apero | 3,576 | 0.993 |
-| ecotaxa-1283-ifcb-exports-niskins | 2,918 | 0.903 |
-| ecotaxa-373-ifcb-naames02-station-2 | 2,895 | 0.952 |
-| ecotaxa-1277-ifcb-exports-cultures | 2,500 | 0.992 |
-| ecotaxa-12257-ifcb-ibts24-stations | 2,199 | 0.927 |
-| ecotaxa-502-ifcb-naames02-station-5 | 1,701 | 0.927 |
+| ecotaxa-1283-ifcb-exports-niskins | 2,918 | 0.905 |
+| ecotaxa-373-ifcb-naames02-station-2 | 2,895 | 0.949 |
+| ecotaxa-1277-ifcb-exports-cultures | 2,500 | 0.993 |
+| ecotaxa-12257-ifcb-ibts24-stations | 2,199 | 0.929 |
+| ecotaxa-502-ifcb-naames02-station-5 | 1,701 | 0.922 |
 | ecotaxa-20092-ifcb-tara-europa-all-stations | 1,651 | 0.947 |
-| ecotaxa-899-ifcb110-smhi-imaging-flow-cytometry-data-from-smhi | 1,505 | 0.989 |
-| ecotaxa-16198-ra2403 | 1,436 | 0.852 |
-| ecotaxa-11971-ifcb-ibts-2023-stations | 1,424 | 0.926 |
-| ecotaxa-14990-ifcb-cgfs-2024-stations | 1,398 | 0.891 |
-| ecotaxa-5635-ifcb-ut-2021-jerico-ri-gulf-of-finland-pilot-super | 1,392 | 0.986 |
-| ecotaxa-16347-ra2404 | 1,270 | 0.898 |
+| ecotaxa-899-ifcb110-smhi-imaging-flow-cytometry-data-from-smhi | 1,505 | 0.987 |
+| ecotaxa-16198-ra2403 | 1,436 | 0.866 |
+| ecotaxa-11971-ifcb-ibts-2023-stations | 1,424 | 0.911 |
+| ecotaxa-14990-ifcb-cgfs-2024-stations | 1,398 | 0.890 |
+| ecotaxa-5635-ifcb-ut-2021-jerico-ri-gulf-of-finland-pilot-super | 1,392 | 0.988 |
+| ecotaxa-16347-ra2404 | 1,270 | 0.901 |
 
 **Most frequent confusions.** Most errors name the same organism more or less specifically, or swap classes that labs draw differently, such as detritus and artifacts.
 
 | True class | Predicted | Images |
 |---|---|---:|
-| Phaeocystis | small flagellate | 361 |
-| small flagellate | Phaeocystis | 254 |
-| artefact or unclear | detritus | 133 |
-| artefact or unclear | small unicells | 120 |
-| detritus | artefact or unclear | 120 |
-| diatom, unidentified | Cerataulina | 113 |
-| centric diatom, unidentified | Thalassiosira | 94 |
-| Dinophyceae | Gymnodinium | 94 |
-| Pseudo-nitzschia | pennate diatom, unidentified | 76 |
-| artefact or unclear | small flagellate | 76 |
-| Thalassiosira | centric diatom, unidentified | 74 |
-| pennate diatom, unidentified | Pseudo-nitzschia | 74 |
+| Phaeocystis | small flagellate | 393 |
+| small flagellate | Phaeocystis | 260 |
+| diatom, unidentified | Cerataulina | 158 |
+| artefact or unclear | small unicells | 129 |
+| artefact or unclear | detritus | 123 |
+| centric diatom, unidentified | Thalassiosira | 105 |
+| Dinophyceae | Gymnodinium | 105 |
+| detritus | artefact or unclear | 103 |
+| pennate diatom, unidentified | Pseudo-nitzschia | 91 |
+| artefact or unclear | small flagellate | 82 |
+| pennate diatom, unidentified | Thalassionema | 80 |
+| pennate diatom, unidentified | Navicula | 76 |
 
 **Weakest classes.** Classes with very few test images have unreliable scores.
 
 | Class | Test images | F1 |
 |---|---:|---:|
-| Polykrikos | 1 | 0.000 |
-| Raphidophyceae | 26 | 0.439 |
 | Proterythropsis | 1 | 0.500 |
-| Pseudochattonella | 4 | 0.667 |
-| Amoeba | 16 | 0.706 |
+| Raphidophyceae | 26 | 0.500 |
+| Actinocyclus | 4 | 0.571 |
+| Amoeba | 16 | 0.649 |
+| Polykrikos | 1 | 0.667 |
 | Stenosemella | 5 | 0.727 |
-| Meuniera | 54 | 0.737 |
-| Actinocyclus | 4 | 0.750 |
-| Chaetoceros resting spore | 47 | 0.774 |
-| artefact or unclear | 2,500 | 0.787 |
+| Meuniera | 54 | 0.748 |
+| Pseudochattonella | 4 | 0.750 |
+| Laboea | 21 | 0.778 |
+| artefact or unclear | 2,500 | 0.790 |
+| Phaeocystis | 2,500 | 0.795 |
 | Choanoflagellatea | 6 | 0.800 |
-| Katablepharis | 4 | 0.800 |
-| Margalefidinium | 8 | 0.800 |
-| Phaeocystis | 2,500 | 0.805 |
-| Coscinodiscus | 253 | 0.805 |
+| diatom, unidentified | 2,500 | 0.811 |
+| Odontella | 33 | 0.825 |
+| zooplankton | 122 | 0.827 |
 
 ### What to expect on a new collection
 
-The release model trained on all 108 collections. To measure performance on a collection it has never seen, the same recipe was trained with 8 collections held out, along with every image from the same IFCB samples. EfficientNet-B0 (version 4) was trained on the same data for comparison.
+The release model trained on all 108 collections. To measure performance on a collection it has never seen, the same recipe was trained with 8 collections held out, along with every image from the same IFCB samples. EfficientNet-B0 (version 4) and version 5.0's recipe were trained on the same data for comparison.
 
-| Held-out collection | Images | EfficientNet-B0 | Version 5 recipe |
-|---|---:|---:|---:|
-| EXPORTS inline (STNP) | 4,952 | 0.927 | 0.930 |
-| Tara Oceans Polar Circle, leg 06 (Ilulissat) | 10,212 | 0.872 | 0.896 |
-| Tara Oceans Polar Circle, leg 01 (Lorient–Tromsø) | 7,431 | 0.851 | 0.858 |
-| WOAC April 2025 | 6,610 | 0.780 | 0.768 |
-| NAAMES 03 and 04 | 10,833 | 0.762 | 0.818 |
-| PEACETIME | 3,677 | 0.718 | 0.737 |
-| CGFS 2023 stations | 8,717 | 0.647 | 0.690 |
-| La Perouse May 2025 | 12,022 | 0.640 | 0.753 |
-| **All eight** | **64,454** | **0.763** | **0.804** |
+| Held-out collection | Images | EfficientNet-B0 | Version 5.0 recipe | Version 5.1 recipe |
+|---|---:|---:|---:|---:|
+| EXPORTS inline (STNP) | 4,952 | 0.927 | 0.930 | 0.940 |
+| Tara Oceans Polar Circle, leg 06 (Ilulissat) | 10,212 | 0.872 | 0.896 | 0.896 |
+| Tara Oceans Polar Circle, leg 01 (Lorient–Tromsø) | 7,431 | 0.851 | 0.858 | 0.864 |
+| WOAC April 2025 | 6,610 | 0.780 | 0.768 | 0.780 |
+| NAAMES 03 and 04 | 10,833 | 0.762 | 0.818 | 0.818 |
+| PEACETIME | 3,677 | 0.718 | 0.737 | 0.745 |
+| CGFS 2023 stations | 8,717 | 0.647 | 0.690 | 0.710 |
+| La Perouse May 2025 | 12,022 | 0.640 | 0.753 | 0.771 |
+| **All eight** | **64,454** | **0.763** | **0.804** | **0.814** |
 
-Top-5 accuracy on these collections was 0.937 and macro-F1 0.602 (EfficientNet-B0: 0.935 and 0.521). Many remaining errors are about naming depth: the model gives the group (Dictyochales for Octactis, "diatom, unidentified" for Haslea) or a close look-alike.
+Top-5 accuracy on these collections was 0.945 and macro-F1 0.636 (version 5.0's recipe: 0.937 and 0.602; EfficientNet-B0: 0.935 and 0.521). Many remaining errors are about naming depth: the model gives the group (Dictyochales for Octactis, "diatom, unidentified" for Haslea) or a close look-alike.
 
-**Which change helped.** The same augmentation and collection balancing on EfficientNet-B0 left the unseen-collection score unchanged (0.761), so the gain comes from the larger ConvNeXt-Tiny backbone. It costs half a point on familiar collections.
+**Which change helped.** The same augmentation and collection balancing on EfficientNet-B0 left the unseen-collection score unchanged (0.761), so the gain comes from the larger ConvNeXt-Tiny backbone. It costs half a point on familiar collections. Version 5.1's loss for group labels adds about another point (+0.009, 95% interval +0.005 to +0.015) at no cost on familiar collections (held-out runs: +0.000, 95% interval −0.002 to +0.002).
 
 ### Group answers
 
@@ -160,10 +162,10 @@ Each answer is scored against the expert label as exact (the labeled class), coa
 
 | Images | Answer | Exact | Coarser | Finer | Wrong |
 |---|---|---:|---:|---:|---:|
-| Test (113,302) | Top class | 0.944 | 0.007 | 0.011 | 0.039 |
-| Test | Group answer at 0.7 | 0.917 | 0.052 | 0.007 | 0.023 |
-| Test | Group answer at 0.8 | 0.895 | 0.082 | 0.006 | 0.017 |
-| 8 unseen collections (64,454) | Group answer at 0.7 | 0.759 | 0.149 | 0.019 | 0.073 |
+| Test (113,302) | Top class | 0.943 | 0.005 | 0.013 | 0.039 |
+| Test | Group answer at 0.7 | 0.918 | 0.050 | 0.009 | 0.023 |
+| Test | Group answer at 0.8 | 0.897 | 0.078 | 0.007 | 0.017 |
+| 8 unseen collections (64,454) | Group answer at 0.7 | 0.773 | 0.136 | 0.020 | 0.070 |
 
 At 0.7, 3.7% of test answers name a group rather than a class. The most common group answers are broad: "unidentified organism", Chromista, "unidentified particle" and "non-living particle". The threshold must stay below 0.9: training used label smoothing, which caps a class's probability near 0.9.
 
@@ -173,10 +175,10 @@ Actinocyclus, Akashiwo, Amylax, Aphanothece, Bacillaria, Binuclearia, Calciosole
 
 ## Limitations
 
-- **Unseen collections.** Expect about 80% top-class accuracy on a collection the model has not seen; across the 8 tested it ranged from 0.69 to 0.93. Validate it on labeled images from your own instrument.
+- **Unseen collections.** Expect about 81% top-class accuracy on a collection the model has not seen; across the 8 tested it ranged from 0.71 to 0.94. Validate it on labeled images from your own instrument.
 - **Broad answers.** An unsure answer can be very broad, such as "unidentified organism". Read the five suggestions too.
 - **Few test images.** Scores are unreliable for classes with few test images: Polykrikos (1), Proterythropsis (1), Katablepharis (4), Actinocyclus (4), Pseudochattonella (4), Stenosemella (5), Choanoflagellatea (6), Acanthoica (7) and Margalefidinium (8). Balanion, Paratontonia, Pleuronema, Tintinnopsis and Tontonia have none.
-- **Weak classes.** Raphidophyceae (F1 0.44) and Meuniera (0.74) are weak on test images.
+- **Weak classes.** Raphidophyceae (F1 0.50), Amoeba (0.65) and Meuniera (0.75) are weak on test images.
 - **One-collection classes.** Seven classes come from a single collection: Balanion, Chrysotila, Levanderina, Nephroselmis, Paratontonia, Tenuicylindrus and Tintinnopsis. These may have learned that collection's imaging as much as the organism.
 - **Expert review.** A classifier can assign an unfamiliar organism to a familiar class with high confidence. Treat its output as suggestions for expert review, and validate it on labeled images from your own instrument before using counts.
 
@@ -300,6 +302,16 @@ We thank the teams who collected, labeled and shared these IFCB images. Images s
 | ecotaxa-639-ifcb-naames03-niskin | 0 | 39 | 0 | 7 | not recorded |
 | **All 108** | **980,031** | **142,309** | **113,302** | 163 | |
 
+## Changes in version 5.1
+
+Version 5.1.0 replaced 5.0.0 on 1 December 2026.
+
+- **What is the same:** the 163 classes, the class tree, the training images, the ConvNeXt-Tiny backbone, the augmentation and the hosted service.
+- **What changed: the loss for group labels.** Some images are labeled only with a group, such as "centric diatom, unidentified". In 5.0 the model was trained to give exactly that class. In 5.1, half of such an image's loss credits any class inside the group, so naming a member is no longer wholly wrong. Chaetoceros and "green flagellate, unidentified" keep plain targets.
+- **Why:** on the 8 collections held out from training, accuracy rose from 0.804 to 0.814 (+0.009, 95% interval +0.005 to +0.015) and macro-F1 from 0.602 to 0.636. Wrong group answers at 0.7 fell from 7.3% to 7.0%. Familiar collections were unchanged.
+- **On the test images the release models are level:** accuracy 0.941 against 0.942 (difference −0.001, 95% interval −0.004 to +0.001); macro-F1 0.930 against 0.924.
+- **By class:** Coscinodiscus gained 7.5 points and "other non-living" 3.1. Images labeled only with a group are matched exactly less often, because 5.1 more often names a class inside the group: "diatom, unidentified" −4.2 points, Haptophyta −3.2, "pennate diatom, unidentified" −2.6.
+
 ## Changes from version 3
 
 | | Version 3 | Version 5 |
@@ -309,6 +321,6 @@ We thank the teams who collected, labeled and shared these IFCB images. Images s
 | Training images | 965,396 | 980,031 |
 | Augmentation | Flips, quarter turns, small contrast and brightness changes | Also magnification, blur, gamma, noise and stronger contrast and brightness changes; collection balancing within each class |
 | Answer | Five classes | Five classes averaged over 8 views, plus one class or group answer at 0.7 |
-| Test accuracy | 0.948 on 111,705 images | 0.942 on 113,302 images (different test images and classes) |
-| Unseen collections | About 70% (version 2's held-out groups) | 0.804 on 8 held-out collections (same recipe) |
+| Test accuracy | 0.948 on 111,705 images | 0.941 on 113,302 images (version 5.1; different test images and classes) |
+| Unseen collections | About 70% (version 2's held-out groups) | 0.814 on 8 held-out collections (version 5.1's recipe) |
 | ONNX file | 16.7 MB | 112 MB |

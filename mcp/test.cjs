@@ -29,7 +29,7 @@ async function fixtureFetch(url, opts) {
     assert.deepEqual(Buffer.from(opts.body), example);
     assert.equal(opts.method, "POST");
     assert.equal(opts.headers["Content-Type"], "image/png");
-    return Response.json({model: "SIG.AI IFCB Classifier", version: "5.0.0", score_type: "softmax", image_sha256: sampleHashes.whoi,
+    return Response.json({model: "SIG.AI IFCB Classifier", version: "5.1.0", score_type: "softmax", image_sha256: sampleHashes.whoi,
       candidates: [{label: "Coscinodiscus", score: 0.88}, {label: "Thalassiosira", score: 0.02}, {label: "Chrysochromulina", score: 0.01},
         {label: "Dictyochales", score: 0.005}, {label: "Gyrodinium", score: 0.004}],
       views: 8, answer: {label: "Coscinodiscus", rank: "Genus", level: "class", score: 0.88, threshold: 0.7},

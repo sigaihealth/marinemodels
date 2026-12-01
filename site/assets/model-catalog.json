@@ -343,10 +343,10 @@
       "compute": "ConvNeXt-Tiny with 27.9 million parameters; the ONNX file is 112 MB. Trained for 3 hours on the OOI NVIDIA L40S. The public trial runs on SIG.AI's server.",
       "access": "Anyone can classify a sample or their own image through the browser, and research agents can use the MCP server's classify_ifcb tool; inference runs on SIG.AI's server. The weights are not public. Researchers can request the current model from ocean@sig.ai.",
       "license": "Free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai. Training images come from 108 IFCB collections, each with its own terms.",
-      "benchmark": "On 113,302 new samples from its training collections: accuracy 0.942, macro-F1 0.924; its group answers were wrong 2.3% of the time. Trained the same way with 8 collections held out, it scored 0.804 on them (64,454 images), against 0.763 for an EfficientNet-B0 trained on the same data.",
+      "benchmark": "On 113,302 new samples from its training collections: accuracy 0.941, macro-F1 0.930; its group answers were wrong 2.3% of the time. Trained the same way with 8 collections held out, it scored 0.814 on them (64,454 images), against 0.804 for version 5.0's recipe and 0.763 for an EfficientNet-B0 trained on the same data.",
       "source": "https://ocean.sig.ai/ifcb-classifier.html",
       "artifact": "",
-      "notes": "Version 5.0.0, November 30, 2026. Expect about 80% top-class accuracy on a collection it has not seen; validate it on your own labeled images.",
+      "notes": "Version 5.1.0, December 1, 2026. Expect about 81% top-class accuracy on a collection it has not seen; validate it on your own labeled images.",
       "accessGroup": "Browser trial",
       "action": "Try the SIG.AI IFCB Classifier",
       "actionUrl": "ifcb-classifier.html#try"
