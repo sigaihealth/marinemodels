@@ -69,7 +69,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.5.0"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.5.1"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
