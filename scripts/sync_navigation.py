@@ -33,6 +33,7 @@ PAGES = {
     "visual-transect": ("Underwater transect review", "field-studies"),
     "v4277": ("Ventana V4277", "field-studies"),
     "whale-habitat": ("Whale habitat study", "field-studies"),
+    "ocean-stories": ("Ocean stories", "field-studies"),
 }
 CATALOG_LANES = {"try-forecast": "ocean-physics", "try-ocean-color": "satellite"}
 SECTION_LINKS = {
@@ -40,6 +41,8 @@ SECTION_LINKS = {
                     ("Shelf emulator", "shelf-emulator")),
     "pioneer-storm": (("Observations", "observations"), ("Pioneer models", "models"), ("Roadmap", "roadmap")),
     "whale-habitat": (("Survey models", "models"), ("2010 shift", "shift"), ("Forecasts", "forecasts")),
+    "ocean-stories": (("Whales", "whales"), ("Fish", "fish"), ("Salmon", "salmon"), ("Plankton", "plankton"),
+                      ("Weather", "weather")),
 }
 REPORT_TEMPLATES = {
     "pioneer_playback": ROOT / "pioneer_playback.html.in",

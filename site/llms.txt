@@ -23,8 +23,9 @@ Classifier suggestions and forecasts on this site are provisional and meant for 
 ## Research
 
 - [World model](https://ocean.sig.ai/world-model.html): forecasting the water column at the Pioneer array, and the Northeast US shelf emulator's skill from 1 to 90 days against the GLORYS reanalysis and NOAA's measured bottom temperatures.
-- [Field studies](https://ocean.sig.ai/field-studies.html): storm studies, underwater transect reviews and the whale habitat study.
+- [Field studies](https://ocean.sig.ai/field-studies.html): storm studies, underwater transect reviews, the whale habitat study and ocean stories for a general audience.
 - [Whale habitat study](https://ocean.sig.ai/whale-habitat.html): habitat models for right, humpback, fin, sei and minke whales trained on NOAA's 2006-2015 aerial surveys, a test of the right whale's 2010 shift against the reanalysis's bottom-temperature errors, and habitat forecasts and outlooks from the shelf emulator. Research results, not management advice.
+- [Ocean stories](https://ocean.sig.ai/ocean-stories.html): eleven short illustrated stories for a general audience from public data on the Northeast US shelf: right whale sightings and numbers, fish moving north, lobster's steady temperature, fish stocks, Atlantic salmon returns, the Synechococcus spring bloom, the IFCB classifier, Winter Storm Gianna, sea-floor warming and how far ahead the shelf can be forecast, each with its data source. Research results, not management advice.
 - [Data and privacy](https://ocean.sig.ai/data-and-privacy.html): SIG.AI keeps images people send to its hosted classifiers, with their agreement, to train and evaluate its models; how to have one deleted.
 
 ## Optional
