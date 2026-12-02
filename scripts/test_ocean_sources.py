@@ -122,9 +122,13 @@ class JsonLd(unittest.TestCase):
 
     def test_published_page(self):
         page = sync.PAGE.read_text(encoding="utf-8")
-        body = script_body(page)
-        self.assertNotIn("<", body)
-        data = json.loads(body)
+        # The page also carries the site-wide breadcrumb block, so pick the catalogue by its type.
+        bodies = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+        for body in bodies:
+            self.assertNotIn("<", body)
+        catalogues = [data for data in map(json.loads, bodies) if data.get("@type") == "DataCatalog"]
+        self.assertEqual(len(catalogues), 1)
+        data = catalogues[0]
         self.assertEqual(data["distribution"]["contentUrl"], "https://ocean.sig.ai/assets/ocean-sources.json")
         for item in data["dataset"]:
             self.assertGreaterEqual(len(item["description"]), 50)
