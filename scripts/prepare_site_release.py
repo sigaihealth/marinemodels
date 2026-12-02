@@ -19,7 +19,7 @@ CACHE = "public, max-age=31536000, immutable"
 ASSET_START = re.compile(r"""(?P<quote>["'`])/?assets/(?!reports/)(?![\w.-]+\.(?:json|csv|xlsx)\b)""")
 # Generated pages and data must match their sources before anything is staged.
 SYNC_CHECKS = ("sync_navigation.py", "sync_site_metadata.py", "sync_ocean_sources.py", "sync_model_catalog.py",
-               "test_ocean_sources.py")
+               "test_ocean_sources.py", "check_site_links.py")
 STATIC_EXTENSIONS = {".js", ".mjs", ".css", ".json"}
 REPORT_NAME = re.compile(r"([a-f0-9]{16})\.(jpg|png|mp4)")
 
@@ -82,7 +82,7 @@ def check_sources():
     for name in SYNC_CHECKS:
         args = [sys.executable, str(ROOT / "scripts" / name)] + (["--check"] if name.startswith("sync_") else [])
         if subprocess.run(args, cwd=ROOT).returncode:
-            raise SystemExit(f"{name} failed. Fix it, or run the sync without --check, before staging a release.")
+            raise SystemExit(f"{name} failed. Fix it (for a sync script, run it without --check) before staging a release.")
 
 
 def stage(release):

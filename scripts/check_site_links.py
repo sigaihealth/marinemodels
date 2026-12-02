@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Check static links, catalog actions and two-way navigation from the Ocean home page."""
+"""Check static links, structured data, catalog actions and two-way navigation from the Ocean home page."""
 
 import argparse
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -10,6 +11,9 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 ORIGIN = "https://ocean.sig.ai/"
 HOME = "index.html"
+# prepare_site_release.py versions relative asset paths, so a relative URL in JSON-LD would point at a
+# /_static/ folder that the next release removes. Structured data must use absolute https://ocean.sig.ai/ URLs.
+RELATIVE = re.compile(r"^(?:\.{0,2}/|assets/|_static/)")
 
 
 class Page(HTMLParser):
@@ -17,11 +21,24 @@ class Page(HTMLParser):
         super().__init__()
         self.anchors = set()
         self.references = []
+        self.structured = []
+        self._json = None
         self.feed(source)
         self.close()
 
+    def handle_data(self, data):
+        if self._json is not None:
+            self._json.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._json is not None:
+            self.structured.append("".join(self._json))
+            self._json = None
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self._json = []
         if attrs.get("id"):
             self.anchors.add(attrs["id"])
         if tag == "a" and attrs.get("name"):
@@ -34,6 +51,18 @@ class Page(HTMLParser):
             return
         if attrs.get(key):
             self.references.append((attrs[key], tag in {"a", "area"}))
+
+
+def strings(value, key=""):
+    """Yield (key, text) for every string in a JSON-LD value."""
+    if isinstance(value, dict):
+        for name, item in value.items():
+            yield from strings(item, name)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item, key)
+    elif isinstance(value, str):
+        yield key, value
 
 
 def reachable(graph):
@@ -66,6 +95,20 @@ def audit(root):
     graph = {name: set() for name in pages}
     inbound = {name: set() for name in pages}
     errors = set()
+    # Structured data: every block parses, URLs are absolute, and its own-site URLs (other than @id names)
+    # are checked like links, so a missing image or anchor fails here.
+    for source, page in pages.items():
+        for block in page.structured:
+            try:
+                data = json.loads(block)
+            except ValueError as error:
+                errors.add(f"{source}: JSON-LD does not parse ({error})")
+                continue
+            for key, text in strings(data):
+                if RELATIVE.match(text):
+                    errors.add(f"{source}: JSON-LD {key} {text} is relative; write it as an absolute {ORIGIN} URL")
+                elif key not in {"@id", "@context"} and text.startswith(ORIGIN):
+                    page.references.append((text, False))
     local_references = 0
     for source, page in pages.items():
         for href, navigable in page.references:
