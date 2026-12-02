@@ -1,0 +1,221 @@
+# Ocean stories: whales, fish and a warming sea
+
+By the SIG.AI Ocean research team. Published 1 December 2026, updated 2 December 2026. Web page: https://ocean.sig.ai/ocean-stories.html
+
+Nine stories about whales, fish, salmon, plankton and storms. Each is built from three things: what the data shows, what our models predict, and what we think is going on, with the test that could prove us wrong.
+
+Each story has three parts: what the data shows (What we saw), what SIG.AI's models output (What our model says), and a working explanation that is not yet proven (Our hypothesis), with the test that could overturn it.
+
+## Key findings
+
+- [Right whales](https://ocean.sig.ai/ocean-stories.html#whales) were seen in 2.4% of the patches of sea NOAA’s planes searched in 2011–2015, down from 5.0% in 2006–2010. Our habitat model links about two-thirds of the drop to changing water conditions, mostly warming at the sea floor.
+- [In April 2026,](https://ocean.sig.ai/ocean-stories.html#right-whale-map) our model’s best right whale habitat lay south of Rhode Island and Martha’s Vineyard, with Cape Cod Bay second.
+- [Black sea bass](https://ocean.sig.ai/ocean-stories.html#fish) moved about 173 km north between the 1970s and the 2010s; a model using temperature alone expected 29 km.
+- [Lobsters](https://ocean.sig.ai/ocean-stories.html#lobster) were caught in water averaging 11.4 °C in both the 1970s and the 2010s, after moving about 84 km north.
+- [The black sea bass stock](https://ocean.sig.ai/ocean-stories.html#fish-stocks) is nine times its 1990s size, while all four cod stocks in the region are at 3–32% of NOAA’s target.
+- [About 1 in 550](https://ocean.sig.ai/ocean-stories.html#salmon) hatchery-raised Atlantic salmon from Maine now returns as an adult, down from 1 in 80 in the 1980s.
+- [The spring bloom](https://ocean.sig.ai/ocean-stories.html#plankton) of the cyanobacterium *Synechococcus* off Martha’s Vineyard came about 5 days earlier for each extra 1 °C of April water.
+- [As Winter Storm Gianna passed](https://ocean.sig.ai/ocean-stories.html#weather) the Pioneer mooring on 1 February 2026, particles in the water rose 7.45-fold and the water turned fresher.
+- [Warm and cold spells at the sea floor](https://ocean.sig.ai/ocean-stories.html#forecasts) last for months: letting today’s anomaly fade beats the average for the date even 90 days ahead.
+
+## 1. Right whales were seen half as often after 2010, as the sea floor warmed
+
+Whales · 2.4% · https://ocean.sig.ai/ocean-stories.html#whales
+
+**What we saw.** NOAA’s spotter planes log every patch of sea they search, whale or no whale: 35,034 patch-days from 2006 to 2015. Right whales turned up in **5.0%** of them in 2006–2010 and **2.4%** in 2011–2015. Only about 384 North Atlantic right whales were alive in 2024.
+
+**What our model says.** Trained only on 2006–2010, our habitat model, which knows the water conditions and the whales’ copepod food but not places, expected **3.3%** for 2011–2015: about two-thirds of the drop. Without sea-floor temperature it expected 4.6%, so warming at the bottom carries about three-quarters of the expected decline. The result holds after we corrected the model’s sea-floor temperatures to NOAA’s 16,199 measurements.
+
+**Our hypothesis.** Warmer water at the sea floor moved the copepods right whales eat, and the whales left to find them. The model expects the same decline for sei whales, which also eat copepods, but not for the whales that eat fish and krill. **Next test:** sightings and acoustic detections from after 2015.
+
+Figure: Share of searched patches of sea where observers saw a right whale, and what our model expected for 2011–2015.
+
+How we know: NOAA’s North Atlantic Right Whale Sighting Survey and population estimates; SIG.AI’s habitat models on the GLORYS ocean reanalysis and NOAA’s EcoMon copepod counts. [Read the whale habitat study](https://ocean.sig.ai/whale-habitat.html#shift)
+
+Photo: A North Atlantic right whale mother and calf seen from the air. NOAA Photo Library, public domain (https://commons.wikimedia.org/wiki/File:Anim1750_-_Flickr_-_NOAA_Photo_Library_(cropped).jpg).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## 2. Where our model would look for right whales now
+
+Whales · April 2026 · https://ocean.sig.ai/ocean-stories.html#right-whale-map
+
+**What we saw.** In April 2015, NOAA’s planes saw right whales in Cape Cod Bay, the Great South Channel and south of Nantucket: the places our model lit up from that month’s water conditions and food.
+
+**What our model says.** Fed the ocean conditions and copepod food of April 2026, the same model’s brightest water lies south of Rhode Island and Martha’s Vineyard, with Cape Cod Bay second.
+
+**Our hypothesis.** Right whales are shifting their spring feeding toward southern New England, because conditions there now resemble their old feeding grounds. Sightings there have risen since 2010, but so has survey effort for offshore wind farms, so sightings alone cannot settle it. **Next test:** compare effort-corrected surveys from 2016 to 2026 with the model’s monthly maps.
+
+Figure: Our model’s chance that a standard survey of each patch would see a right whale; brighter is more likely, and yellow is about 7% or more. Longitude runs along the bottom, latitude up the side.
+
+How we know: NOAA’s right whale aerial survey; SIG.AI’s conditions-and-prey habitat model, run on the world model’s ocean conditions. [See the survey models](https://ocean.sig.ai/whale-habitat.html#models)
+
+Photo: A North Atlantic right whale and her calf at the surface. Lisa Conger and Elizabeth Josephson, NOAA Fisheries, public domain (https://commons.wikimedia.org/wiki/File:North_Atlantic_right_whale_mother_and_calf.png).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## 3. Fish split into followers and stayers
+
+Fish on the move · 173 km · https://ocean.sig.ai/ocean-stories.html#fish
+
+**What we saw.** Between the 1970s and the 2010s, the centre of NOAA’s autumn catch moved north: black sea bass **173 km**, mackerel 110 km, summer flounder 94 km and lobster 84 km. Cod and herring stayed put and haddock moved 41 km south, while the sea floor warmed 1.1 °C.
+
+**What our model says.** Trained on 1970–1999 with only water temperature, depth and season, our model sent all four movers north, but only part of the way: 64% of summer flounder’s move, 54% of lobster’s, 17% of black sea bass’s and 11% of mackerel’s. It also wrongly sent cod, herring and haddock north.
+
+**Our hypothesis.** Some fish follow their temperature. Others are held in place by something else: the shape of the sea floor, their spawning grounds, or a stock too small to spread. **Next test:** a model that can reach beyond past temperatures, with a follower-or-stayer flag for each species.
+
+Figure: How far the centre of each species’ autumn catch moved from the 1970s to the 2010s, against our temperature-only model’s prediction. One degree of latitude is about 111 km.
+
+How we know: NOAA’s [autumn bottom trawl survey](https://www.fisheries.noaa.gov/inport/item/22560), 40 offshore areas, 1970–2019, compiled by [OceanAdapt](https://github.com/pinskylab/OceanAdapt) (Rutgers University); SIG.AI’s climate-proof habitat model.
+
+Photo: A black sea bass near the sea floor. Pauline Walsh Jacobson, CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Centropristis_striata_-_Pauline_Walsh_Jacobson_-_173512829.jpeg).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## 4. Lobsters moved north to keep their water the same temperature
+
+Fish on the move · 11.4 °C · https://ocean.sig.ai/ocean-stories.html#lobster
+
+**What we saw.** Lobsters in NOAA’s autumn survey were caught in water averaging **11.4 °C** in the 1970s and again in the 2010s, after the centre of their catch had moved 84 km north. Herring and haddock stayed put and are now caught in water 1.8 °C warmer.
+
+**What our model says.** From temperature alone, our model predicted 54% of lobster’s move north, its second-closest match of any species.
+
+**Our hypothesis.** Because lobster follows its temperature, a forecast of sea-floor temperature is also a forecast of where lobster will be. That matters: lobster earned New England $924 million in 2021, more than any other catch. **Next test:** drive a lobster habitat map with our world model’s sea-floor forecasts and compare it with where lobster is landed.
+
+Figure: Average bottom temperature where each species was caught in NOAA’s autumn survey.
+
+How we know: NOAA’s [autumn bottom trawl survey](https://www.fisheries.noaa.gov/inport/item/22560); landings revenue from NOAA’s [Fisheries Economics of the United States](https://www.fisheries.noaa.gov/national/sustainable-fisheries/fisheries-economics-united-states), 2021; SIG.AI’s habitat model.
+
+Photo: An American lobster on the sea floor off Rhode Island. Rick Wahle, NOAA Photo Library, public domain (https://commons.wikimedia.org/wiki/File:R0023623_-_Flickr_-_NOAA_Photo_Library.jpg).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## 5. Black sea bass are booming. Cod are not.
+
+Fish stocks · 9× · https://ocean.sig.ai/ocean-stories.html#fish-stocks
+
+**What we saw.** The black sea bass stock is **nine times** its 1990s size and twice the level NOAA aims for. All four cod stocks in the region are at 3–32% of their targets, and Atlantic herring is at 26%.
+
+**What our model says.** Temperature alone explains only 17% of black sea bass’s move north, and it sends cod north although cod stayed put.
+
+**Our hypothesis.** A stock’s size shapes where it lives. A booming stock spills into new, warmer water; a depleted one cannot fill its habitat as it shifts. **Next test:** add each stock’s size to the habitat model and see whether its range grows and shrinks with it.
+
+Figure: Each stock’s biomass as a share of the level NOAA aims for, in its latest assessment. Teal is above target, amber below it, and red is under half of it, which NOAA counts as overfished.
+
+How we know: NOAA Fisheries [Stock SMART](https://apps-st.fisheries.noaa.gov/stocksmart/), the latest assessment of each stock (2021–2025); SIG.AI’s habitat model.
+
+Photo: Atlantic cod swimming under a shipwreck covered in anemones. NOAA, Stellwagen Bank National Marine Sanctuary, public domain (https://commons.wikimedia.org/wiki/File:Atlantic_cod_under_a_shipwreck.jpg).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## 6. Only about 1 young salmon in 550 makes it home
+
+Salmon · 1 in 550 · https://ocean.sig.ai/ocean-stories.html#salmon
+
+**What we saw.** In the 1980s, about 1 in 80 hatchery-raised young salmon came back to Maine as an adult after two winters at sea. Since 2020 it has been about **1 in 550**. The spring water they swim out into has warmed from about 5 °C to 7.3 °C.
+
+**What our model says.** Year to year, warmer springs go with fewer returns: about 22% fewer per degree since 1995. But the link is weak, and with our world model’s own temperatures for 2008–2024 it is too weak to detect.
+
+**Our hypothesis.** The decline is decided far from Maine, on the feeding grounds off Labrador and West Greenland, outside our model’s map. **Next test:** extend the world model north, or bring in ocean conditions from the feeding grounds.
+
+Figure: Adults back after two winters at sea for every 100 young hatchery salmon that went to sea, by return year. The amber lines mark the 1980s and 2020–2024 averages.
+
+How we know: NOAA’s Gulf of Maine Atlantic salmon return rates, 1972–2024, from NOAA’s [ecodata](https://github.com/NOAA-EDAB/ecodata); spring temperatures from NOAA’s trawl survey and SIG.AI’s world model.
+
+Photo: Two young Atlantic salmon, called smolts. E. Peter Steenstra, US Fish and Wildlife Service, public domain (https://commons.wikimedia.org/wiki/File:Salmo_salar_smolts.jpg).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## 7. A warmer April means an earlier spring bloom
+
+Plankton · 5 days · https://ocean.sig.ai/ocean-stories.html#plankton
+
+**What we saw.** Off Martha’s Vineyard, an automated instrument counted *Synechococcus*, a cyanobacterium about a thousandth of a millimetre across, on 4,007 days from 2003 to 2018. Its spring bloom began as early as 8 May (2010) and as late as 8 June (2003).
+
+**What our model says.** Each extra 1 °C of April water brought the bloom about **5 days** earlier: 5.6 days using the observatory’s thermometer, and 5.3 days using our world model’s sea temperature, which matches the thermometer within 0.1 °C on average in spring.
+
+**Our hypothesis.** Because our world model gets April right, its forecasts could give the bloom date weeks ahead. **Next test:** forecast the bloom from March and April runs and check it against new counts.
+
+Figure: Each year’s bloom start against April’s average water temperature, from the observatory’s thermometer (dots) and from our world model (squares), with the fitted lines.
+
+How we know: Daily counts from the Martha’s Vineyard Coastal Observatory: [Seasons of Syn](https://zenodo.org/records/5012019) (Hunter-Cevera et al. 2020, CC0); SIG.AI’s world model and analysis.
+
+Photo: A phytoplankton bloom swirling through the Gulf of Maine, seen from space. NASA Earth Observatory, Wanmei Liang, PACE data, public domain (https://commons.wikimedia.org/wiki/File:A_Booming_Bloom_Returns_to_the_Gulf_of_Maine_(154472).jpg).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## 8. As a winter storm passed, the water held over 7 times as many particles
+
+Weather · 7.45× · https://ocean.sig.ai/ocean-stories.html#weather
+
+**What we saw.** On 1 February 2026, Winter Storm Gianna passed the Pioneer mooring off North Carolina, and air pressure fell to 995 mbar. A microscope 7 m down counted 231 particles per millilitre at 00:25 UTC and **1,718** at 15:25 UTC. The water turned less salty and stayed that way, and the counts stayed high for two more days.
+
+**What our model says.** In our six-hour forecasts for two later storms, knowing the tide and currents cut the salinity error in both.
+
+**Our hypothesis.** The storm did not grow plankton on the spot. It pushed a fresher body of water, carrying its own particles, past the mooring. **Next test:** compare the current’s speed and direction with salinity and particle records upstream.
+
+Figure: Each dot stands for 10 particles per millilitre of seawater, 7 m down. A particle can be a plankton cell, a chain of cells or a speck of debris.
+
+How we know: The NSF Ocean Observatories Initiative’s Coastal Pioneer array: microscope, buoy and salinity data, with quality flags not yet evaluated; SIG.AI’s storm forecasts. [Follow the storm](https://ocean.sig.ai/pioneer-storm.html)
+
+Photo: Satellite view of Winter Storm Gianna swirling off the US East Coast on 1 February 2026. NASA Worldview, public domain (https://commons.wikimedia.org/wiki/File:Pre-Groundhog_Day_Bomb_Cyclone_2026-02-01_1350Z.jpg).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## 9. The sea floor has a long memory
+
+Forecasting · 90 days · https://ocean.sig.ai/ocean-stories.html#forecasts
+
+**What we saw.** Across 40 offshore areas, NOAA’s survey ships found the autumn sea floor at 10.7 °C in the 1970s and 11.8 °C in the 2010s. Their 16,199 bottom measurements also show that the GLORYS reanalysis, which our model learned from, warms the Gulf of Maine floor about a third too fast.
+
+**What our model says.** Our AI model of the shelf forecasts one day at a time. For a week it matches the best simple method we tested: let today’s warm or cold spell slowly fade. After that the fading spell wins, and even **90 days** ahead it beats the average for the date.
+
+**Our hypothesis.** Warm and cold spells at the sea floor last for months, so one- to three-month outlooks of bottom temperature, and of the whale and fish habitat that depends on it, are possible. Feeding real measurements into the model as it runs should stop its warm drift. **Next test:** data assimilation, our next step for the world model.
+
+Figure: Typical error of sea-floor temperature forecasts across the shelf, in °C. Lower is better.
+
+How we know: NOAA’s bottom trawl surveys; SIG.AI’s shelf emulator, scored on forecasts issued from 2021 on, which it never saw in training. [See the scores](https://ocean.sig.ai/world-model.html#shelf-emulator)
+
+Photo: NOAA Ship Henry B. Bigelow under way at sea. Peter Gamache, public domain (https://commons.wikimedia.org/wiki/File:NOAA_Ship_Henry_B_Bigelow.jpg).
+The page also shows an AI illustration of this hypothesis; it is not a photograph.
+
+## Questions and answers
+
+### Why are North Atlantic right whales seen less often in the Gulf of Maine?
+
+In NOAA’s aerial surveys, right whales turned up in 5.0% of searched patches of sea in 2006–2010 and 2.4% in 2011–2015. Our habitat model, trained only on the earlier years, expected about two-thirds of that drop from changing water conditions and food, mostly warming at the sea floor. Our hypothesis is that the warming moved the copepods the whales eat.
+
+### Are fish moving north off the US East Coast?
+
+Many are. Between the 1970s and the 2010s, the centre of NOAA’s autumn survey catch moved about 173 km north for black sea bass, 110 km for mackerel, 94 km for summer flounder and 84 km for lobster. Cod and herring stayed put, and haddock moved 41 km south.
+
+### Why do so few Atlantic salmon return to Maine?
+
+About 1 in 550 hatchery-raised young salmon has come back as an adult since 2020, against about 1 in 80 in the 1980s. Warmer springs off Maine explain only a small part of the decline; our hypothesis is that it is decided on the feeding grounds off Labrador and West Greenland.
+
+### Does a warm spring make plankton bloom earlier?
+
+At the Martha’s Vineyard Coastal Observatory, the spring bloom of the cyanobacterium *Synechococcus* came about 5 days earlier for each extra 1 °C of April water between 2003 and 2018. Our world model’s April temperatures give almost the same relationship: 5.3 days per degree, against 5.6 with the observatory’s thermometer.
+
+### How far ahead can AI forecast ocean temperature at the sea floor?
+
+Our AI model of the Northeast US shelf matches the best simple method for about a week. Beyond that, letting today’s warm or cold spell slowly fade does better, and even 90 days ahead it beats the average for the date.
+
+### Are these official NOAA statistics?
+
+No. They are SIG.AI research results built from public data, much of it NOAA’s, together with our own models. Each story links to its data sources, and the hypotheses are labelled as unproven.
+
+## Why it matters: the fishing economy
+
+- **444,000** jobs from Maine to North Carolina were supported by the seafood industry in 2021, counting imports.
+- **25,400** jobs catching seafood in Maine, the most of any state from Maine to North Carolina.
+- **3 in 4** dollars of New England’s $1.97 billion fishing revenue in 2021 came from lobster and sea scallops.
+- **New Bedford** is the busiest commercial fishing community from Maine to North Carolina, far ahead of the rest.
+
+Sources: NOAA's Fisheries Economics of the United States, 2021, and Community Social Vulnerability Indicators, 2022.
+
+## Where the numbers come from
+
+These are SIG.AI research results built from public data and our own models, not official NOAA statistics or management advice. Numbers are rounded; the linked studies give the full methods.
+
+- **Whales:** NOAA’s North Atlantic Right Whale Sighting Survey, 2006–2015 ([InPort 27526](https://www.fisheries.noaa.gov/inport/item/27526)); right whale abundance from NOAA Fisheries in NOAA’s [ecodata](https://github.com/NOAA-EDAB/ecodata); copepod counts from NOAA’s EcoMon survey (NCEI accession 0187513).
+- **Fish and the sea floor:** NOAA Northeast Fisheries Science Center bottom trawl surveys ([autumn](https://www.fisheries.noaa.gov/inport/item/22560)), compiled by [OceanAdapt](https://github.com/pinskylab/OceanAdapt) at Rutgers University.
+- **Fish stocks and the fishing economy:** NOAA Fisheries [Stock SMART](https://apps-st.fisheries.noaa.gov/stocksmart/), [Fisheries Economics of the United States](https://www.fisheries.noaa.gov/national/sustainable-fisheries/fisheries-economics-united-states) and the Community Social Vulnerability Indicators.
+- **Salmon:** Gulf of Maine Atlantic salmon returns and return rates from NOAA’s Northeast Fisheries Science Center, published in [ecodata](https://github.com/NOAA-EDAB/ecodata).
+- **Plankton bloom:** Hunter-Cevera et al. (2020), *Limnology and Oceanography*, [doi:10.1002/lno.11374](https://doi.org/10.1002/lno.11374); data [Seasons of Syn](https://zenodo.org/records/5012019), CC0.
+- **Storm:** the NSF Ocean Observatories Initiative’s Coastal Pioneer array.
+- **Our models:** SIG.AI’s whale and fish habitat models and the shelf emulator (the world model) use the GLORYS12 reanalysis and other ocean data. This page uses E.U. Copernicus Marine Service information. See the [whale habitat study](https://ocean.sig.ai/whale-habitat.html) and the [world model](https://ocean.sig.ai/world-model.html#shelf-emulator).
+
+Cite as: SIG.AI (2026). Ocean stories: whales, fish and a warming sea. SIG.AI Ocean, 2 December 2026. https://ocean.sig.ai/ocean-stories.html
