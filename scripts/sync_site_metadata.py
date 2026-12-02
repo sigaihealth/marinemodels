@@ -15,10 +15,11 @@ END = "<!-- ocean-sharing:end -->"
 IMAGE = ORIGIN + "/assets/ocean-share.jpg"
 IMAGE_ALT = "SIG.AI Ocean research workspaces with an illustrated ocean cross-section."
 IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1"
-# Pages with their own share card, or published as articles: dates of publication and of the last content change.
+# Pages with their own share card, or published as articles: when they were published and when their content last
+# changed, as ISO 8601 date-times with a timezone (Google flags plain dates).
 PAGE_SHARING = {
     "ocean-stories": {
-        "type": "article", "published": "2026-12-01", "modified": "2026-12-02",
+        "type": "article", "published": "2026-12-01T22:41:40Z", "modified": "2026-12-02T03:46:05Z",
         "image": (ORIGIN + "/assets/stories/ocean-stories-share.jpg", "1200", "630",
                   "A North Atlantic right whale mother and calf seen from the air, under the title Ocean stories."),
     },
