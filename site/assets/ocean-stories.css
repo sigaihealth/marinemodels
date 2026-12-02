@@ -1,6 +1,7 @@
 /* Ocean stories: photo-led cards that keep data, model output and hypothesis apart. Charts are inline SVG styled here. */
 .stories-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.8rem,4.5vw,4.5rem);align-items:center}
 .stories-hero .standfirst{max-width:52ch}
+.stories-byline{margin-top:1.1rem;font-size:.9rem;color:#b9cfc6}
 .stories-key{display:flex;flex-wrap:wrap;gap:.55rem 1.3rem;margin:1.5rem 0 0;padding:0;list-style:none;font-size:.92rem;font-weight:600;color:#e3eee8}
 .stories-key li{display:flex;align-items:center;gap:.5rem}
 .stories-key li::before{content:"";width:.85rem;height:.85rem;border-radius:2px;background:var(--k)}
@@ -21,6 +22,18 @@
 .story-body{display:flex;flex-direction:column;gap:1.15rem;flex:1;padding:clamp(1.3rem,2.8vw,2.1rem)}
 .story-topic{display:flex;align-items:center;gap:.65rem;font-size:.8rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:#2c6a63}
 .story-topic::before{content:"";width:1.5rem;height:2px;background:var(--sun)}
+.story-permalink{margin-left:auto;font-size:.72rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted);text-decoration:none}
+.story-permalink:hover,.story-permalink:focus-visible{text-decoration:underline}
+/* Key findings and questions: answer-first summaries that search and answer engines can quote. */
+.stories-findings{padding-top:clamp(2.2rem,4.5vw,3.4rem)}
+.stories-findings h2{font-size:clamp(2.3rem,3.8vw,3.1rem);margin-bottom:1.1rem}
+.stories-findings ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 1.2rem;margin:0;padding:0;list-style:none}
+.stories-findings li{padding:1rem 1.1rem;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--sun);border-radius:4px;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.stories-findings li a{font-weight:650;color:var(--ink)}
+.stories-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2.6rem;margin-top:1.4rem}
+.card-section .stories-qa h3{margin:0 0 .45rem;font:650 1.1rem/1.35 var(--sans);letter-spacing:0;color:var(--ink)}
+.card-section .stories-qa p{max-width:none}
+.stories-cite{word-break:break-word}
 .story-number{margin-top:.55rem;font:400 clamp(3.1rem,5vw,4.3rem)/.95 var(--serif);letter-spacing:-.03em;color:var(--marine)}
 .story h2{margin-top:.55rem;font:650 clamp(1.18rem,1.6vw,1.34rem)/1.28 var(--sans);letter-spacing:-.01em;color:var(--ink)}
 .story-evidence{display:grid;gap:.9rem;margin:0}
@@ -82,9 +95,12 @@
   .story-lead .story-photo{aspect-ratio:16/10}
   .story-lead .story-body{display:flex}
   .story-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories-findings ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories-qa{grid-template-columns:1fr}
 }
 @media(max-width:520px){
   .story-body{padding:1.1rem}
   .map-pair{grid-template-columns:1fr}
   .story-facts{grid-template-columns:1fr}
+  .stories-findings ul{grid-template-columns:1fr}
 }

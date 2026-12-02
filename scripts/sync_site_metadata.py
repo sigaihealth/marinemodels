@@ -2,6 +2,7 @@
 import argparse
 from html import escape
 from html.parser import HTMLParser
+import json
 import re
 import sys
 from xml.etree import ElementTree
@@ -13,6 +14,18 @@ START = "<!-- ocean-sharing:start -->"
 END = "<!-- ocean-sharing:end -->"
 IMAGE = ORIGIN + "/assets/ocean-share.jpg"
 IMAGE_ALT = "SIG.AI Ocean research workspaces with an illustrated ocean cross-section."
+IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1"
+# Pages with their own share card, or published as articles: dates of publication and of the last content change.
+PAGE_SHARING = {
+    "ocean-stories": {
+        "type": "article", "published": "2026-12-01", "modified": "2026-12-02",
+        "image": (ORIGIN + "/assets/stories/ocean-stories-share.jpg", "1200", "630",
+                  "A North Atlantic right whale mother and calf seen from the air, under the title Ocean stories."),
+    },
+}
+ORGANIZATION = {"@type": "Organization", "@id": ORIGIN + "/#organization", "name": "SIG.AI", "url": ORIGIN + "/",
+                "email": "ocean@sig.ai", "sameAs": ["https://github.com/sigaihealth"]}
+IMG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
 
 
 # Offline report builders supply their own titles. Give the hosted editions descriptive metadata.
@@ -60,6 +73,38 @@ def canonical(slug):
     return ORIGIN + ("/" if slug == "index" else f"/{slug}.html")
 
 
+def structured_data(slug):
+    """Site identity on the home page; elsewhere, the page's place in the navigation as a breadcrumb trail."""
+    if slug == "index":
+        graph = [{"@type": "WebSite", "@id": ORIGIN + "/#website", "name": "SIG.AI Ocean", "url": ORIGIN + "/",
+                  "inLanguage": "en", "publisher": {"@id": ORGANIZATION["@id"]}}, ORGANIZATION]
+        data = {"@context": "https://schema.org", "@graph": graph}
+    else:
+        trail, page = [], slug
+        while page:
+            trail.insert(0, page)
+            page = PAGES[page][1]
+        if trail[0] != "index":
+            trail.insert(0, "index")
+        items = [{"@type": "ListItem", "position": i + 1, "name": PAGES[page][0], "item": canonical(page)}
+                 for i, page in enumerate(trail)]
+        data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def page_images(source):
+    """Content images for the image sitemap: site assets with alt text (decorative images have an empty alt)."""
+    found = []
+    for tag in IMG.findall(source):
+        src = re.search(r'\bsrc="([^"]+)"', tag)
+        alt = re.search(r'\balt="([^"]*)"', tag)
+        if src and alt and alt.group(1).strip() and src.group(1).startswith("assets/"):
+            loc = ORIGIN + "/" + src.group(1)
+            if loc not in found:
+                found.append(loc)
+    return found[:1000]
+
+
 def render_page(slug, source):
     if slug in REPORT_PAGES:
         title, description = REPORT_PAGES[slug]
@@ -75,17 +120,23 @@ def render_page(slug, source):
     if not head.title.endswith(" · SIG.AI Ocean") or len(head.descriptions) != 1 or not head.descriptions[0]:
         raise ValueError(f"{slug} needs a branded title and one meta description")
     url = canonical(slug)
+    extra = PAGE_SHARING.get(slug, {})
+    image, width, height, alt = extra.get("image", (IMAGE, "1200", "630", IMAGE_ALT))
     tags = ['<link rel="icon" href="/favicon.ico" type="image/x-icon">',
             f'<link rel="canonical" href="{url}">']
-    properties = {"og:type": "website", "og:site_name": "SIG.AI Ocean", "og:title": head.title,
-                  "og:description": head.descriptions[0], "og:url": url, "og:image": IMAGE,
-                  "og:image:width": "1200", "og:image:height": "630", "og:image:alt": IMAGE_ALT,
-                  "twitter:card": "summary_large_image", "twitter:title": head.title,
-                  "twitter:description": head.descriptions[0], "twitter:image": IMAGE,
-                  "twitter:image:alt": IMAGE_ALT}
+    properties = {"og:type": extra.get("type", "website"), "og:site_name": "SIG.AI Ocean", "og:title": head.title,
+                  "og:description": head.descriptions[0], "og:url": url, "og:image": image,
+                  "og:image:width": width, "og:image:height": height, "og:image:alt": alt}
+    if extra.get("type") == "article":
+        properties["article:published_time"] = extra["published"]
+        properties["article:modified_time"] = extra["modified"]
+    properties.update({"twitter:card": "summary_large_image", "twitter:title": head.title,
+                       "twitter:description": head.descriptions[0], "twitter:image": image,
+                       "twitter:image:alt": alt})
     for key, value in properties.items():
-        attr = "property" if key.startswith("og:") else "name"
+        attr = "property" if key.startswith(("og:", "article:")) else "name"
         tags.append(f'<meta {attr}="{key}" content="{escape(value, quote=True)}">')
+    tags.append('<script type="application/ld+json">' + structured_data(slug) + "</script>")
     if START not in source:
         source = source.replace("</head>", f"{START}\n{END}\n</head>", 1)
     return replace_section(source, "ocean-sharing", "\n".join(tags))
@@ -95,12 +146,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    ElementTree.register_namespace("image", IMAGE_NS)
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     outputs = {}
     for slug in sorted(PAGES.keys() - {"404"}, key=lambda s: (s != "index", s)):
         page = SITE / f"{slug}.html"
         outputs[page] = render_page(slug, page.read_text())
-        ElementTree.SubElement(ElementTree.SubElement(sitemap, "url"), "loc").text = canonical(slug)
+        entry = ElementTree.SubElement(sitemap, "url")
+        ElementTree.SubElement(entry, "loc").text = canonical(slug)
+        if "modified" in PAGE_SHARING.get(slug, {}):
+            ElementTree.SubElement(entry, "lastmod").text = PAGE_SHARING[slug]["modified"]
+        images = page_images(outputs[page])
+        if "image" in PAGE_SHARING.get(slug, {}):
+            images.insert(0, PAGE_SHARING[slug]["image"][0])
+        for loc in images:
+            ElementTree.SubElement(ElementTree.SubElement(entry, f"{{{IMAGE_NS}}}image"), f"{{{IMAGE_NS}}}loc").text = loc
     ElementTree.indent(sitemap)
     outputs[SITE / "sitemap.xml"] = ElementTree.tostring(sitemap, encoding="unicode") + "\n"
     changes = [path for path, expected in outputs.items() if not path.exists() or path.read_text() != expected]

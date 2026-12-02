@@ -1,9 +1,18 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ocean.sig.ai/</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T152545_IFCB200_04627.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/collaborate.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/data-and-privacy.html</loc>
@@ -13,6 +22,15 @@
   </url>
   <url>
     <loc>https://ocean.sig.ai/ifcb-classifier.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/whoi-coscinodiscus-reference.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T152545_IFCB200_04627.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/model-catalog.html</loc>
@@ -22,9 +40,79 @@
   </url>
   <url>
     <loc>https://ocean.sig.ai/ocean-stories.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ocean-stories-share.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/right-whale.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-01-right-whales-warming-seafloor.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/right-whale-calf.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-02-right-whales-new-waters.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/right-whale-model-april-2015.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/right-whale-model-april-2026.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/black-sea-bass.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-03-followers-and-stayers.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/lobster.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-04-lobster-temperature.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/atlantic-cod.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-05-booming-bass-collapsed-cod.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/salmon-smolts.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-06-salmon-far-from-home.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/gulf-of-maine-bloom.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-07-spring-bloom.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/winter-storm-gianna.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-08-storm-water-body.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/noaa-ship-bigelow.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-09-seafloor-long-memory.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/pioneer-storm.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T152545_IFCB200_04627.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/pioneer_playback.html</loc>
@@ -34,24 +122,57 @@
   </url>
   <url>
     <loc>https://ocean.sig.ai/plankton-lab.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/sigai-plankton.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T152545_IFCB200_04627.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/whoi-coscinodiscus-reference.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/pelgas-chaetognatha.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/try-forecast.html</loc>
   </url>
   <url>
     <loc>https://ocean.sig.ai/try-mobilenet.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T152545_IFCB200_04627.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/try-ocean-color.html</loc>
   </url>
   <url>
     <loc>https://ocean.sig.ai/try-plankton.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T152545_IFCB200_04627.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/try-trained-plankton.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T152545_IFCB200_04627.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/v4277.html</loc>
@@ -61,8 +182,20 @@
   </url>
   <url>
     <loc>https://ocean.sig.ai/whale-habitat.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/whale-right-survey-maps.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/whale-shift-test.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/whale-outlooks.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/world-model.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/world-model.webp</image:loc>
+    </image:image>
   </url>
 </urlset>
