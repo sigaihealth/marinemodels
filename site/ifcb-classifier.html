@@ -49,9 +49,9 @@
 <!-- ocean-nav:end --></div>
 <main id="main">
   <div class="cover"><div class="wrap card-intro">
-    <p class="eyebrow station">Imaging FlowCytobot · 163 classes · version 5.1</p>
+    <p class="eyebrow station">Imaging FlowCytobot · 163 classes · version 7</p>
     <h1>SIG.AI IFCB Classifier</h1>
-    <p class="standfirst">A classifier for single Imaging FlowCytobot images, trained on 980,031 expert-labeled images from 108 collections. On new samples from those collections, it chose the expert’s class 94.1% of the time; on collections it had not seen, about 81%. When it cannot tell similar cells apart, it names the group they share. Try it on SIG.AI’s server. Researchers can request the model.</p>
+    <p class="standfirst">A classifier for single Imaging FlowCytobot images, trained on 980,031 expert-labeled images from 108 collections. On new samples from those collections, it chose the expert’s class 94.0% of the time; on collections it had not seen, about 84%. When it cannot tell similar cells apart, it names the group they share. Try it on SIG.AI’s server. Researchers can request the model.</p>
     <div class="card-actions"><a class="primary" href="#try">Try the classifier</a><a class="text-link" href="mailto:ocean@sig.ai?subject=SIG.AI%20IFCB%20Classifier%20access%20request">Request the model</a><a class="text-link" href="#results">See the results</a></div>
   </div></div>
 
@@ -102,13 +102,13 @@
   <section class="wrap card-section" aria-labelledby="card-title">
     <h2 id="card-title">Model card</h2>
     <dl class="card-facts">
-      <div><dt>Version</dt><dd>5.1.0, December 1, 2026</dd></div>
+      <div><dt>Version</dt><dd>7.0.0, December 3, 2026</dd></div>
       <div><dt>Task</dt><dd>Identify a single IFCB image. Phytoplankton and microzooplankton are named at genus level where possible, otherwise as a higher group. Detritus and imaging artifacts have their own classes.</dd></div>
       <div><dt>Architecture</dt><dd>ConvNeXt-Tiny fine-tuned from ImageNet weights, with 27.9 million parameters.</dd></div>
-      <div><dt>Input</dt><dd>One grayscale region of interest, centered on a 192 × 192 canvas filled with the median gray of its border. Smaller cells keep their pixel scale, because size distinguishes many taxa. Larger cells are scaled down to fit.</dd></div>
+      <div><dt>Input</dt><dd>One grayscale region of interest. A scale-bar strip along the bottom edge, as some EcoTaxa exports add, is cut off first. The cell is then centered on a 192 × 192 canvas filled with the median gray of its border. Smaller cells keep their pixel scale, because size distinguishes many taxa. Larger cells are scaled down to fit.</dd></div>
       <div><dt>Output</dt><dd>Probabilities for 163 classes, averaged over the image’s 8 flips and quarter turns. One answer: the most specific class or WoRMS group whose summed probability reaches 0.7.</dd></div>
       <div><dt>Training data</dt><dd>980,031 images, at most 20,000 per class, from 108 IFCB collections. These include 100 EcoTaxa projects, WHOI’s Northeast Shelf 2022 training set, SYKE, DAPlankton, MedPlanktonSet, the SMHI and Northern Red Sea libraries and two compilations. Labels were matched to WoRMS genera. A class needs at least 100 training images, from at least 3 collections when it has fewer than 500.</dd></div>
-      <div><dt>Training</dt><dd>3 hours and 140,854 steps on one NVIDIA L40S, with flips, quarter turns, magnification, blur, gamma, noise and contrast changes, and with each class’s collections balanced. For an image labeled only with a group, such as “centric diatom,” half of its loss credits any class inside that group. We kept the checkpoint with the best validation macro-F1 (0.926).</dd></div>
+      <div><dt>Training</dt><dd>3 hours on one NVIDIA L40S, with flips, quarter turns, magnification, blur, gamma, noise and contrast changes, and with each class’s collections balanced. For an image labeled only with a group, such as “centric diatom,” half of its loss credits any class inside that group. We kept the checkpoint with the best validation macro-F1 (0.928).</dd></div>
       <div><dt>Intended use</dt><dd>Research. Suggest classes for expert review. Check results against labeled images from your own instrument before counting cells.</dd></div>
       <div><dt>License</dt><dd>SIG.AI Ocean Academic License. <a href="https://github.com/sigaihealth/marinemodels/blob/main/LICENSE">License</a> · <a href="https://github.com/sigaihealth/marinemodels/blob/main/CITATION.cff">How to cite</a></dd></div>
     </dl>
@@ -120,57 +120,57 @@
     <div class="card-tables">
       <div>
         <table>
-          <caption>Version 5.1 on 113,302 test images</caption>
+          <caption>Version 7 on 113,302 test images</caption>
           <thead><tr><th scope="col">Measure</th><th scope="col">Score</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Accuracy</th><td>0.941</td></tr>
+            <tr><th scope="row">Accuracy</th><td>0.940</td></tr>
             <tr><th scope="row">Top-5 accuracy</th><td>0.996</td></tr>
-            <tr><th scope="row">Macro-F1</th><td>0.930</td></tr>
+            <tr><th scope="row">Macro-F1</th><td>0.932</td></tr>
           </tbody>
         </table>
-        <p>Test images are capped at 2,500 per class, so rare classes count far more than in a real sample.</p>
+        <p>Test images are capped at 2,500 per class, so rare classes count far more than in a real sample. Version 5.1 scored 0.941 on the same images.</p>
       </div>
       <div>
         <table>
-          <caption>Version 5.1’s recipe on 8 collections it had not seen</caption>
-          <thead><tr><th scope="col">Collection</th><th scope="col">Images</th><th scope="col">Version 5.0</th><th scope="col">Version 5.1</th></tr></thead>
+          <caption>Version 7’s recipe on 8 collections it had not seen</caption>
+          <thead><tr><th scope="col">Collection</th><th scope="col">Images</th><th scope="col">Version 5.1</th><th scope="col">Version 7</th></tr></thead>
           <tbody>
-            <tr><th scope="row">EXPORTS inline (STNP)</th><td>4,952</td><td>0.930</td><td>0.940</td></tr>
-            <tr><th scope="row">Tara Oceans Polar Circle, leg 06</th><td>10,212</td><td>0.896</td><td>0.896</td></tr>
-            <tr><th scope="row">Tara Oceans Polar Circle, leg 01</th><td>7,431</td><td>0.858</td><td>0.864</td></tr>
-            <tr><th scope="row">WOAC April 2025</th><td>6,610</td><td>0.768</td><td>0.780</td></tr>
-            <tr><th scope="row">NAAMES 03 and 04</th><td>10,833</td><td>0.818</td><td>0.818</td></tr>
-            <tr><th scope="row">PEACETIME</th><td>3,677</td><td>0.737</td><td>0.745</td></tr>
-            <tr><th scope="row">CGFS 2023 stations</th><td>8,717</td><td>0.690</td><td>0.710</td></tr>
-            <tr><th scope="row">La Perouse May 2025</th><td>12,022</td><td>0.753</td><td>0.771</td></tr>
-            <tr><th scope="row">All eight</th><td>64,454</td><td>0.804</td><td>0.814</td></tr>
+            <tr><th scope="row">EXPORTS inline (STNP)</th><td>4,952</td><td>0.940</td><td>0.936</td></tr>
+            <tr><th scope="row">Tara Oceans Polar Circle, leg 06</th><td>10,212</td><td>0.896</td><td>0.893</td></tr>
+            <tr><th scope="row">Tara Oceans Polar Circle, leg 01</th><td>7,431</td><td>0.864</td><td>0.865</td></tr>
+            <tr><th scope="row">WOAC April 2025 (strip)</th><td>6,610</td><td>0.780</td><td>0.682</td></tr>
+            <tr><th scope="row">NAAMES 03 and 04</th><td>10,833</td><td>0.818</td><td>0.817</td></tr>
+            <tr><th scope="row">PEACETIME</th><td>3,677</td><td>0.745</td><td>0.745</td></tr>
+            <tr><th scope="row">CGFS 2023 stations (strip)</th><td>8,717</td><td>0.710</td><td>0.778</td></tr>
+            <tr><th scope="row">La Perouse May 2025 (strip)</th><td>12,022</td><td>0.771</td><td>0.937</td></tr>
+            <tr><th scope="row">All eight</th><td>64,454</td><td>0.814</td><td>0.843</td></tr>
           </tbody>
         </table>
-        <p>Both recipes trained on the same data with the same 8 collections held out. Version 5.1’s is better by +0.009 (95% interval +0.005 to +0.015) and matched or beat 5.0 on every collection. An EfficientNet-B0 (version 4) trained the same way scored 0.763.</p>
+        <p>Both recipes trained on the same data with the same 8 collections held out. Version 7’s is better by +0.029 (95% interval +0.027 to +0.032). The gain is on La Perouse and CGFS, whose images carry a scale-bar strip that version 7 cuts off. On WOAC, the third collection with strips, it named cells less specifically than the experts did, for example “centric diatom” for <i>Thalassiosira</i>, but was not wrong more often. The five collections without strips were level.</p>
       </div>
       <div>
         <table>
           <caption>Answers at a 0.7 threshold</caption>
           <thead><tr><th scope="col">Images</th><th scope="col">Exact class</th><th scope="col">Group that holds it</th><th scope="col">Wrong</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Test images</th><td>0.918</td><td>0.050</td><td>0.023</td></tr>
-            <tr><th scope="row">8 unseen collections</th><td>0.773</td><td>0.136</td><td>0.070</td></tr>
+            <tr><th scope="row">Test images</th><td>0.915</td><td>0.053</td><td>0.023</td></tr>
+            <tr><th scope="row">8 unseen collections</th><td>0.817</td><td>0.092</td><td>0.065</td></tr>
           </tbody>
         </table>
-        <p>A group answer such as “centric diatom” instead of a guessed genus is still right. The rest of each row is answers more specific than an image’s group label. On the unseen collections, the top class alone was wrong 11.5% of the time, counting any answer consistent with the label as right.</p>
+        <p>A group answer such as “centric diatom” instead of a guessed genus is still right. The rest of each row is answers more specific than an image’s group label. On the unseen collections, the top class alone was wrong 9.5% of the time (version 5.1: 11.5%), counting any answer consistent with the label as right.</p>
       </div>
     </div>
     <h3>Most frequent confusions</h3>
-    <p>Single <i>Phaeocystis</i> cells and small flagellates were confused with each other 653 times. Detritus, artifacts and small unicells were often confused. Most other errors name the same organism more or less specifically, such as <i>Thalassiosira</i> and “centric diatom, unidentified.” The weakest classes with many test images were “artefact or unclear” (F1 0.790), <i>Phaeocystis</i> (0.795) and “diatom, unidentified” (0.811).</p>
-    <a class="text-link" href="https://github.com/sigaihealth/marinemodels/blob/main/docs/ifcb_classifier_v5.md">Read the full results, methods and list of collections</a>
+    <p>Single <i>Phaeocystis</i> cells and small flagellates were confused with each other 621 times. Detritus, artifacts and small unicells were often confused. Most other errors name the same organism more or less specifically, such as <i>Thalassiosira</i> and “centric diatom, unidentified.” The weakest classes with many test images were “artefact or unclear” (F1 0.791), <i>Phaeocystis</i> (0.801) and “diatom, unidentified” (0.811).</p>
+    <a class="text-link" href="https://github.com/sigaihealth/marinemodels/blob/main/docs/ifcb_classifier_v7.md">Read the full results, methods and list of collections</a>
   </section>
 
   <section class="wrap card-section" aria-labelledby="limits-title">
     <h2 id="limits-title">Limitations</h2>
     <ul>
-      <li><strong>Unseen collections.</strong> Expect about 81% accuracy on a collection the model has not seen, from 71% to 94% across the 8 we tested. Validate it on labeled images from your own instrument.</li>
+      <li><strong>Unseen collections.</strong> Expect about 84% accuracy on a collection the model has not seen, from 68% to 94% across the 8 we tested. Where a lab names cells more or less specifically than the training collections, exact matches fall even when answers are not wrong. Validate it on labeled images from your own instrument.</li>
       <li><strong>Broad answers.</strong> When the model is unsure, its answer can be very broad, such as “unidentified organism” or “unidentified particle.” Read the five suggestions too.</li>
-      <li><strong>Small test sets.</strong> <i>Balanion</i>, <i>Paratontonia</i>, <i>Pleuronema</i>, <i>Tintinnopsis</i> and <i>Tontonia</i> have no test images. Scores for classes with fewer than 25 test images, such as <i>Polykrikos</i> and <i>Pseudochattonella</i>, are unreliable. Raphidophyceae (F1 0.50), <i>Amoeba</i> (0.65) and <i>Meuniera</i> (0.75) are weak.</li>
+      <li><strong>Small test sets.</strong> <i>Balanion</i>, <i>Paratontonia</i>, <i>Pleuronema</i>, <i>Tintinnopsis</i> and <i>Tontonia</i> have no test images. Scores for classes with fewer than 25 test images, such as <i>Polykrikos</i> and <i>Pseudochattonella</i>, are unreliable. Raphidophyceae (F1 0.50), <i>Amoeba</i> (0.71) and <i>Meuniera</i> (0.72) are weak.</li>
       <li><strong>Single-collection classes.</strong> Seven classes come from one collection each. They may have learned that collection’s imaging as much as the organism.</li>
       <li><strong>Familiar labels for unfamiliar organisms.</strong> The model can give a familiar class with high confidence to an organism it has never seen. Treat its output as suggestions for expert review.</li>
     </ul>
@@ -352,7 +352,7 @@
   <div class="footer-head"><a href="index.html" class="wordmark"><strong>SIG.AI</strong><span>Ocean</span></a><div class="links"><a href="plankton-lab.html">Compare plankton models</a><a href="model-catalog.html">Model workspace</a><a href="data-and-privacy.html">Data and privacy</a><a href="mailto:ocean@sig.ai">ocean@sig.ai</a></div></div>
   <p>WHOI reference image by Heidi M. Sosik, Emily E. Peacock, Sidney Batchelder and Joe Futrelle. <a href="https://doi.org/10.57967/hf/10839">WHOI dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="assets/whoi-coscinodiscus-reference.json">Image provenance</a></p>
   <p>Pioneer imagery from the NSF Ocean Observatories Initiative. <a href="https://doi.org/10.58046/OOI-CP10CNSM">Pioneer mooring and citation</a></p>
-  <p>Training images come from the IFCB collections listed in the <a href="https://github.com/sigaihealth/marinemodels/blob/main/docs/ifcb_classifier_v5.md#collections">full results</a>. Thank you to the teams who labeled and shared them.</p>
+  <p>Training images come from the IFCB collections listed in the <a href="https://github.com/sigaihealth/marinemodels/blob/main/docs/ifcb_classifier_v7.md#collections">full results</a>. Thank you to the teams who labeled and shared them.</p>
   <p>The SIG.AI IFCB Classifier is free for academic use if you cite it and credit SIG.AI. For commercial use, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>. <a href="https://github.com/sigaihealth/marinemodels/blob/main/LICENSE">License</a> · <a href="https://github.com/sigaihealth/marinemodels/blob/main/CITATION.cff">How to cite</a></p>
 </div></footer>
 </body>
