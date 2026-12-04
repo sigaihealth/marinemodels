@@ -117,7 +117,9 @@ function checked(data, sha) {
       ![1, 8].includes(data.views)) throw new Error(bad);
   const answer = {label: a.label, rank: typeof a.rank === "string" ? a.rank : "", level: a.level, score: a.score,
     threshold: a.threshold};
-  return {rows, merged, answer, views: data.views, version: data.version, retained: data.retained === true};
+  // From version 7 the server cuts off the scale-bar strip some IFCB exports draw under an image, as in training.
+  const stripCut = data.scale_bar_strip_removed === true;
+  return {rows, merged, answer, views: data.views, version: data.version, retained: data.retained === true, stripCut};
 }
 
 function show(result, image, sha, size) {
@@ -142,13 +144,15 @@ function show(result, image, sha, size) {
     : result.retained ? "SIG.AI kept a copy of this image. To have it deleted, email ocean@sig.ai with this fingerprint."
       : "This image was not kept.";
   get("ifcb-meta").textContent = "Model version " + result.version + " · Scores averaged over " + result.views +
-    (result.views === 1 ? " view" : " flips and turns") + " · Image fingerprint (SHA-256) " + sha + " · " + kept;
+    (result.views === 1 ? " view" : " flips and turns") +
+    (result.stripCut ? " · A scale-bar strip along the bottom edge was cut off before classifying" : "") +
+    " · Image fingerprint (SHA-256) " + sha + " · " + kept;
   const record = {
     model: "SIG.AI IFCB Classifier", version: result.version, status: "provisional_model_suggestions",
     image: image.file ? image.title : image.id, input_sha256: sha, size_px: [size.width, size.height],
     ...(image.file ? {kept_by_sigai: result.retained} : {roi_id: image.roi || image.id,
       source: image.source || "https://ifcb-data.oceanobservatories.org/data/" + image.id + ".png"}),
-    answer: result.answer, views: result.views, candidates: result.rows,
+    answer: result.answer, views: result.views, scale_bar_strip_removed: result.stripCut, candidates: result.rows,
     ...(Object.keys(result.merged).length ? {merged_labels: result.merged} : {})
   };
   downloadUrl = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2) + "\n"], {type: "application/json"}));

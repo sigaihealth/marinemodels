@@ -99,7 +99,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.6.0"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.7.0"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
@@ -229,7 +229,7 @@ function createServer(fetcher = fetch) {
 
   tool("classify_plankton", "Classify one plankton crop", "Send one public example or one permitted PNG to SIG.AI's hosted shared 101-class classifier and get three provisional candidates. SIG.AI keeps a PNG you send, with no expiry, and may use it to train and evaluate its classifiers, so set agree_to_storage only after the person who supplied it agrees. Public examples are not kept.",
     classifier.inputSchema, args => classifier.classify(args, fetcher), true, false);
-  tool("classify_ifcb", "Classify one IFCB image with SIG.AI's latest model", "Send one public IFCB example or one permitted Imaging FlowCytobot PNG to the SIG.AI IFCB Classifier (version 5, 163 classes: genera, higher groups, detritus and imaging artifacts) and get five provisional candidates plus one answer, which names a broader group of the WoRMS class tree when the model cannot tell its candidates apart. It runs on SIG.AI's server and its weights are not public. SIG.AI keeps a PNG you send, with no expiry, and may use it to train and evaluate its classifiers, so set agree_to_storage only after the person who supplied it agrees. Public examples are not kept.",
+  tool("classify_ifcb", "Classify one IFCB image with SIG.AI's latest model", "Send one public IFCB example or one permitted Imaging FlowCytobot PNG to the SIG.AI IFCB Classifier (version 7, 163 classes: genera, higher groups, detritus and imaging artifacts) and get five provisional candidates plus one answer, which names a broader group of the WoRMS class tree when the model cannot tell its candidates apart. A scale-bar strip along the image's bottom edge is cut off first. It runs on SIG.AI's server and its weights are not public. SIG.AI keeps a PNG you send, with no expiry, and may use it to train and evaluate its classifiers, so set agree_to_storage only after the person who supplied it agrees. Public examples are not kept.",
     classifier.ifcbInputSchema, args => classifier.classifyIfcb(args, fetcher), true, false);
 
   const resourceURI = "ocean://workspace/datasets";
