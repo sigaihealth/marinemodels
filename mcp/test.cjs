@@ -29,10 +29,11 @@ async function fixtureFetch(url, opts) {
     assert.deepEqual(Buffer.from(opts.body), example);
     assert.equal(opts.method, "POST");
     assert.equal(opts.headers["Content-Type"], "image/png");
-    return Response.json({model: "SIG.AI IFCB Classifier", version: "7.0.0", score_type: "softmax", image_sha256: sampleHashes.whoi,
+    return Response.json({model: "SIG.AI IFCB Classifier", version: "9.0.0", score_type: "softmax", image_sha256: sampleHashes.whoi,
       candidates: [{label: "Coscinodiscus", score: 0.88}, {label: "Thalassiosira", score: 0.02}, {label: "Chrysochromulina", score: 0.01},
         {label: "Dictyochales", score: 0.005}, {label: "Gyrodinium", score: 0.004}],
-      views: 8, scale_bar_strip_removed: false, answer: {label: "Coscinodiscus", rank: "Genus", level: "class", score: 0.88, threshold: 0.7},
+      views: 8, scale_bar_strip_removed: false, white_padding_trimmed: false,
+      scale_bar_painted_out: false, answer: {label: "Coscinodiscus", rank: "Genus", level: "class", score: 0.88, threshold: 0.7},
       retained: Boolean(opts.headers["X-Upload-Consent"]), extra_private_field: "must not be returned"});
   }
   if (url === "https://raw.githubusercontent.com/sigaihealth/marinemodels/pioneer-storm-scores/state.json") return Response.json(state);
@@ -178,6 +179,7 @@ test("IFCB inference uses only the hosted service, needs agreement for a caller'
   assert.equal(sample.mode, "ifcb_163_class");
   assert.equal(sample.candidates.length, 5);
   assert.equal(sample.views, 8);
+  assert.deepEqual([sample.scale_bar_strip_removed, sample.white_padding_trimmed, sample.scale_bar_painted_out], [false, false, false]);
   assert.deepEqual(sample.answer, {label: "Coscinodiscus", rank: "Genus", level: "class", score: 0.88, threshold: 0.7});
   assert.equal(sample.merged_labels, undefined);
   assert.equal(sample.input.instrument, "IFCB");

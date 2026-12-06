@@ -358,16 +358,16 @@
       <p class="catalog-links"><a href="sigai-plankton.html">Try the SIG.AI classifier</a> <a href="https://ocean.sig.ai/sigai-plankton.html">Primary source</a></p>
     </details>
     <details class="model-card" data-access="Browser trial">
-      <summary><span><strong>SIG.AI IFCB Classifier v7</strong><small>Classify single IFCB images into 163 plankton, detritus and artifact classes, with one answer that may name a broader group.</small></span></summary>
+      <summary><span><strong>SIG.AI IFCB Classifier v9</strong><small>Classify single IFCB images into 165 plankton, detritus and artifact classes, with one answer that may name a broader group.</small></span></summary>
       <dl>
-        <dt>Input</dt><dd>One grayscale IFCB region of interest, with any scale-bar strip along its bottom edge cut off, centered at its own pixel scale on a 192×192 canvas filled with its median border gray. Larger cells are scaled down to fit.</dd>
-        <dt>Output</dt><dd>Probabilities for 163 classes (mostly WoRMS genera, plus higher groups, detritus and imaging artifacts), averaged over 8 flips and quarter turns, and one answer: the most specific class or WoRMS group whose summed probability reaches 0.7.</dd>
+        <dt>Input</dt><dd>One grayscale IFCB region of interest, with any scale-bar strip along its bottom edge cut off, white padding trimmed and any scale bar drawn inside it painted out, centered at its own pixel scale on a 192×192 canvas filled with its median border gray. Larger cells are scaled down to fit.</dd>
+        <dt>Output</dt><dd>Probabilities for 165 classes (mostly WoRMS genera, plus higher groups, detritus and imaging artifacts), averaged over 8 flips and quarter turns, and one answer: the most specific class or WoRMS group whose summed probability reaches 0.7.</dd>
         <dt>Access type</dt><dd>Browser trial</dd>
         <dt>Availability</dt><dd>Anyone can classify a sample or their own image through the browser, and research agents can use the MCP server&#x27;s classify_ifcb tool; inference runs on SIG.AI&#x27;s server. The weights are not public. Researchers can request the current model from ocean@sig.ai.</dd>
         <dt>License scope</dt><dd>Free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai. Training images come from 108 IFCB collections, each with its own terms.</dd>
-        <dt>Compute</dt><dd>ConvNeXt-Tiny with 27.9 million parameters; the ONNX file is 112 MB. Trained for 3 hours on the OOI NVIDIA L40S. The public trial runs on SIG.AI&#x27;s server.</dd>
-        <dt>Evaluation</dt><dd>On 113,302 new samples from its training collections: accuracy 0.940, macro-F1 0.932; its group answers were wrong 2.3% of the time. Trained the same way with 8 collections held out, it scored 0.843 on them (64,454 images), against 0.814 for version 5.1&#x27;s recipe.</dd>
-        <dt>Notes</dt><dd>Version 7.0.0, December 3, 2026. Expect about 84% top-class accuracy on a collection it has not seen; validate it on your own labeled images.</dd>
+        <dt>Compute</dt><dd>ConvNeXt-Tiny with 27.9 million parameters; the ONNX file is ⟦ONNX_MB⟧ MB. Trained for 3 hours on the OOI NVIDIA L40S. The public trial runs on SIG.AI&#x27;s server.</dd>
+        <dt>Evaluation</dt><dd>On ⟦TEST_IMAGES⟧ new samples from its training collections: accuracy ⟦TEST_ACC⟧, macro-F1 ⟦TEST_F1⟧; its group answers were wrong ⟦TEST_WRONG⟧% of the time. Trained the same way with 8 collections held out, it scored 0.838 on them (64,454 images, drawn scale bars painted out) and its answers were wrong 6.7% of the time, against 0.762 and 10.5% for version 7&#x27;s recipe on the same images.</dd>
+        <dt>Notes</dt><dd>Version 9.0.0, December 6, 2026. Expect about 84% top-class accuracy and about 7% wrong answers on a collection it has not seen; validate it on your own labeled images.</dd>
       </dl>
       <p class="catalog-links"><a href="ifcb-classifier.html#try">Try the SIG.AI IFCB Classifier</a> <a href="https://ocean.sig.ai/ifcb-classifier.html">Primary source</a></p>
     </details>

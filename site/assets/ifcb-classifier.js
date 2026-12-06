@@ -118,8 +118,12 @@ function checked(data, sha) {
   const answer = {label: a.label, rank: typeof a.rank === "string" ? a.rank : "", level: a.level, score: a.score,
     threshold: a.threshold};
   // From version 7 the server cuts off the scale-bar strip some IFCB exports draw under an image, as in training.
+  // From version 9 it also trims white padding and paints out a scale bar drawn inside the image.
   const stripCut = data.scale_bar_strip_removed === true;
-  return {rows, merged, answer, views: data.views, version: data.version, retained: data.retained === true, stripCut};
+  const barPainted = data.scale_bar_painted_out === true;
+  const paddingTrimmed = data.white_padding_trimmed === true;
+  return {rows, merged, answer, views: data.views, version: data.version, retained: data.retained === true, stripCut,
+    barPainted, paddingTrimmed};
 }
 
 function show(result, image, sha, size) {
@@ -146,13 +150,16 @@ function show(result, image, sha, size) {
   get("ifcb-meta").textContent = "Model version " + result.version + " · Scores averaged over " + result.views +
     (result.views === 1 ? " view" : " flips and turns") +
     (result.stripCut ? " · A scale-bar strip along the bottom edge was cut off before classifying" : "") +
+    (result.paddingTrimmed ? " · White padding around the image was trimmed before classifying" : "") +
+    (result.barPainted ? " · A scale bar drawn inside the image was painted out before classifying" : "") +
     " · Image fingerprint (SHA-256) " + sha + " · " + kept;
   const record = {
     model: "SIG.AI IFCB Classifier", version: result.version, status: "provisional_model_suggestions",
     image: image.file ? image.title : image.id, input_sha256: sha, size_px: [size.width, size.height],
     ...(image.file ? {kept_by_sigai: result.retained} : {roi_id: image.roi || image.id,
       source: image.source || "https://ifcb-data.oceanobservatories.org/data/" + image.id + ".png"}),
-    answer: result.answer, views: result.views, scale_bar_strip_removed: result.stripCut, candidates: result.rows,
+    answer: result.answer, views: result.views, scale_bar_strip_removed: result.stripCut,
+    white_padding_trimmed: result.paddingTrimmed, scale_bar_painted_out: result.barPainted, candidates: result.rows,
     ...(Object.keys(result.merged).length ? {merged_labels: result.merged} : {})
   };
   downloadUrl = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2) + "\n"], {type: "application/json"}));
