@@ -121,8 +121,8 @@ async function classifyIfcb(args, fetcher) {
       "off (scale_bar_strip_removed), white padding around the image is trimmed (white_padding_trimmed) and a scale bar " +
       "drawn inside the image is painted out (scale_bar_painted_out). answer names the most specific class or group of the WoRMS " +
       "class tree whose summed probability reaches its threshold (0.7), so an uncertain cell is named at a broader level. " +
-      "On new samples from the training collections the top-class accuracy was ⟦TEST_ACC⟧ and the answer " +
-      "was wrong ⟦TEST_WRONG⟧% of the time; on 8 collections the same recipe never saw, the top class matched 83.8% and the " +
+      "On new samples from the training collections the top-class accuracy was 0.939 and the answer " +
+      "was wrong 2.3% of the time; on 8 collections the same recipe never saw, the top class matched 83.8% and the " +
       "answer was wrong 6.7%. Expert review is needed for a biological identification.",
     source: origin + "/ifcb-classifier.html", privacy: origin + "/data-and-privacy.html#uploads"
   };

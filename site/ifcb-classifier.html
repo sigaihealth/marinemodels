@@ -51,7 +51,7 @@
   <div class="cover"><div class="wrap card-intro">
     <p class="eyebrow station">Imaging FlowCytobot · 165 classes · version 9</p>
     <h1>SIG.AI IFCB Classifier</h1>
-    <p class="standfirst">A classifier for single Imaging FlowCytobot images, trained on ⟦TRAIN_IMAGES⟧ expert-labeled images from 108 collections. On new samples from those collections, its accuracy was ⟦TEST_ACC⟧. On a collection it has not seen, expect about 84% top class exact and about 7% wrong answers. When it cannot tell similar cells apart, it names the group they share. Try it on SIG.AI’s server. Researchers can request the model.</p>
+    <p class="standfirst">A classifier for single Imaging FlowCytobot images, trained on 980,031 expert-labeled images from 108 collections. On new samples from those collections, its accuracy was 0.939. On a collection it has not seen, expect about 84% top class exact and about 7% wrong answers. When it cannot tell similar cells apart, it names the group they share. Try it on SIG.AI’s server. Researchers can request the model.</p>
     <div class="card-actions"><a class="primary" href="#try">Try the classifier</a><a class="text-link" href="mailto:ocean@sig.ai?subject=SIG.AI%20IFCB%20Classifier%20access%20request">Request the model</a><a class="text-link" href="#results">See the results</a></div>
   </div></div>
 
@@ -95,7 +95,7 @@
 
   <section class="wrap card-section" aria-labelledby="access-title">
     <h2 id="access-title">Access</h2>
-    <p>Anyone can classify an image with the trial above. Research agents can call the same service through the <a href="collaborate.html#agent-access">SIG.AI Ocean MCP server</a>’s <code>classify_ifcb</code> tool. The model files are not public. To request them, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> with your name, institution and intended use. We share the current version as an ONNX file (⟦ONNX_MB⟧ MB, input normalization included), with the PyTorch checkpoint, the class list, the class tree used for group answers and a release record with SHA-256 checksums.</p>
+    <p>Anyone can classify an image with the trial above. Research agents can call the same service through the <a href="collaborate.html#agent-access">SIG.AI Ocean MCP server</a>’s <code>classify_ifcb</code> tool. The model files are not public. To request them, email <a href="mailto:ocean@sig.ai">ocean@sig.ai</a> with your name, institution and intended use. We share the current version as an ONNX file (111.9 MB, input normalization included), with the PyTorch checkpoint, the class list, the class tree used for group answers and a release record with SHA-256 checksums.</p>
     <p>Academic use is free if you cite the model and credit SIG.AI. Commercial use needs an agreement with SIG.AI. The training images come from public collections, and each keeps its own terms.</p>
   </section>
 
@@ -107,8 +107,8 @@
       <div><dt>Architecture</dt><dd>ConvNeXt-Tiny fine-tuned from ImageNet weights, with 27.9 million parameters.</dd></div>
       <div><dt>Input</dt><dd>One grayscale region of interest. A scale-bar strip along the bottom edge, as some EcoTaxa exports add, is cut off first. White padding around the image, as two compilations add, is trimmed. A “10 µm” scale bar drawn inside the image, as some EcoTaxa projects add, is painted out with its label in the local background gray. The cell is then centered on a 192 × 192 canvas filled with the median gray of its border. Smaller cells keep their pixel scale, because size distinguishes many taxa. Larger cells are scaled down to fit.</dd></div>
       <div><dt>Output</dt><dd>Probabilities for 165 classes, averaged over the image’s 8 flips and quarter turns. One answer: the most specific class or WoRMS group whose summed probability reaches 0.7.</dd></div>
-      <div><dt>Training data</dt><dd>⟦TRAIN_IMAGES⟧ images, at most 20,000 per class, from 108 IFCB collections. These include 100 EcoTaxa projects, WHOI’s Northeast Shelf 2022 training set, SYKE, DAPlankton, MedPlanktonSet, the SMHI and Northern Red Sea libraries and two compilations. Labels were matched to WoRMS genera, and some were revised for version 9. A class needs at least 100 training images, from at least 3 collections when it has fewer than 500.</dd></div>
-      <div><dt>Training</dt><dd>3 hours on one NVIDIA L40S, on all 108 collections with none held out, with flips, quarter turns, magnification, blur, gamma, noise and contrast changes, and with each class’s collections balanced. For an image labeled only with a group, such as “centric diatom,” half of its loss credits any class inside that group. We kept the checkpoint with the best validation macro-F1 (⟦VAL_F1⟧).</dd></div>
+      <div><dt>Training data</dt><dd>980,031 images, at most 20,000 per class, from 108 IFCB collections. These include 100 EcoTaxa projects, WHOI’s Northeast Shelf 2022 training set, SYKE, DAPlankton, MedPlanktonSet, the SMHI and Northern Red Sea libraries and two compilations. Labels were matched to WoRMS genera, and some were revised for version 9. A class needs at least 100 training images, from at least 3 collections when it has fewer than 500.</dd></div>
+      <div><dt>Training</dt><dd>3 hours on one NVIDIA L40S, on all 108 collections with none held out, with flips, quarter turns, magnification, blur, gamma, noise and contrast changes, and with each class’s collections balanced. For an image labeled only with a group, such as “centric diatom,” half of its loss credits any class inside that group. We kept the checkpoint with the best validation macro-F1 (0.922).</dd></div>
       <div><dt>Intended use</dt><dd>Research. Suggest classes for expert review. Check results against labeled images from your own instrument before counting cells.</dd></div>
       <div><dt>License</dt><dd>SIG.AI Ocean Academic License. <a href="https://github.com/sigaihealth/marinemodels/blob/main/LICENSE">License</a> · <a href="https://github.com/sigaihealth/marinemodels/blob/main/CITATION.cff">How to cite</a></dd></div>
     </dl>
@@ -120,15 +120,15 @@
     <div class="card-tables">
       <div>
         <table>
-          <caption>Version 9 on ⟦TEST_IMAGES⟧ test images</caption>
+          <caption>Version 9 on 113,302 test images</caption>
           <thead><tr><th scope="col">Measure</th><th scope="col">Score</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Accuracy</th><td>⟦TEST_ACC⟧</td></tr>
-            <tr><th scope="row">Top-5 accuracy</th><td>⟦TEST_TOP5⟧</td></tr>
-            <tr><th scope="row">Macro-F1</th><td>⟦TEST_F1⟧</td></tr>
+            <tr><th scope="row">Accuracy</th><td>0.939</td></tr>
+            <tr><th scope="row">Top-5 accuracy</th><td>0.995</td></tr>
+            <tr><th scope="row">Macro-F1</th><td>0.923</td></tr>
           </tbody>
         </table>
-        <p>Test images are capped at 2,500 per class, so rare classes count far more than in a real sample. At the 0.7 threshold, its answers were wrong ⟦TEST_WRONG⟧% of the time.</p>
+        <p>Test images are capped at 2,500 per class, so rare classes count far more than in a real sample. At the 0.7 threshold, its answers were wrong 2.3% of the time.</p>
       </div>
       <div>
         <table>

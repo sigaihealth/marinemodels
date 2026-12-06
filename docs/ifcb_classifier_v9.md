@@ -10,7 +10,7 @@ Version 9 replaces version 7. It keeps version 7's backbone, augmentation, loss 
 
 ## Summary
 
-- **On new samples from its training collections, v9's accuracy is ⟦TEST_ACC⟧.** That is ⟦TEST_IMAGES⟧ test images; top-5 accuracy is ⟦TEST_TOP5⟧ and macro-F1 ⟦TEST_F1⟧. At the 0.7 threshold its answers were wrong ⟦TEST_WRONG⟧% of the time.
+- **On new samples from its training collections, v9's accuracy is 0.939.** That is 113,302 test images; top-5 accuracy is 0.995 and macro-F1 0.923. At the 0.7 threshold its answers were wrong 2.3% of the time.
 - **On a collection it has not seen, expect about 84% top class exact and about 7% wrong answers.** Trained the same way with 8 collections held out, the top class matched the expert on 0.838 of their images (64,454) and the answer was wrong 6.7% of the time. Version 7's recipe, on the same images with the drawn bars painted out, scored 0.762 and was wrong 10.5% of the time.
 - **Version 7's published numbers were measured on images that still had the bars.** So on images without a drawn bar, version 7 was wrong more often than its published 6.5% suggested. Expect fewer wrong answers on images without a drawn bar, such as images straight from an instrument.
 - **On a ninth collection, UCSC's, which no model trained on,** the same recipe gave a wrong top class 17.6% of the time against version 7's 18.7% (−1.1 points, 95% interval −1.4 to −0.8). Exact matches were level.
@@ -25,13 +25,13 @@ Version 9 replaces version 7. It keeps version 7's backbone, augmentation, loss 
 | Strip rule | As in version 7: a strip is a band of at least 6 rows along the bottom edge, at most 40% of the image's height, that is almost wholly white (gray 245 or more) or black (16 or less) apart from a thin scale bar and its label. |
 | Bar and padding rule | After any strip is cut, white padding is trimmed. A drawn bar is a band of 2 to 6 rows of pure black, 30 to 60 pixels long, in an image with few other pure-black pixels; it and its label are painted out. The rules are recorded in the release record and applied the same way in training and in the hosted service. On 4,500 real images (1,500 with bars, 1,500 from the two padded compilations and 1,500 others) the service's frames matched training's exactly. |
 | Output | Probabilities over 165 classes. The hosted service averages them over the image's 8 flips and quarter turns, sums them up the WoRMS class tree, and gives as its answer the deepest class or group whose sum reaches 0.7. |
-| Training | ⟦TRAIN_IMAGES⟧ images from all 108 collections, with no collection held out; at most 20,000 per class. 3 hours on one NVIDIA L40S, batches of 128 images with gradients accumulated over 2 batches, learning rate 1e-4. Strong augmentation: flips, quarter turns, magnification by up to ±15%, blur on 30% of images, gamma 0.8 to 1.25, noise, and contrast and brightness changes. Within each class, a collection with n images is drawn in proportion to √n. For an image labeled with a group class, such as "centric diatom, unidentified", half of its loss credits any class inside that group (14 of the 16 group classes; Chaetoceros and "green flagellate, unidentified" keep plain targets). The checkpoint with the best validation macro-F1 (⟦VAL_F1⟧, step ⟦STEP⟧) was kept. |
-| Files, on request | ONNX model (⟦ONNX_MB⟧ MB, input normalization included; it matched PyTorch's top class on ⟦ONNX_CHECK⟧ check images); PyTorch checkpoint; class list; class tree; release record with the strip, padding and bar rules and SHA-256 checksums |
+| Training | 980,031 images from all 108 collections, with no collection held out; at most 20,000 per class. 3 hours on one NVIDIA L40S, batches of 128 images with gradients accumulated over 2 batches, learning rate 1e-4. Strong augmentation: flips, quarter turns, magnification by up to ±15%, blur on 30% of images, gamma 0.8 to 1.25, noise, and contrast and brightness changes. Within each class, a collection with n images is drawn in proportion to √n. For an image labeled with a group class, such as "centric diatom, unidentified", half of its loss credits any class inside that group (14 of the 16 group classes; Chaetoceros and "green flagellate, unidentified" keep plain targets). The checkpoint with the best validation macro-F1 (0.922, step 141,057) was kept. |
+| Files, on request | ONNX model (111.9 MB, input normalization included; it matched PyTorch's top class on all 4,096 check images); PyTorch checkpoint; class list; class tree; release record with the strip, padding and bar rules and SHA-256 checksums |
 | Serving cost | 36 ms per image for one view and 285 ms for 8 views, on 2 CPU threads (measured for version 5.1, which has the same network) |
 
 ## Training data
 
-The images come from the same 108 IFCB collections as version 7; see [version 5.1's card](ifcb_classifier_v5.md#training-data) for how labels were matched to WoRMS, how duplicates were removed and how the splits were made. In the release selection, ⟦TRAIN_IMAGES⟧ images train and ⟦TEST_IMAGES⟧ test.
+The images come from the same 108 IFCB collections as version 7; see [version 5.1's card](ifcb_classifier_v5.md#training-data) for how labels were matched to WoRMS, how duplicates were removed and how the splits were made. In the release selection, 980,031 images train and 113,302 test.
 
 **Label revision.** An AI review of label names and images, not a human taxonomist, revised four groups of labels. No image was given a new species.
 
@@ -42,7 +42,7 @@ The images come from the same 108 IFCB collections as version 7; see [version 5.
 
 Version 9 has 165 classes (version 7: 163) and 16 group classes in the WoRMS class tree. The revision alone neither helped nor hurt the headline scores: against the same recipe on the old labels, the test score changed by −0.1 points (95% interval −0.3 to 0.0).
 
-**Drawn scale bars and white padding.** ⟦BARS_PAINTED⟧ images in the release selection carry a drawn bar. Some EcoTaxa projects draw a "10 µm" bar inside every image, and two compilations, the Womack et al. benchmark compilation and Arctic HABs 2022, put white padding around every image. Left in, a bar or padding tells the model which collection an image came from, and the model can learn it as a sign of that collection's common classes.
+**Drawn scale bars and white padding.** 299,274 images in the release selection carry a drawn bar. Some EcoTaxa projects draw a "10 µm" bar inside every image, and two compilations, the Womack et al. benchmark compilation and Arctic HABs 2022, put white padding around every image. Left in, a bar or padding tells the model which collection an image came from, and the model can learn it as a sign of that collection's common classes.
 
 **Licenses.** Each collection keeps its own terms; [version 7's card](ifcb_classifier_v7.md#collections) lists every collection. Check the source terms before any commercial use.
 
@@ -52,9 +52,9 @@ Version 9 has 165 classes (version 7: 163) and 16 group classes in the WoRMS cla
 
 | Images | Accuracy | Top-5 accuracy | Macro-F1 |
 |---:|---:|---:|---:|
-| ⟦TEST_IMAGES⟧ | **⟦TEST_ACC⟧** | ⟦TEST_TOP5⟧ | ⟦TEST_F1⟧ |
+| 113,302 | **0.939** | 0.995 | 0.923 |
 
-At the 0.7 threshold, answers were wrong ⟦TEST_WRONG⟧% of the time. Test images are capped at 2,500 per class. So rare classes count far more than they would in a real sample, and accuracy on a real sample depends on which classes are common in it.
+At the 0.7 threshold, answers were wrong 2.3% of the time. Test images are capped at 2,500 per class. So rare classes count far more than they would in a real sample, and accuracy on a real sample depends on which classes are common in it.
 
 ### What to expect on a new collection
 
@@ -136,10 +136,10 @@ Version 7.0.0 replaced 5.1.0 on 3 December 2026. It cut off a scale-bar strip al
 |---|---|---|
 | Architecture | EfficientNet-B0, 4.18 million parameters | ConvNeXt-Tiny, 27.9 million parameters |
 | Classes | 134, with at least 500 training images each | 165, with at least 100 (from at least 3 collections when under 500): 33 added, 2 merged into others |
-| Training images | 965,396 | ⟦TRAIN_IMAGES⟧ |
+| Training images | 965,396 | 980,031 |
 | Input | The image as given | Any scale-bar strip along the bottom edge cut off, white padding trimmed and any drawn scale bar painted out first |
 | Augmentation | Flips, quarter turns, small contrast and brightness changes | Also magnification, blur, gamma, noise and stronger contrast and brightness changes; collection balancing within each class |
 | Answer | Five classes | Five classes averaged over 8 views, plus one class or group answer at 0.7 |
-| Test accuracy | 0.948 on 111,705 images | ⟦TEST_ACC⟧ on ⟦TEST_IMAGES⟧ images (different test images and classes) |
+| Test accuracy | 0.948 on 111,705 images | 0.939 on 113,302 images (different test images and classes) |
 | Unseen collections | About 70% (version 2's held-out groups) | 0.838 on 8 held-out collections (version 9's recipe, bars painted out) |
-| ONNX file | 16.7 MB | ⟦ONNX_MB⟧ MB |
+| ONNX file | 16.7 MB | 111.9 MB |
