@@ -151,6 +151,7 @@ Version 9.1.1 replaces 9.1.0 on 8 December 2026.
 | 8 held-out collections: version 9's recipe trained without them (64,454) | 0.7 | 0.804 | 9.9% | 6.7% | 93.4% |
 | | **0.75** | 0.796 | 11.5% | **6.1%** | 92.2% |
 
+- **A separate line for an image-quality label.** "Artefact or unclear" mostly marks a blurry or out-of-focus image, and on some collections a frame with several objects or a fiber; it says how good the image is, not what is in it. Leaving those labels out, answers at 0.75 were wrong 1.6% of the time on the test images and 5.3% on the 8 held-out collections. We now report this line next to the overall one.
 - **Why:** on collections the model has not seen, raising the threshold cut wrong answers more than any training change we tested in December. A run with weight averaging and its checkpoint chosen on four set-aside collections reached about the same wrong-answer rate at 0.7, but it did so mostly by being less confident, and it lost accuracy on the training collections.
 
 ## Changes in version 9.1
