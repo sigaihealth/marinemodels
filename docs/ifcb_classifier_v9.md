@@ -10,10 +10,12 @@ Version 9 replaces version 7. It keeps version 7's backbone, augmentation, loss 
 
 Version 9.1 is version 9 retrained with five names corrected. Three diatoms that version 9 learned under two class names each now have one class each: *Dactyliosolen fragilissimus*, *D. blavyanus* and *D. mediterraneus*. *Binuclearia* is renamed *Planctonema*, and labels reading "Katodinium or Torodinium" count as Dinophyceae. Version 9.1 scores the same as version 9. See [Changes in version 9.1](#changes-in-version-91).
 
+Version 9.1.1, from 8 December 2026, raises the threshold for the one answer from 0.7 to 0.75; the model is unchanged. See [Changes in version 9.1.1](#changes-in-version-911).
+
 ## Summary
 
-- **On new samples from its training collections, version 9.1's accuracy is 0.939**, the same as version 9's on the same images. That is 113,302 test images; top-5 accuracy is 0.996 and macro-F1 0.920. At the 0.7 threshold its answers were wrong 2.3% of the time.
-- **On a collection it has not seen, expect about 84% top class exact and about 7% wrong answers.** Trained the same way with 8 collections held out, the top class matched the expert on 0.838 of their images (64,454) and the answer was wrong 6.7% of the time. Version 7's recipe, on the same images with the drawn bars painted out, scored 0.762 and was wrong 10.5% of the time.
+- **On new samples from its training collections, version 9.1's accuracy is 0.939**, the same as version 9's on the same images. That is 113,302 test images; top-5 accuracy is 0.996 and macro-F1 0.920. At the 0.75 threshold its answers were wrong 2.0% of the time (2.3% at the earlier 0.7).
+- **On a collection it has not seen, expect about 84% top class exact and about 6% wrong answers.** Trained the same way with 8 collections held out, the top class matched the expert on 0.838 of their images (64,454) and the answer was wrong 6.1% of the time at the 0.75 threshold (6.7% at 0.7). Version 7's recipe, on the same images with the drawn bars painted out, scored 0.762 and was wrong 10.5% of the time at 0.7.
 - **Version 7's published numbers were measured on images that still had the bars.** So on images without a drawn bar, version 7 was wrong more often than its published 6.5% suggested. Expect fewer wrong answers on images without a drawn bar, such as images straight from an instrument.
 - **On a ninth collection, UCSC's, which no model trained on,** the same recipe gave a wrong top class 17.6% of the time against version 7's 18.7% (−1.1 points, 95% interval −1.4 to −0.8). Exact matches were level.
 - **Drawn bars are painted out and white padding is trimmed.** The service reports `scale_bar_painted_out` and `white_padding_trimmed` with each answer, next to `scale_bar_strip_removed`.
@@ -67,13 +69,13 @@ Version 9.1 has 168 classes and 17 group classes.
 |---:|---:|---:|---:|
 | 113,302 | **0.939** | 0.996 | 0.920 |
 
-At the 0.7 threshold, answers were wrong 2.3% of the time. Test images are capped at 2,500 per class. So rare classes count far more than they would in a real sample, and accuracy on a real sample depends on which classes are common in it.
+At the 0.75 threshold, answers were wrong 2.0% of the time, against 2.3% at the 0.7 threshold used until version 9.1.1. Test images are capped at 2,500 per class. So rare classes count far more than they would in a real sample, and accuracy on a real sample depends on which classes are common in it.
 
-On the same 113,302 images, version 9 also scored 0.939 and its answers were also wrong 2.3% of the time, so the renaming did not change the overall scores. On the 878 test images whose class changed, version 9.1 was right 0.947 of the time, against 0.936 for version 9 on their old classes. No class with 100 or more test images moved by more than 5 points, about the variation between two training runs of the same recipe.
+On the same 113,302 images, version 9 also scored 0.939 and its answers were also wrong 2.3% of the time at 0.7, so the renaming did not change the overall scores. On the 878 test images whose class changed, version 9.1 was right 0.947 of the time, against 0.936 for version 9 on their old classes. No class with 100 or more test images moved by more than 5 points, about the variation between two training runs of the same recipe.
 
 ### What to expect on a new collection
 
-The release model trained on all 108 collections. To measure performance on a collection it has never seen, the same recipe was trained with 8 collections held out, along with every image from the same IFCB samples, and compared with version 7's recipe trained on the same data. The held-out collections are those in version 7's card. All scores here are on clean frames, with drawn bars painted out. "Answer wrong" is the service's group answer at 0.7, with the 8 flips and turns averaged.
+The release model trained on all 108 collections. To measure performance on a collection it has never seen, the same recipe was trained with 8 collections held out, along with every image from the same IFCB samples, and compared with version 7's recipe trained on the same data. The held-out collections are those in version 7's card. All scores here are on clean frames, with drawn bars painted out. "Answer wrong" is the service's group answer at 0.7, the threshold until version 9.1.1, with the 8 flips and turns averaged. At the current 0.75, version 9's two rows below read 2.0% and 6.1%.
 
 | Images | Recipe | Top class exact | Answer wrong |
 |---|---|---:|---:|
@@ -135,6 +137,22 @@ Acanthoica, Actinocyclus, Akashiwo, Alexandrium, Amoeba, Amphidinium, Amylax, Ap
 
 We thank the teams who collected, labeled and shared these IFCB images. Version 9 trains on the same 108 IFCB collections as version 7. [Version 7's card](ifcb_classifier_v7.md#collections) lists each collection, its images in version 7's selection and its terms; `ecotaxa-N` is [EcoTaxa](https://ecotaxa.obs-vlfr.fr/) project N.
 
+## Changes in version 9.1.1
+
+Version 9.1.1 replaces 9.1.0 on 8 December 2026.
+
+- **What is the same:** the model and its weights, the 168 classes, the frames and the 8-view averaging. Only the one answer changes.
+- **Threshold raised from 0.7 to 0.75.** The answer names the most specific class or WoRMS group whose summed probability reaches 0.75. More uncertain cells are named at a broader level, and fewer answers are wrong.
+
+| Images | Threshold | Exact | Broader than the label | Answer wrong | Answers naming a class |
+|---|---:|---:|---:|---:|---:|
+| Test: version 9.1 on new samples from its training collections (113,302) | 0.7 | 0.915 | 5.3% | 2.3% | 96.2% |
+| | **0.75** | 0.906 | 6.5% | **2.0%** | 95.3% |
+| 8 held-out collections: version 9's recipe trained without them (64,454) | 0.7 | 0.804 | 9.9% | 6.7% | 93.4% |
+| | **0.75** | 0.796 | 11.5% | **6.1%** | 92.2% |
+
+- **Why:** on collections the model has not seen, raising the threshold cut wrong answers more than any training change we tested in December. A run with weight averaging and its checkpoint chosen on four set-aside collections reached about the same wrong-answer rate at 0.7, but it did so mostly by being less confident, and it lost accuracy on the training collections.
+
 ## Changes in version 9.1
 
 Version 9.1.0 replaces 9.0.0 on 7 December 2026.
@@ -165,7 +183,7 @@ Version 7.0.0 replaced 5.1.0 on 3 December 2026. It cut off a scale-bar strip al
 | Training images | 965,396 | 980,031 |
 | Input | The image as given | Any scale-bar strip along the bottom edge cut off, white padding trimmed and any drawn scale bar painted out first |
 | Augmentation | Flips, quarter turns, small contrast and brightness changes | Also magnification, blur, gamma, noise and stronger contrast and brightness changes; collection balancing within each class |
-| Answer | Five classes | Five classes averaged over 8 views, plus one class or group answer at 0.7 |
+| Answer | Five classes | Five classes averaged over 8 views, plus one class or group answer at 0.75 |
 | Test accuracy | 0.948 on 111,705 images | 0.939 on 113,302 images (different test images and classes) |
 | Unseen collections | About 70% (version 2's held-out groups) | 0.838 on 8 held-out collections (version 9's recipe, bars painted out) |
 | ONNX file | 16.7 MB | 111.9 MB |

@@ -57,7 +57,7 @@
 
   <section class="wrap card-section" id="try" aria-labelledby="try-title">
     <h2 id="try-title">Try the classifier</h2>
-    <p>Classify one IFCB image on SIG.AI’s server. You get one answer, the most specific class or group the model is at least 70% sure of, and the five classes it ranks highest. The weights stay on the server.</p>
+    <p>Classify one IFCB image on SIG.AI’s server. You get one answer, the most specific class or group the model is at least 75% sure of, and the five classes it ranks highest. The weights stay on the server.</p>
     <div class="ifcb-trial">
       <form id="ifcb-form">
         <fieldset id="ifcb-inputs">
@@ -106,7 +106,7 @@
       <div><dt>Task</dt><dd>Identify a single IFCB image. Phytoplankton and microzooplankton are named at genus level where possible, otherwise as a higher group. Detritus and imaging artifacts have their own classes.</dd></div>
       <div><dt>Architecture</dt><dd>ConvNeXt-Tiny fine-tuned from ImageNet weights, with 27.9 million parameters.</dd></div>
       <div><dt>Input</dt><dd>One grayscale region of interest. A scale-bar strip along the bottom edge, as some EcoTaxa exports add, is cut off first. White padding around the image, as two compilations add, is trimmed. A “10 µm” scale bar drawn inside the image, as some EcoTaxa projects add, is painted out with its label in the local background gray. The cell is then centered on a 192 × 192 canvas filled with the median gray of its border. Smaller cells keep their pixel scale, because size distinguishes many taxa. Larger cells are scaled down to fit.</dd></div>
-      <div><dt>Output</dt><dd>Probabilities for 168 classes, averaged over the image’s 8 flips and quarter turns. One answer: the most specific class or WoRMS group whose summed probability reaches 0.7.</dd></div>
+      <div><dt>Output</dt><dd>Probabilities for 168 classes, averaged over the image’s 8 flips and quarter turns. One answer: the most specific class or WoRMS group whose summed probability reaches 0.75.</dd></div>
       <div><dt>Training data</dt><dd>980,031 images, at most 20,000 per class, from 108 IFCB collections. These include 100 EcoTaxa projects, WHOI’s Northeast Shelf 2022 training set, SYKE, DAPlankton, MedPlanktonSet, the SMHI and Northern Red Sea libraries and two compilations. Labels were matched to WoRMS genera, and some were revised for versions 9 and 9.1. A class needs at least 100 training images, from at least 3 collections when it has fewer than 500.</dd></div>
       <div><dt>Training</dt><dd>3 hours on one NVIDIA L40S, on all 108 collections with none held out, with flips, quarter turns, magnification, blur, gamma, noise and contrast changes, and with each class’s collections balanced. For an image labeled only with a group, such as “centric diatom,” half of its loss credits any class inside that group. We kept the checkpoint with the best validation macro-F1 (0.909).</dd></div>
       <div><dt>Intended use</dt><dd>Research. Suggest classes for expert review. Check results against labeled images from your own instrument before counting cells.</dd></div>
@@ -128,7 +128,7 @@
             <tr><th scope="row">Macro-F1</th><td>0.920</td></tr>
           </tbody>
         </table>
-        <p>Test images are capped at 2,500 per class, so rare classes count far more than in a real sample. At the 0.7 threshold, its answers were wrong 2.3% of the time. Version 9 scored the same on these images.</p>
+        <p>Test images are capped at 2,500 per class, so rare classes count far more than in a real sample. At the 0.75 threshold, its answers were wrong 2.0% of the time (2.3% at the 0.7 threshold used until 8 December 2026). Version 9 scored the same on these images.</p>
       </div>
       <div>
         <table>
@@ -140,7 +140,7 @@
             <tr><th scope="row">8 held-out collections, version 7’s recipe</th><td>64,454</td><td>0.762</td><td>10.5%</td></tr>
           </tbody>
         </table>
-        <p>Both recipes trained on the same data with the same 8 collections held out. A second run of version 9’s recipe scored 0.941 on test and 0.838 on the held-out collections, where its answers were wrong 6.5% of the time. Version 7’s published 0.843 and 6.5% were measured on images that still had their drawn bars. Without them, version 7 was wrong more often than those numbers suggested.</p>
+        <p>Both recipes trained on the same data with the same 8 collections held out. A second run of version 9’s recipe scored 0.941 on test and 0.838 on the held-out collections, where its answers were wrong 6.5% of the time. Answers here are at the 0.7 threshold; at the current 0.75, version 9’s recipe was wrong 2.0% and 6.1% of the time. Version 7’s published 0.843 and 6.5% were measured on images that still had their drawn bars. Without them, version 7 was wrong more often than those numbers suggested.</p>
       </div>
       <div>
         <table>
@@ -151,9 +151,11 @@
             <tr><th scope="row">Version 9’s recipe</th><td>0.704</td><td>17.6%</td><td>11.8%</td></tr>
           </tbody>
         </table>
-        <p>23,637 images, at most 500 per class, in 48 classes, with no drawn bars. Version 9’s recipe gave 1.1 points fewer wrong top classes (95% interval −1.4 to −0.8); exact matches were level (+0.1, −0.3 to +0.4).</p>
+        <p>23,637 images, at most 500 per class, in 48 classes, with no drawn bars; answers at the 0.7 threshold. Version 9’s recipe gave 1.1 points fewer wrong top classes (95% interval −1.4 to −0.8); exact matches were level (+0.1, −0.3 to +0.4).</p>
       </div>
     </div>
+    <h3>What changed in version 9.1.1</h3>
+    <p>On 8 December 2026 the threshold for the one answer rose from 0.7 to 0.75; the model is unchanged. More uncertain cells are named at a broader level. On the test images, wrong answers fell from 2.3% to 2.0% and exact answers from 0.915 to 0.906. On the 8 held-out collections, with the same recipe trained without them, wrong answers fell from 6.7% to 6.1% and exact answers from 0.804 to 0.796.</p>
     <h3>What changed in version 9.1</h3>
     <p>Version 9.1 corrects five names. Version 9 learned three diatoms under two class names each; each now has one class: <i>Dactyliosolen fragilissimus</i> (labeled <i>Rhizosolenia fragilissima</i> or <i>D. fragilissimus</i>), <i>D. blavyanus</i> (<i>Guinardia blavyana</i> or <i>D. blavyanus</i>) and <i>D. mediterraneus</i> (<i>Lauderia mediterranea</i> or <i>Leptocylindrus mediterraneus</i>). Labels naming only <i>Dactyliosolen</i> form a group above them, labels reading “Katodinium or Torodinium” count as Dinophyceae, and <i>Binuclearia</i> is renamed <i>Planctonema</i>. The name <i>D. mediterraneus</i> follows one molecular study (Gómez and colleagues, 2016); WoRMS still lists the species as <i>Lauderia mediterranea</i>. On the same test images, version 9.1 and version 9 both scored 0.939, and both answered wrong 2.3% of the time.</p>
     <h3>Why version 9 paints out drawn scale bars</h3>
@@ -166,7 +168,7 @@
   <section class="wrap card-section" aria-labelledby="limits-title">
     <h2 id="limits-title">Limitations</h2>
     <ul>
-      <li><strong>Unseen collections.</strong> Expect about 84% top class exact and about 7% wrong answers on a collection the model has not seen. Where a lab names cells more or less specifically than the training collections, exact matches fall even when answers are not wrong. Validate it on labeled images from your own instrument.</li>
+      <li><strong>Unseen collections.</strong> Expect about 84% top class exact and about 6% wrong answers on a collection the model has not seen. Where a lab names cells more or less specifically than the training collections, exact matches fall even when answers are not wrong. Validate it on labeled images from your own instrument.</li>
       <li><strong>Marks on the image.</strong> Only a scale-bar strip along the bottom edge, white padding and a pure-black bar 2 to 6 rows thick and 30 to 60 pixels long, with its label, are removed. Text burned into the image and other marks are left as they are.</li>
       <li><strong>A name from one study.</strong> <i>Dactyliosolen mediterraneus</i> follows one molecular study; WoRMS lists the species as <i>Lauderia mediterranea</i>.</li>
       <li><strong>Broad answers.</strong> When the model is unsure, its answer can be very broad, such as “unidentified organism” or “unidentified particle.” Read the five suggestions too.</li>
