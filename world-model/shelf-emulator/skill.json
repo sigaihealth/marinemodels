@@ -2271,5 +2271,240 @@
     ]
    }
   }
- ]
+ ],
+ "observation_outlook": {
+  "added": "2026-12-09",
+  "run_id": "legacy-step256948",
+  "summary": "Outlook recipe scored against observations rather than GLORYS. The emulator is started from GLORYS corrected towards observations (surface: NOAA OISST through the mixed layer; bottom: NOAA bottom temperatures of the previous 90 days by optimal interpolation, 30 km, 30 days). Surface: damped emulator anomaly plus damped OISST persistence, 0.4-2.7% better than damped OISST persistence alone. Bottom: damped emulator to 14 days, then damped persistence of the corrected issue-day anomaly.",
+  "recipe": {
+   "surface_temperature": "OISST climatology + c + a x (emulator - OISST climatology) + k x (OISST anomaly on the issue day); a, c, k by issue month (pooled with neighbours) and lead, smoothed over 7 leads",
+   "bottom_temperature": "to 14 days: climatology + c + k x (emulator - climatology); from 15 days: climatology + c + k x (GLORYS anomaly on the issue day + NOAA correction); by lead bin",
+   "fit_years": "2006-2020",
+   "issue_days": 1087,
+   "every_days": 7,
+   "weather": "issue day's weather held"
+  },
+  "surface_temperature_against_oisst": {
+   "units": "degC",
+   "metric": "RMSE of the anomaly at every 3rd wet cell; targets from 2021 (and from 2023, the test years)",
+   "rows": [
+    {
+     "lead_days": 1,
+     "rmse_from_2021": {
+      "climatology": 1.601,
+      "damped_oisst_persistence": 0.33,
+      "damped_emulator_corrected_start": 0.572,
+      "recipe": 0.326
+     },
+     "rmse_from_2023": {
+      "climatology": 1.657,
+      "damped_oisst_persistence": 0.32,
+      "damped_emulator_corrected_start": 0.594,
+      "recipe": 0.316
+     }
+    },
+    {
+     "lead_days": 3,
+     "rmse_from_2021": {
+      "climatology": 1.6,
+      "damped_oisst_persistence": 0.663,
+      "damped_emulator_corrected_start": 0.925,
+      "recipe": 0.653
+     },
+     "rmse_from_2023": {
+      "climatology": 1.658,
+      "damped_oisst_persistence": 0.662,
+      "damped_emulator_corrected_start": 0.959,
+      "recipe": 0.654
+     }
+    },
+    {
+     "lead_days": 7,
+     "rmse_from_2021": {
+      "climatology": 1.602,
+      "damped_oisst_persistence": 1.028,
+      "damped_emulator_corrected_start": 1.206,
+      "recipe": 1.001
+     },
+     "rmse_from_2023": {
+      "climatology": 1.657,
+      "damped_oisst_persistence": 1.051,
+      "damped_emulator_corrected_start": 1.254,
+      "recipe": 1.027
+     }
+    },
+    {
+     "lead_days": 14,
+     "rmse_from_2021": {
+      "climatology": 1.602,
+      "damped_oisst_persistence": 1.298,
+      "damped_emulator_corrected_start": 1.389,
+      "recipe": 1.263
+     },
+     "rmse_from_2023": {
+      "climatology": 1.657,
+      "damped_oisst_persistence": 1.338,
+      "damped_emulator_corrected_start": 1.45,
+      "recipe": 1.31
+     }
+    },
+    {
+     "lead_days": 21,
+     "rmse_from_2021": {
+      "climatology": 1.601,
+      "damped_oisst_persistence": 1.406,
+      "damped_emulator_corrected_start": 1.47,
+      "recipe": 1.373
+     },
+     "rmse_from_2023": {
+      "climatology": 1.656,
+      "damped_oisst_persistence": 1.45,
+      "damped_emulator_corrected_start": 1.532,
+      "recipe": 1.425
+     }
+    },
+    {
+     "lead_days": 30,
+     "rmse_from_2021": {
+      "climatology": 1.6,
+      "damped_oisst_persistence": 1.467,
+      "damped_emulator_corrected_start": 1.525,
+      "recipe": 1.446
+     },
+     "rmse_from_2023": {
+      "climatology": 1.659,
+      "damped_oisst_persistence": 1.514,
+      "damped_emulator_corrected_start": 1.589,
+      "recipe": 1.5
+     }
+    },
+    {
+     "lead_days": 45,
+     "rmse_from_2021": {
+      "climatology": 1.598,
+      "damped_oisst_persistence": 1.518,
+      "damped_emulator_corrected_start": 1.557,
+      "recipe": 1.5
+     },
+     "rmse_from_2023": {
+      "climatology": 1.656,
+      "damped_oisst_persistence": 1.568,
+      "damped_emulator_corrected_start": 1.615,
+      "recipe": 1.552
+     }
+    },
+    {
+     "lead_days": 60,
+     "rmse_from_2021": {
+      "climatology": 1.597,
+      "damped_oisst_persistence": 1.538,
+      "damped_emulator_corrected_start": 1.57,
+      "recipe": 1.523
+     },
+     "rmse_from_2023": {
+      "climatology": 1.651,
+      "damped_oisst_persistence": 1.59,
+      "damped_emulator_corrected_start": 1.627,
+      "recipe": 1.578
+     }
+    },
+    {
+     "lead_days": 75,
+     "rmse_from_2021": {
+      "climatology": 1.598,
+      "damped_oisst_persistence": 1.555,
+      "damped_emulator_corrected_start": 1.583,
+      "recipe": 1.546
+     },
+     "rmse_from_2023": {
+      "climatology": 1.655,
+      "damped_oisst_persistence": 1.608,
+      "damped_emulator_corrected_start": 1.643,
+      "recipe": 1.603
+     }
+    },
+    {
+     "lead_days": 90,
+     "rmse_from_2021": {
+      "climatology": 1.601,
+      "damped_oisst_persistence": 1.564,
+      "damped_emulator_corrected_start": 1.591,
+      "recipe": 1.558
+     },
+     "rmse_from_2023": {
+      "climatology": 1.657,
+      "damped_oisst_persistence": 1.617,
+      "damped_emulator_corrected_start": 1.651,
+      "recipe": 1.614
+     }
+    }
+   ]
+  },
+  "bottom_temperature_against_noaa": {
+   "units": "degC",
+   "metric": "RMSE of the anomaly at NOAA EcoMon bottom stations, 2021-2023",
+   "rows": [
+    {
+     "lead_days": "1-7",
+     "n": 1199,
+     "rmse": {
+      "climatology": 2.17,
+      "damped_glorys_persistence": 1.96,
+      "damped_corrected_persistence": 1.87,
+      "damped_emulator_corrected_start": 1.86,
+      "recipe": 1.86
+     }
+    },
+    {
+     "lead_days": "8-14",
+     "n": 1199,
+     "rmse": {
+      "climatology": 2.17,
+      "damped_glorys_persistence": 2.02,
+      "damped_corrected_persistence": 1.95,
+      "damped_emulator_corrected_start": 1.92,
+      "recipe": 1.92
+     }
+    },
+    {
+     "lead_days": "15-30",
+     "n": 2776,
+     "rmse": {
+      "climatology": 2.17,
+      "damped_glorys_persistence": 2.04,
+      "damped_corrected_persistence": 1.99,
+      "damped_emulator_corrected_start": 2.04,
+      "recipe": 1.99
+     }
+    },
+    {
+     "lead_days": "31-60",
+     "n": 5115,
+     "rmse": {
+      "climatology": 2.19,
+      "damped_glorys_persistence": 2.1,
+      "damped_corrected_persistence": 2.05,
+      "damped_emulator_corrected_start": 2.14,
+      "recipe": 2.05
+     }
+    },
+    {
+     "lead_days": "61-90",
+     "n": 5123,
+     "rmse": {
+      "climatology": 2.18,
+      "damped_glorys_persistence": 2.09,
+      "damped_corrected_persistence": 2.06,
+      "damped_emulator_corrected_start": 2.17,
+      "recipe": 2.06
+     }
+    }
+   ]
+  },
+  "caveats": [
+   "The recipe was chosen after looking at scores from 2021 on; the 2023-on surface scores are the cleaner test.",
+   "NOAA's bottom measurements in the cube end in 2023, so recent bottom outlooks start from GLORYS uncorrected.",
+   "Research only; not an operational forecast."
+  ]
+ }
 }
