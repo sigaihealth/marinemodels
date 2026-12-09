@@ -1,6 +1,6 @@
 # SIG.AI Northeast US shelf emulator: skill from 1 to 90 days
 
-1 December 2026. [Section on the world model page](https://ocean.sig.ai/world-model.html#shelf-emulator) · results as JSON: [world-model/shelf-emulator/skill.json](../world-model/shelf-emulator/skill.json) · agents: the SIG.AI Ocean MCP server's `get_shelf_emulator_skill` tool.
+1 December 2026; [outlooks scored against observations](#outlooks-scored-against-observations) added 9 December. [Section on the world model page](https://ocean.sig.ai/world-model.html#shelf-emulator) · results as JSON: [world-model/shelf-emulator/skill.json](../world-model/shelf-emulator/skill.json) · agents: the SIG.AI Ocean MCP server's `get_shelf_emulator_skill` tool.
 
 ## The emulator
 
@@ -16,6 +16,7 @@ Two checkpoints are scored:
 - **It drifts warm.** Its surface bias reaches +1.3 °C by 90 days, and raw forecasts are worse than the climatology from 16 days at the surface and 28 days at the bottom.
 - **Damping removes the drift, but beyond one to two weeks damped persistence is better than the damped emulator.** The predictable part at one to three months is the anomaly already present on the issue day, fading slowly.
 - **Skill against the climatology at one to three months is real but small, and mostly at the bottom.** Damped persistence removes 31% of the climatology's squared error at 30 days, 17% at 60 and 12% at 90.
+- **Scored against observations, the best outlook uses the emulator as one input beside them.** It is started from GLORYS corrected towards satellite and NOAA measurements. At the surface its damped anomaly plus damped satellite persistence beats satellite persistence alone by 2.7% at one to two weeks, falling to 0.4% at 90 days. At the bottom the emulator is best to two weeks; after that, the corrected anomaly carried forward is ([below](#outlooks-scored-against-observations)).
 - **Against NOAA's measurements, the Gulf of Maine is the exception.** There, damped persistence of bottom temperature stays near 0.88 °C out to 90 days, against 0.96 °C for the climatology.
 
 ## Against GLORYS, 1 to 90 days
@@ -148,6 +149,55 @@ A damped forecast is climatology + b + a × (forecast − climatology); damped p
 
 GLORYS warms the Gulf of Maine bottom about a third faster than measured, and the four-week forecasts more. It warms Georges Bank too slowly; the Mid-Atlantic matches. [The whale study](whale_habitat_study.md#the-2010-shift-and-glorys-bottom-temperature) tests whether this affects its result.
 
+## Outlooks scored against observations
+
+*Added 9 December 2026.* GLORYS is about 1 °C from satellite sea-surface temperature and 1.4 °C from NOAA's measured bottom temperatures, so skill against GLORYS says little about skill against the ocean. These outlooks are scored against what was measured.
+
+**The recipe.**
+- **Start:** the emulator starts from GLORYS corrected towards the observations of the issue day. At the surface it is moved to NOAA's OISST satellite analysis through the mixed layer. At the bottom it is moved towards NOAA's bottom temperatures from the previous 90 days, by optimal interpolation (30 km, 30 days).
+- **Run:** it then runs 90 days with the issue day's weather held.
+- **Surface temperature:** OISST climatology + c + a × (emulator − OISST climatology) + k × (OISST anomaly on the issue day). a, c and k are fitted by issue month (pooled with the months either side) and lead, then smoothed over 7 leads.
+- **Bottom temperature:** to 14 days, climatology + c + k × (emulator − climatology). From 15 days, climatology + c + k × (the corrected anomaly on the issue day: GLORYS's anomaly plus the NOAA correction). These are fitted by lead bin.
+
+Everything is fitted on 2006–2020 and scored on issue days every 7 days from 2021 on. RMSE of the anomaly in °C.
+
+**Surface temperature against OISST** (every 3rd wet cell; targets from 2021, from 2023 in brackets):
+
+| Lead (days) | Climatology | Damped OISST persistence | Damped emulator, corrected start | Recipe | Recipe's gain on persistence |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1.601 (1.657) | 0.330 (0.320) | 0.572 (0.594) | 0.326 (0.316) | +1.5% |
+| 3 | 1.600 (1.658) | 0.663 (0.662) | 0.925 (0.959) | 0.653 (0.654) | +1.5% |
+| 7 | 1.602 (1.657) | 1.028 (1.051) | 1.206 (1.254) | 1.001 (1.027) | +2.7% |
+| 14 | 1.602 (1.657) | 1.298 (1.338) | 1.389 (1.450) | 1.263 (1.310) | +2.7% |
+| 21 | 1.601 (1.656) | 1.406 (1.450) | 1.470 (1.532) | 1.373 (1.425) | +2.3% |
+| 30 | 1.600 (1.659) | 1.467 (1.514) | 1.525 (1.589) | 1.446 (1.500) | +1.5% |
+| 45 | 1.598 (1.656) | 1.518 (1.568) | 1.557 (1.615) | 1.500 (1.552) | +1.2% |
+| 60 | 1.597 (1.651) | 1.538 (1.590) | 1.570 (1.627) | 1.523 (1.578) | +1.0% |
+| 75 | 1.598 (1.655) | 1.555 (1.608) | 1.583 (1.643) | 1.546 (1.603) | +0.6% |
+| 90 | 1.601 (1.657) | 1.564 (1.617) | 1.591 (1.651) | 1.558 (1.614) | +0.4% |
+
+**Bottom temperature against NOAA's EcoMon stations, 2021–2023:**
+
+| Lead (days) | Forecasts | Climatology | Damped GLORYS persistence | Damped corrected persistence | Damped emulator, corrected start | Recipe |
+|---|---:|---:|---:|---:|---:|---:|
+| 1-7 | 1,199 | 2.17 | 1.96 | 1.87 | 1.86 | 1.86 |
+| 8-14 | 1,199 | 2.17 | 2.02 | 1.95 | 1.92 | 1.92 |
+| 15-30 | 2,776 | 2.17 | 2.04 | 1.99 | 2.04 | 1.99 |
+| 31-60 | 5,115 | 2.19 | 2.10 | 2.05 | 2.14 | 2.05 |
+| 61-90 | 5,123 | 2.18 | 2.09 | 2.06 | 2.17 | 2.06 |
+
+**What this shows:**
+- **On its own, the emulator never beats carrying the satellite anomaly forward at the surface.** It adds a little alongside it, most at one to three weeks.
+- **Correcting the start towards the observations helps the bottom at every lead.** It lowers the error by 0.03–0.09 °C against persistence of GLORYS's anomaly.
+- **Running the emulator from the corrected bottom gains nothing over adding the correction to its forecast afterwards.** The two score the same, so the start correction matters only at the surface.
+
+The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 and k = 0.26 at 30 days, and a = 0.05 and k = 0.15 at 90 days. At the bottom, k is 0.63 for the emulator at 1–7 days and 0.28 for the corrected anomaly at 61–90 days.
+
+**Caveats.**
+- **The 2021-on scores are not fully independent.** The recipe was chosen after looking at them, so the 2023-on surface scores are the cleaner test.
+- **Recent outlooks have no bottom correction.** NOAA's bottom measurements available here end in 2023, so recent outlooks start from uncorrected GLORYS at the bottom.
+- **Research only.** These are not operational forecasts.
+
 ## Limitations
 
 - **GLORYS is the target.** The emulator learns GLORYS, so its real-world skill is bounded by GLORYS's own errors: about 1 °C at the surface against satellite and buoy observations, and 1.4 °C at single measured bottom points.
@@ -157,6 +207,7 @@ GLORYS warms the Gulf of Maine bottom about a third faster than measured, and th
 
 ## Sources and licences
 
+- NOAA OISST v2.1 sea-surface temperature (NOAA NCEI), US Government data.
 - Copernicus Marine Service GLORYS12 reanalysis: this study uses E.U. Copernicus Marine Service information. ERA5: contains modified Copernicus Climate Change Service information.
 - NOAA NEFSC bottom-trawl survey and NOAA EcoMon (NCEI accession 0187513) bottom temperatures. US Government data.
 - SIG.AI's models, code and results: free for academic use with citation and credit to SIG.AI ([license](../LICENSE), [how to cite](../CITATION.cff)); for commercial use, email ocean@sig.ai.
