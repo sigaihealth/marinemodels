@@ -44,8 +44,18 @@ const shelfInterpretation = "Scores against GLORYS use issue days from 2021 on, 
 const shelfSources = [
   {name: "Copernicus Marine Service GLORYS12 reanalysis", license: "Copernicus Marine Service information, used with attribution"},
   {name: "ERA5 (Copernicus Climate Change Service)", license: "Contains modified Copernicus Climate Change Service information"},
-  {name: "NOAA NEFSC bottom-trawl survey and EcoMon (NCEI accession 0187513) bottom temperatures", license: "US Government data"}
+  {name: "NOAA NEFSC bottom-trawl survey and EcoMon (NCEI accession 0187513) bottom temperatures", license: "US Government data"},
+  {name: "NOAA OISST v2.1 sea-surface temperature", license: "US Government data"}
 ];
+// The outlook recipe scored against observations (original model only): surface against OISST, bottom against NOAA EcoMon.
+const shelfOutlook = variable => {
+  const o = shelf.observation_outlook;
+  if (variable === "mixed_layer_depth") return undefined;
+  const pick = {surface_temperature: "surface_temperature_against_oisst", bottom_temperature: "bottom_temperature_against_noaa"};
+  const {surface_temperature_against_oisst, bottom_temperature_against_noaa, ...rest} = o;
+  return {...rest, ...(variable ? {[pick[variable]]: o[pick[variable]]} :
+    {surface_temperature_against_oisst, bottom_temperature_against_noaa})};
+};
 const shelfModels = {original: "legacy-step256948", heat_flux: "20261201T095128Z"};
 const shelfVariables = ["surface_temperature", "bottom_temperature", "mixed_layer_depth"];
 for (const runId of Object.values(shelfModels)) {
@@ -99,7 +109,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.8.2"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.8.3"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
@@ -206,7 +216,7 @@ function createServer(fetcher = fetch) {
       bottom_temperature_corrections: whales.bottom_temperature_corrections, interpretation: whaleInterpretation,
       sources: whaleSources, page: origin + "/whale-habitat.html", methods: repoURL + "/blob/main/docs/whale_habitat_study.md"}));
 
-  tool("get_shelf_emulator_skill", "Read the shelf emulator's forecast skill", "Read the SIG.AI Northeast US shelf emulator's errors from 1 to 90 days against the GLORYS reanalysis (issue days from 2021) beside damped persistence and the day-of-year climatology, the share of its anomaly worth keeping at each lead, and its bottom-temperature errors against NOAA's measurements by region. Choose the original or the heat-flux retrained model, and optionally one variable.",
+  tool("get_shelf_emulator_skill", "Read the shelf emulator's forecast skill", "Read the SIG.AI Northeast US shelf emulator's errors from 1 to 90 days against the GLORYS reanalysis (issue days from 2021) beside damped persistence and the day-of-year climatology, the share of its anomaly worth keeping at each lead, and its bottom-temperature errors against NOAA's measurements by region. For the original model it also returns the outlook recipe scored against observations: the emulator started from GLORYS corrected towards observations, used beside satellite and NOAA persistence, against OISST at the surface and NOAA bottom temperatures. Choose the original or the heat-flux retrained model, and optionally one variable.",
     {model: z.enum(Object.keys(shelfModels)).default("original"), variable: z.enum(shelfVariables).optional()},
     ({model, variable}) => {
       const run = shelf.runs.find(r => r.run_id === shelfModels[model]);
@@ -215,6 +225,7 @@ function createServer(fetcher = fetch) {
         region: {latitude: [34, 44], longitude: [-76, -64], grid: "1/12 degree, 11 levels from 0.5 m to 541 m"},
         against_glorys_issue_days_from_2021: variable ? {[variable]: glorys[variable]} : glorys,
         ...(!variable || variable === "bottom_temperature" ? {bottom_temperature_against_noaa: run.bottom_temperature_against_noaa} : {}),
+        ...(model === "original" && shelfOutlook(variable) ? {observation_outlook: shelfOutlook(variable)} : {}),
         interpretation: shelfInterpretation, sources: shelfSources, page: origin + "/world-model.html#shelf-emulator",
         methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md"};
     });
