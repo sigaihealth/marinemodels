@@ -197,5 +197,8 @@
     <image:image>
       <image:loc>https://ocean.sig.ai/assets/world-model.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/shelf-outlook-latest.png</image:loc>
+    </image:image>
   </url>
 </urlset>
