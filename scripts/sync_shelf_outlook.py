@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Bring the latest shelf outlook into the site and the MCP server.
+
+The hub issues it each week (marine-pipeline wm_outlook_weekly.sh -> cube/outlook_latest/latest.json and latest.png).
+Copy those two files here, then:
+
+  python3 scripts/sync_shelf_outlook.py <folder with latest.json [and latest.png]>
+
+writes world-model/shelf-emulator/latest_outlook.json (read by mcp/server.cjs, get_shelf_outlook), rewrites the block
+between the shelf-latest-outlook markers in site/world-model.html, and copies the maps to
+site/assets/shelf-outlook-latest.png (made smaller when Pillow is installed). Run it with --check to only validate.
+Publishing still goes through prepare_site_release.py and a deploy.
+"""
+import argparse
+import datetime as dt
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT_JSON = ROOT / "world-model" / "shelf-emulator" / "latest_outlook.json"
+PAGE = ROOT / "site" / "world-model.html"
+PNG = ROOT / "site" / "assets" / "shelf-outlook-latest.png"
+START, END = "<!-- shelf-latest-outlook:start", "<!-- shelf-latest-outlook:end -->"
+KEYS = ["issue", "issue_day", "start", "weather_held_from", "weather_age_days", "surface_shift_to_oisst_c",
+        "noaa_bottom_measurements_used", "region", "anomaly_reference", "units", "box_mean_anomalies", "note"]
+
+
+def check(o):
+    missing = [k for k in KEYS if k not in o]
+    if missing:
+        sys.exit(f"latest.json lacks {missing}")
+    rows = o["box_mean_anomalies"]
+    if [r["lead"] for r in rows] != [7, 14, 30, 45, 60, 90]:
+        sys.exit(f"unexpected leads {[r['lead'] for r in rows]}")
+    day = dt.date.fromisoformat(o["issue_day"])
+    for r in rows:
+        if dt.date.fromisoformat(r["day"]) != day + dt.timedelta(days=r["lead"]):
+            sys.exit(f"lead {r['lead']}: day {r['day']} does not match the issue day")
+        for k in ("surface_anom", "bottom_anom"):
+            if not (isinstance(r[k], (int, float)) and abs(r[k]) < 10):
+                sys.exit(f"lead {r['lead']}: {k} = {r[k]!r} is not a plausible anomaly")
+    if o["region"] != {"latitude": [34, 44], "longitude": [-76, -64]}:
+        sys.exit(f"unexpected region {o['region']}")
+
+
+def signed(x):
+    return ("+" if x >= 0 else "−") + f"{abs(x):.2f}"
+
+
+def long_date(d):
+    d = dt.date.fromisoformat(d)
+    return f"{d.day} {d:%B %Y}"
+
+
+def block(o, maps):
+    glo12 = o["issue"].endswith("-glo12")
+    start = ("Copernicus Marine’s GLO12 analysis (with its mean difference from GLORYS removed)" if glo12
+             else "the GLORYS reanalysis")
+    weather = (f"The weather is held from {long_date(o['weather_held_from'])}, the last day of ERA5 in our data"
+               + (f", {o['weather_age_days']} days before the issue day." if o["weather_age_days"] > 1 else "."))
+    rows = "".join(f"<tr><th scope=\"row\">{r['lead']} days</th><td>{html.escape(r['day'])}</td>"
+                   f"<td>{signed(r['surface_anom'])}</td><td>{signed(r['bottom_anom'])}</td></tr>"
+                   for r in o["box_mean_anomalies"])
+    links = '<p class="pioneer-result-links"><a href="assets/shelf-outlook-latest.png">See the maps</a></p>\n    ' if maps else ""
+    return (f"{START} (written by scripts/sync_shelf_outlook.py) -->\n"
+            f"    <h4 id=\"shelf-latest-outlook\">Latest outlook, issued {long_date(o['issue_day'])}</h4>\n"
+            f"    <p>The latest outlook uses that recipe. It starts from {start} and moves the surface to NOAA’s "
+            f"satellite analysis (OISST). {weather} Anomalies are means over the shelf box, against the 2006–2020 "
+            f"day-of-year climatology. A research outlook, not an operational forecast.</p>\n"
+            f"    <table><caption>Mean temperature anomaly over the shelf box (°C) · issued {html.escape(o['issue_day'])}"
+            f"</caption><thead><tr><th scope=\"col\">Lead</th><th scope=\"col\">Day</th><th scope=\"col\">Surface</th>"
+            f"<th scope=\"col\">Bottom</th></tr></thead><tbody>{rows}</tbody></table>\n"
+            f"    {links}{END}")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument("folder", type=Path)
+    cli.add_argument("--check", action="store_true", help="validate only")
+    args = cli.parse_args()
+    o = json.loads((args.folder / "latest.json").read_text())
+    check(o)
+    png = args.folder / "latest.png"
+    page = PAGE.read_text()
+    found = re.search(re.escape(START) + r".*?" + re.escape(END), page, re.S)
+    if not found:
+        sys.exit(f"{PAGE.name} has no shelf-latest-outlook markers")
+    maps = png.exists() or PNG.exists()
+    if args.check:
+        print(f"ok: {o['issue']}, maps {'yes' if maps else 'no'}")
+        return
+    OUT_JSON.write_text(json.dumps({k: o[k] for k in KEYS}, indent=1, ensure_ascii=False) + "\n")
+    if png.exists():
+        try:
+            from PIL import Image
+            im = Image.open(png).convert("RGB")
+            im = im.resize((im.width * 2 // 3, im.height * 2 // 3), Image.LANCZOS)
+            im.quantize(colors=128).save(PNG, optimize=True)
+        except ImportError:
+            shutil.copyfile(png, PNG)
+    PAGE.write_text(page[:found.start()] + block(o, maps) + page[found.end():])
+    print(f"synced {o['issue']}: {OUT_JSON.relative_to(ROOT)}, {PAGE.relative_to(ROOT)}"
+          + (f", {PNG.relative_to(ROOT)}" if png.exists() else ""))
+
+
+if __name__ == "__main__":
+    main()

@@ -61,7 +61,7 @@ async function call(name, args = {}) {
 
 test("MCP handshake, tool discovery, dataset directory and source links", async () => {
   const {tools} = await client.listTools();
-  assert.equal(tools.length, 11);
+  assert.equal(tools.length, 12);
   const {resources} = await client.listResources();
   const data = JSON.parse((await client.readResource({uri: resources[0].uri})).contents[0].text);
   assert.deepEqual(data, (await call("list_datasets")).datasets);
@@ -121,6 +121,16 @@ test("whale habitat results give survey scores and the corrected 2010 shift, and
     expected["ocean conditions and prey; bottom temperature as is"].expected_share);
   assert.ok(right[0].forecasts_1_14_days.some(r => r.source === "world model" && r.lead_days === 14));
   assert.ok(Object.values(right[0].outlooks_8_90_days).every(rows => rows.some(r => r.source === "damped persistence")));
+});
+
+test("shelf outlook returns the latest issue with box-mean anomalies by lead and the recipe's skill", async () => {
+  const o = await call("get_shelf_outlook", {});
+  assert.match(o.issue_day, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(o.box_mean_anomalies.map(r => r.lead), [7, 14, 30, 45, 60, 90]);
+  assert.ok(o.box_mean_anomalies.every(r => Math.abs(r.surface_anom) < 10 && Math.abs(r.bottom_anom) < 10));
+  assert.deepEqual(o.region, {latitude: [34, 44], longitude: [-76, -64]});
+  assert.ok(o.recipe_skill_against_observations.surface_temperature_against_oisst.rows.length > 0);
+  assert.ok(o.page.endsWith("#shelf-latest-outlook"));
 });
 
 test("shelf emulator skill reports errors by lead against GLORYS and, for bottom temperature, NOAA's measurements", async () => {

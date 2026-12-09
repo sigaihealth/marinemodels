@@ -7,6 +7,7 @@ const archive = require("../site/assets/glonet-midatlantic-2024.json");
 const {pioneer} = require("../world-model/evidence.json");
 const whales = require("../world-model/whale-habitat/results.json");
 const shelf = require("../world-model/shelf-emulator/skill.json");
+const shelfLatest = require("../world-model/shelf-emulator/latest_outlook.json");
 const whoi = require("../site/assets/whoi-coscinodiscus-reference.json");
 const pelgas = require("../site/assets/pelgas-chaetognatha.json");
 const {oc3m} = require("../site/assets/oc3m.mjs");
@@ -109,7 +110,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.8.3"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.8.4"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
@@ -229,6 +230,17 @@ function createServer(fetcher = fetch) {
         interpretation: shelfInterpretation, sources: shelfSources, page: origin + "/world-model.html#shelf-emulator",
         methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md"};
     });
+
+  tool("get_shelf_outlook", "Read the latest shelf temperature outlook", "Read SIG.AI's latest research outlook for the Northeast US shelf (34-44 N, 76-64 W): mean surface and bottom temperature anomalies over the shelf box at 7, 14, 30, 45, 60 and 90 days, against the 2006-2020 day-of-year climatology. It also says how the outlook was started, how old the weather it holds is, and the recipe's errors against observations. Research only, not an operational forecast.",
+    {}, () => ({title: "SIG.AI Northeast US shelf outlook", ...shelfLatest,
+      recipe_skill_against_observations: shelfOutlook(),
+      interpretation: "Box means hide large differences inside the box: see the maps on the page. The surface starts from " +
+        "NOAA's satellite analysis and the deeper ocean from Copernicus Marine's GLO12 analysis with its mean difference from " +
+        "GLORYS removed; the weather is held at its last available day. Beyond about two weeks the recipe is close to " +
+        "carrying today's anomaly forward, which it beats by 0.4-2.7% at the surface.",
+      sources: [...shelfSources, {name: "Copernicus Marine Service GLO12 global analysis and forecast (anfc)",
+        license: "Copernicus Marine Service information, used with attribution"}],
+      page: origin + "/world-model.html#shelf-latest-outlook", methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md"}));
 
   tool("estimate_chlorophyll", "Estimate chlorophyll from MODIS reflectance", "Calculate NASA's R2022 OC3M band-ratio estimate from three remote-sensing reflectances in inverse steradians.",
     {rrs443: z.number(), rrs488: z.number(), rrs547: z.number()}, ({rrs443, rrs488, rrs547}) => {

@@ -1,0 +1,60 @@
+{
+ "issue": "2026-12-06-glo12",
+ "issue_day": "2026-12-06",
+ "start": "GLO12 analysis (Copernicus Marine), mean difference from GLORYS removed",
+ "weather_held_from": "2026-11-21",
+ "weather_age_days": 15,
+ "surface_shift_to_oisst_c": 0.968,
+ "noaa_bottom_measurements_used": 0,
+ "region": {
+  "latitude": [
+   34,
+   44
+  ],
+  "longitude": [
+   -76,
+   -64
+  ]
+ },
+ "anomaly_reference": "day-of-year climatology 2006-2020: OISST at the surface, GLORYS at the bottom",
+ "units": "degrees C",
+ "box_mean_anomalies": [
+  {
+   "lead": 7,
+   "day": "2026-12-13",
+   "surface_anom": 1.122,
+   "bottom_anom": 0.127
+  },
+  {
+   "lead": 14,
+   "day": "2026-12-20",
+   "surface_anom": 0.989,
+   "bottom_anom": 0.116
+  },
+  {
+   "lead": 30,
+   "day": "2027-01-05",
+   "surface_anom": 0.825,
+   "bottom_anom": 0.028
+  },
+  {
+   "lead": 45,
+   "day": "2027-01-20",
+   "surface_anom": 0.63,
+   "bottom_anom": -0.016
+  },
+  {
+   "lead": 60,
+   "day": "2027-02-04",
+   "surface_anom": 0.507,
+   "bottom_anom": -0.016
+  },
+  {
+   "lead": 90,
+   "day": "2027-03-06",
+   "surface_anom": 0.385,
+   "bottom_anom": -0.027
+  }
+ ],
+ "note": "Research only. Box means over the Northeast US shelf box; scores against observations: obs_outlook_scores.csv."
+}
