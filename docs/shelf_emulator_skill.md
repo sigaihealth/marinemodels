@@ -198,6 +198,8 @@ The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 a
 - **Recent outlooks have no bottom correction.** NOAA's bottom measurements available here end in 2023, so recent outlooks start from uncorrected GLORYS at the bottom.
 - **Research only.** These are not operational forecasts.
 
+**The latest outlook.** Since 9 December the recipe is issued weekly from the latest day with both Copernicus Marine's GLO12 analysis and OISST. GLORYS ends weeks behind today, so the start below the surface is GLO12 with its mean difference from GLORYS removed, in the 9 of 47 channels where that offset helped on recent days. The weather is held from the last ERA5 day in our data. The latest issue is on [the world model page](https://ocean.sig.ai/world-model.html#shelf-latest-outlook) and in the MCP tool `get_shelf_outlook`; its file is [world-model/shelf-emulator/latest_outlook.json](../world-model/shelf-emulator/latest_outlook.json).
+
 ## Limitations
 
 - **GLORYS is the target.** The emulator learns GLORYS, so its real-world skill is bounded by GLORYS's own errors: about 1 °C at the surface against satellite and buoy observations, and 1.4 °C at single measured bottom points.

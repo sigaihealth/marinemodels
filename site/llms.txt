@@ -14,7 +14,7 @@ Classifier suggestions and forecasts on this site are provisional and meant for 
 
 ## Use the tools
 
-- [MCP server](https://ocean.sig.ai/api/mcp): a public Streamable HTTP Model Context Protocol server, registered as io.github.sigaihealth/ocean. Tools: search_sources, search_models, list_datasets, get_pioneer_observations, get_glonet_forecast, get_pioneer_storm_scores, get_whale_habitat_results, get_shelf_emulator_skill, estimate_chlorophyll, classify_plankton and classify_ifcb (SIG.AI's latest IFCB model). No account is needed.
+- [MCP server](https://ocean.sig.ai/api/mcp): a public Streamable HTTP Model Context Protocol server, registered as io.github.sigaihealth/ocean. Tools: search_sources, search_models, list_datasets, get_pioneer_observations, get_glonet_forecast, get_pioneer_storm_scores, get_whale_habitat_results, get_shelf_emulator_skill, get_shelf_outlook, estimate_chlorophyll, classify_plankton and classify_ifcb (SIG.AI's latest IFCB model). No account is needed.
 - [Agent access guide](https://ocean.sig.ai/collaborate.html#agent-access): how to connect a research agent.
 - [Plankton lab](https://ocean.sig.ai/plankton-lab.html): classify plankton images in the browser and compare classifiers.
 - [Ocean color](https://ocean.sig.ai/try-ocean-color.html): NASA's OC3M chlorophyll estimate from MODIS reflectance.
@@ -22,7 +22,7 @@ Classifier suggestions and forecasts on this site are provisional and meant for 
 
 ## Research
 
-- [World model](https://ocean.sig.ai/world-model.html): forecasting the water column at the Pioneer array, and the Northeast US shelf emulator's skill from 1 to 90 days against the GLORYS reanalysis and NOAA's measured bottom temperatures.
+- [World model](https://ocean.sig.ai/world-model.html): forecasting the water column at the Pioneer array, and the Northeast US shelf emulator's skill from 1 to 90 days against the GLORYS reanalysis and NOAA's measured bottom temperatures, and its latest research outlook.
 - [Field studies](https://ocean.sig.ai/field-studies.html): storm studies, underwater transect reviews, the whale habitat study and ocean stories for a general audience.
 - [Whale habitat study](https://ocean.sig.ai/whale-habitat.html): habitat models for right, humpback, fin, sei and minke whales trained on NOAA's 2006-2015 aerial surveys, a test of the right whale's 2010 shift against the reanalysis's bottom-temperature errors, and habitat forecasts and outlooks from the shelf emulator. Research results, not management advice.
 - [Ocean stories](https://ocean.sig.ai/ocean-stories.html): nine illustrated stories for a general audience from the Northeast US shelf: the right whale decline and where SIG.AI's habitat model points in April 2026, fish that follow their temperature and fish that stay put, lobster, booming and collapsed stocks, Atlantic salmon returns, the Synechococcus spring bloom against the world model's April temperature, Winter Storm Gianna at the Pioneer mooring, and the sea floor's long memory. Each separates what the data shows, what SIG.AI's models say and a labelled hypothesis with its next test, with credited public-domain and CC BY photos and labelled AI illustrations of the hypotheses. Research results, not management advice.

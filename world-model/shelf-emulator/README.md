@@ -12,3 +12,5 @@ Each entry in `runs[]` is one checkpoint: the original (`legacy-step256948`) and
 - `bottom_temperature_against_noaa`: errors against 16,199 bottom temperatures NOAA measured, by region and lead, and the trend of the yearly mean anomaly.
 
 Temperatures are in °C and mixed-layer depth in metres.
+
+`latest_outlook.json` is the latest outlook from that recipe, issued on the hub (marine-pipeline `wm_outlook_weekly.sh`) and copied in with `scripts/sync_shelf_outlook.py`, which also updates the table on the world model page. It holds the issue day, how the outlook was started, the day its weather is held from, and mean surface and bottom temperature anomalies over the shelf box at 7, 14, 30, 45, 60 and 90 days, against the 2006-2020 day-of-year climatology. The MCP server's `get_shelf_outlook` tool reads it. It is a research outlook, not an operational forecast.
