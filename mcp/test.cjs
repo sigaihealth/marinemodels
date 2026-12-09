@@ -135,6 +135,13 @@ test("shelf emulator skill reports errors by lead against GLORYS and, for bottom
   assert.equal(surface.run_id, "20261201T095128Z");
   assert.deepEqual(Object.keys(surface.against_glorys_issue_days_from_2021), ["surface_temperature"]);
   assert.equal(surface.bottom_temperature_against_noaa, undefined);
+  assert.equal(surface.observation_outlook, undefined);
+  const obs = await call("get_shelf_emulator_skill", {variable: "surface_temperature"});
+  const sRows = obs.observation_outlook.surface_temperature_against_oisst.rows;
+  assert.deepEqual(sRows.map(r => r.lead_days), [1, 3, 7, 14, 21, 30, 45, 60, 75, 90]);
+  assert.ok(sRows.every(r => r.rmse_from_2021.recipe <= r.rmse_from_2021.damped_oisst_persistence));
+  assert.equal(obs.observation_outlook.bottom_temperature_against_noaa, undefined);
+  assert.equal(bottom.observation_outlook.bottom_temperature_against_noaa.rows.length, 5);
 });
 
 test("OC3M covers valid reflectance, ties and the strict ratio boundary", async () => {
