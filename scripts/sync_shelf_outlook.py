@@ -8,7 +8,7 @@ Copy those two files here, then:
 
 writes world-model/shelf-emulator/latest_outlook.json (read by mcp/server.cjs, get_shelf_outlook), rewrites the block
 between the shelf-latest-outlook markers in site/world-model.html, and copies the maps (shown under the table) to
-site/assets/shelf-outlook-latest.png (made smaller when Pillow is installed). Run it with --check to only validate.
+site/assets/shelf-outlook-latest.png (made smaller when Pillow is installed). It then reruns sync_site_metadata.py (the sitemap lists the page's images). Run it with --check to only validate.
 Publishing still goes through prepare_site_release.py and a deploy.
 """
 import argparse
@@ -110,6 +110,8 @@ def main():
         except ImportError:
             shutil.copyfile(png, PNG)
     PAGE.write_text(page[:found.start()] + block(o, maps) + page[found.end():])
+    import subprocess  # the page's images feed the sitemap, which prepare_site_release.py checks
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_site_metadata.py")], check=True, stdout=subprocess.DEVNULL)
     print(f"synced {o['issue']}: {OUT_JSON.relative_to(ROOT)}, {PAGE.relative_to(ROOT)}"
           + (f", {PNG.relative_to(ROOT)}" if png.exists() else ""))
 
