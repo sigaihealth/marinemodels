@@ -7,7 +7,7 @@ Copy those two files here, then:
   python3 scripts/sync_shelf_outlook.py <folder with latest.json [and latest.png]>
 
 writes world-model/shelf-emulator/latest_outlook.json (read by mcp/server.cjs, get_shelf_outlook), rewrites the block
-between the shelf-latest-outlook markers in site/world-model.html, and copies the maps to
+between the shelf-latest-outlook markers in site/world-model.html, and copies the maps (shown under the table) to
 site/assets/shelf-outlook-latest.png (made smaller when Pillow is installed). Run it with --check to only validate.
 Publishing still goes through prepare_site_release.py and a deploy.
 """
@@ -65,7 +65,14 @@ def block(o, maps):
     rows = "".join(f"<tr><th scope=\"row\">{r['lead']} days</th><td>{html.escape(r['day'])}</td>"
                    f"<td>{signed(r['surface_anom'])}</td><td>{signed(r['bottom_anom'])}</td></tr>"
                    for r in o["box_mean_anomalies"])
-    links = '<p class="pioneer-result-links"><a href="assets/shelf-outlook-latest.png">See the maps</a></p>\n    ' if maps else ""
+    issued = long_date(o["issue_day"])
+    links = (f'<figure style="margin:1.2rem 0"><a href="assets/shelf-outlook-latest.png"><img src="assets/shelf-outlook-latest.png" '
+             f'width="1920" height="640" loading="lazy" style="display:block;width:100%;height:auto" alt="Maps of the shelf '
+             f'outlook issued {issued}: surface temperature anomaly in the top row and bottom temperature anomaly in the '
+             f'bottom row, at 7, 14, 30, 45, 60 and 90 days. Red is warmer and blue cooler than the 2006–2020 climatology."></a>'
+             f'<figcaption style="margin-top:.4rem;font-size:.86rem;line-height:1.45">Surface (top) and bottom (bottom) '
+             f'temperature anomaly at each lead, from −3 to +3 °C. Red is warmer than the 2006–2020 climatology and blue '
+             f'cooler; land is white. Select the maps to enlarge them.</figcaption></figure>\n    ') if maps else ""
     return (f"{START} (written by scripts/sync_shelf_outlook.py) -->\n"
             f"    <h4 id=\"shelf-latest-outlook\">Latest outlook, issued {long_date(o['issue_day'])}</h4>\n"
             f"    <p>The latest outlook uses that recipe. It starts from {start} and moves the surface to NOAA’s "
