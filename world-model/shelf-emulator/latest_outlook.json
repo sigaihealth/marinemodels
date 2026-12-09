@@ -1,19 +1,19 @@
 {
- "issue": "2026-12-06-glo12",
- "issue_day": "2026-12-06",
+ "issue": "2026-12-07-glo12",
+ "issue_day": "2026-12-07",
  "start": "GLO12 analysis (Copernicus Marine), mean difference from GLORYS removed",
- "weather_held_from": "2026-11-21",
- "weather_age_days": 15,
- "surface_shift_to_oisst_c": 0.968,
+ "weather_held_from": "2026-12-03",
+ "weather_age_days": 4,
+ "surface_shift_to_oisst_c": 0.999,
  "noaa_bottom_measurements_used": 0,
  "region": {
   "latitude": [
-   34,
-   44
+   34.0,
+   44.0
   ],
   "longitude": [
-   -76,
-   -64
+   -76.0,
+   -64.0
   ]
  },
  "anomaly_reference": "day-of-year climatology 2006-2020: OISST at the surface, GLORYS at the bottom",
@@ -21,39 +21,39 @@
  "box_mean_anomalies": [
   {
    "lead": 7,
-   "day": "2026-12-13",
-   "surface_anom": 1.122,
-   "bottom_anom": 0.127
+   "day": "2026-12-14",
+   "surface_anom": 1.224,
+   "bottom_anom": 0.123
   },
   {
    "lead": 14,
-   "day": "2026-12-20",
-   "surface_anom": 0.989,
-   "bottom_anom": 0.116
+   "day": "2026-12-21",
+   "surface_anom": 1.084,
+   "bottom_anom": 0.126
   },
   {
    "lead": 30,
-   "day": "2027-01-05",
-   "surface_anom": 0.825,
-   "bottom_anom": 0.028
+   "day": "2027-01-06",
+   "surface_anom": 0.88,
+   "bottom_anom": 0.025
   },
   {
    "lead": 45,
-   "day": "2027-01-20",
-   "surface_anom": 0.63,
-   "bottom_anom": -0.016
+   "day": "2027-01-21",
+   "surface_anom": 0.697,
+   "bottom_anom": -0.019
   },
   {
    "lead": 60,
-   "day": "2027-02-04",
-   "surface_anom": 0.507,
-   "bottom_anom": -0.016
+   "day": "2027-02-05",
+   "surface_anom": 0.516,
+   "bottom_anom": -0.019
   },
   {
    "lead": 90,
-   "day": "2027-03-06",
-   "surface_anom": 0.385,
-   "bottom_anom": -0.027
+   "day": "2027-03-07",
+   "surface_anom": 0.41,
+   "bottom_anom": -0.029
   }
  ],
  "note": "Research only. Box means over the Northeast US shelf box; scores against observations: obs_outlook_scores.csv."
