@@ -67,7 +67,7 @@ def record(sc):
     """The "How past outlooks did" part: errors by lead against OISST, or when the first check is due."""
     head = '    <h4 id="shelf-outlook-record">How past outlooks did</h4>\n'
     intro = ("Each weekly outlook is checked against NOAA’s satellite analysis (OISST) once its days arrive, at the "
-             "surface only: the bottom has no measurements in near real time.")
+             "surface only for now.")
     if not sc or not sc["by_lead"]:
         nxt = sc and sc.get("next_check")
         when = (f" None has reached a check day yet. The first check is the {nxt['lead']}-day lead of the outlook issued "

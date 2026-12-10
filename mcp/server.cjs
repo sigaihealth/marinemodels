@@ -47,16 +47,18 @@ const shelfSources = [
   {name: "Copernicus Marine Service GLORYS12 reanalysis", license: "Copernicus Marine Service information, used with attribution"},
   {name: "ERA5 (Copernicus Climate Change Service)", license: "Contains modified Copernicus Climate Change Service information"},
   {name: "NOAA NEFSC bottom-trawl survey and EcoMon (NCEI accession 0187513) bottom temperatures", license: "US Government data"},
+  {name: "eMOLT (Environmental Monitors on Lobster Traps and Large Trawlers, with NOAA NEFSC) near-real-time bottom temperatures, erddap.emolt.net eMOLT_RT", license: "Free to use and redistribute; not intended for legal use"},
   {name: "NOAA OISST v2.1 sea-surface temperature", license: "US Government data"}
 ];
-// The outlook recipe scored against observations (original model only): surface against OISST, bottom against NOAA EcoMon.
+// The outlook recipe scored against observations (original model only): surface against OISST, bottom against NOAA EcoMon and eMOLT.
 const shelfOutlook = variable => {
   const o = shelf.observation_outlook;
   if (variable === "mixed_layer_depth") return undefined;
-  const pick = {surface_temperature: "surface_temperature_against_oisst", bottom_temperature: "bottom_temperature_against_noaa"};
-  const {surface_temperature_against_oisst, bottom_temperature_against_noaa, ...rest} = o;
-  return {...rest, ...(variable ? {[pick[variable]]: o[pick[variable]]} :
-    {surface_temperature_against_oisst, bottom_temperature_against_noaa})};
+  const pick = {surface_temperature: ["surface_temperature_against_oisst"],
+    bottom_temperature: ["bottom_temperature_against_noaa", "bottom_temperature_against_emolt"]};
+  const {surface_temperature_against_oisst, bottom_temperature_against_noaa, bottom_temperature_against_emolt, ...rest} = o;
+  return {...rest, ...(variable ? Object.fromEntries(pick[variable].map(k => [k, o[k]])) :
+    {surface_temperature_against_oisst, bottom_temperature_against_noaa, bottom_temperature_against_emolt})};
 };
 const shelfModels = {original: "legacy-step256948", heat_flux: "20261201T095128Z"};
 const shelfVariables = ["surface_temperature", "bottom_temperature", "mixed_layer_depth"];
@@ -111,7 +113,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.8.5"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.8.6"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
