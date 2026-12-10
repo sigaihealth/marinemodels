@@ -1,0 +1,24 @@
+{
+ "scored_utc": "2026-12-09T23:59:40+00:00",
+ "oisst_through": "2026-12-07",
+ "next_check": {
+  "issue": "2026-12-06-glo12",
+  "lead": 7,
+  "day": "2026-12-13"
+ },
+ "issues_scored": 0,
+ "units": "degC",
+ "region": {
+  "latitude": [
+   34,
+   44
+  ],
+  "longitude": [
+   -76,
+   -64
+  ]
+ },
+ "method": "Surface temperature anomaly against NOAA OISST, over the shelf box's cells, against the OISST day-of-year climatology 2006-2020. Box error: the absolute difference of box means. RMSE: over the box's cells. Baselines: persistence (the issue day's observed anomaly kept) and climatology (zero anomaly). Bottom not scored: no bottom measurements in near real time.",
+ "by_lead": [],
+ "rows": []
+}
