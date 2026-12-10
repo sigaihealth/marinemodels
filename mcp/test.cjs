@@ -156,6 +156,10 @@ test("shelf emulator skill reports errors by lead against GLORYS and, for bottom
   assert.ok(sRows.every(r => r.rmse_from_2021.recipe <= r.rmse_from_2021.damped_oisst_persistence));
   assert.equal(obs.observation_outlook.bottom_temperature_against_noaa, undefined);
   assert.equal(bottom.observation_outlook.bottom_temperature_against_noaa.rows.length, 5);
+  const em = bottom.observation_outlook.bottom_temperature_against_emolt.rows;
+  assert.equal(em.length, 5);
+  assert.ok(em[0].rmse.recipe < em[0].rmse.damped_glorys_persistence);
+  assert.equal(obs.observation_outlook.bottom_temperature_against_emolt, undefined);
 });
 
 test("OC3M covers valid reflectance, ties and the strict ratio boundary", async () => {
