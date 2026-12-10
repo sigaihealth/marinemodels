@@ -135,6 +135,10 @@ test("shelf outlook returns the latest issue with box-mean anomalies by lead and
   assert.match(past.oisst_through, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(Array.isArray(past.by_lead) && past.issues_checked >= 0);
   assert.ok(past.by_lead.length > 0 || past.next_check === null || /^\d{4}-\d{2}-\d{2}$/.test(past.next_check.day));
+  const bottom = o.past_outlooks_against_emolt;
+  assert.ok(bottom, "past_outlooks_against_emolt");
+  assert.match(bottom.emolt_through, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(bottom.by_lead.every(r => r.n > 0 && r.forecast_mae >= 0 && r.climatology_mae >= 0));
 });
 
 test("shelf emulator skill reports errors by lead against GLORYS and, for bottom temperature, NOAA's measurements", async () => {

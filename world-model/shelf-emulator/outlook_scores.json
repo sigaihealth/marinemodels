@@ -1,5 +1,5 @@
 {
- "scored_utc": "2026-12-09T23:59:40+00:00",
+ "scored_utc": "2026-12-10T07:15:21+00:00",
  "oisst_through": "2026-12-07",
  "next_check": {
   "issue": "2026-12-06-glo12",
@@ -18,7 +18,41 @@
    -64
   ]
  },
- "method": "Surface temperature anomaly against NOAA OISST, over the shelf box's cells, against the OISST day-of-year climatology 2006-2020. Box error: the absolute difference of box means. RMSE: over the box's cells. Baselines: persistence (the issue day's observed anomaly kept) and climatology (zero anomaly). Bottom not scored: no bottom measurements in near real time.",
+ "method": "Surface temperature anomaly against NOAA OISST, over the shelf box's cells, against the OISST day-of-year climatology 2006-2020. Box error: the absolute difference of box means. RMSE: over the box's cells. Baselines: persistence (the issue day's observed anomaly kept) and climatology (zero anomaly). The bottom is scored against eMOLT's hauls: see bottom_against_emolt.",
  "by_lead": [],
- "rows": []
+ "rows": [],
+ "bottom_against_emolt": {
+  "emolt_through": "2026-12-10",
+  "window_days": 3,
+  "issues_scored": 1,
+  "method": "Bottom temperature anomaly against eMOLT (fishermen's sensors on lobster traps and trawls, with NOAA NEFSC and CFRF): every haul on the bottom after the issue day and within 3 days of a lead's day, one value per cell and day, after a depth check. Anomalies against the GLORYS day-of-year climatology 2006-2020. MAE and RMSE over those cell-days, pooled over issues; bias is forecast minus measured. Baselines: persistence (the start's corrected bottom anomaly kept) and climatology (zero anomaly). The hauls sit where the gear fishes, mostly near the coast in under 100 m, not across the box.",
+  "by_lead": [
+   {
+    "lead": 7,
+    "issues": 1,
+    "n": 1,
+    "forecast_mae": 0.14317206994628862,
+    "forecast_rmse": 0.14317206994628862,
+    "forecast_bias": -0.14317206994628862,
+    "persistence_mae": 0.5653097186889653,
+    "persistence_rmse": 0.5653097186889653,
+    "persistence_bias": 0.5653097186889653,
+    "climatology_mae": 1.0866382564697261,
+    "climatology_rmse": 1.0866382564697261,
+    "climatology_bias": -1.0866382564697261,
+    "persistence_n": 1
+   }
+  ],
+  "by_issue_lead": [
+   {
+    "issue": "2026-12-06-glo12",
+    "lead": 7,
+    "n": 1,
+    "observed": 1.0866382564697261,
+    "forecast_mae": 0.14317206994628862,
+    "persistence_mae": 0.5653097186889653,
+    "climatology_mae": 1.0866382564697261
+   }
+  ]
+ }
 }
