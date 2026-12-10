@@ -8,6 +8,7 @@ const {pioneer} = require("../world-model/evidence.json");
 const whales = require("../world-model/whale-habitat/results.json");
 const shelf = require("../world-model/shelf-emulator/skill.json");
 const shelfLatest = require("../world-model/shelf-emulator/latest_outlook.json");
+const shelfRecord = require("../world-model/shelf-emulator/outlook_scores.json");
 const whoi = require("../site/assets/whoi-coscinodiscus-reference.json");
 const pelgas = require("../site/assets/pelgas-chaetognatha.json");
 const {oc3m} = require("../site/assets/oc3m.mjs");
@@ -110,7 +111,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.8.4"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.8.5"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
@@ -231,9 +232,11 @@ function createServer(fetcher = fetch) {
         methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md"};
     });
 
-  tool("get_shelf_outlook", "Read the latest shelf temperature outlook", "Read SIG.AI's latest research outlook for the Northeast US shelf (34-44 N, 76-64 W): mean surface and bottom temperature anomalies over the shelf box at 7, 14, 30, 45, 60 and 90 days, against the 2006-2020 day-of-year climatology. It also says how the outlook was started, how old the weather it holds is, and the recipe's errors against observations. Research only, not an operational forecast.",
+  tool("get_shelf_outlook", "Read the latest shelf temperature outlook", "Read SIG.AI's latest research outlook for the Northeast US shelf (34-44 N, 76-64 W): mean surface and bottom temperature anomalies over the shelf box at 7, 14, 30, 45, 60 and 90 days, against the 2006-2020 day-of-year climatology. It also says how the outlook was started, how old the weather it holds is, the recipe's errors against observations, and how past weekly outlooks did against NOAA's satellite analysis once their days arrived. Research only, not an operational forecast.",
     {}, () => ({title: "SIG.AI Northeast US shelf outlook", ...shelfLatest,
       recipe_skill_against_observations: shelfOutlook(),
+      past_outlooks_against_oisst: {oisst_through: shelfRecord.oisst_through, issues_checked: shelfRecord.issues_scored,
+        next_check: shelfRecord.next_check, method: shelfRecord.method, by_lead: shelfRecord.by_lead, recent: shelfRecord.rows},
       interpretation: "Box means hide large differences inside the box: see the maps on the page. The surface starts from " +
         "NOAA's satellite analysis and the deeper ocean from Copernicus Marine's GLO12 analysis with its mean difference from " +
         "GLORYS removed; the weather is held at its last available day. Beyond about two weeks the recipe is close to " +

@@ -131,6 +131,10 @@ test("shelf outlook returns the latest issue with box-mean anomalies by lead and
   assert.deepEqual(o.region, {latitude: [34, 44], longitude: [-76, -64]});
   assert.ok(o.recipe_skill_against_observations.surface_temperature_against_oisst.rows.length > 0);
   assert.ok(o.page.endsWith("#shelf-latest-outlook"));
+  const past = o.past_outlooks_against_oisst;
+  assert.match(past.oisst_through, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(Array.isArray(past.by_lead) && past.issues_checked >= 0);
+  assert.ok(past.by_lead.length > 0 || past.next_check === null || /^\d{4}-\d{2}-\d{2}$/.test(past.next_check.day));
 });
 
 test("shelf emulator skill reports errors by lead against GLORYS and, for bottom temperature, NOAA's measurements", async () => {

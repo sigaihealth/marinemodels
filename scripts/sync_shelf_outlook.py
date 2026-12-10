@@ -4,11 +4,13 @@
 The hub issues it each week (marine-pipeline wm_outlook_weekly.sh -> cube/outlook_latest/latest.json and latest.png).
 Copy those two files here, then:
 
-  python3 scripts/sync_shelf_outlook.py <folder with latest.json [and latest.png]>
+  python3 scripts/sync_shelf_outlook.py <folder with latest.json [, latest.png, scores.json]>
 
 writes world-model/shelf-emulator/latest_outlook.json (read by mcp/server.cjs, get_shelf_outlook), rewrites the block
 between the shelf-latest-outlook markers in site/world-model.html, and copies the maps (shown under the table) to
-site/assets/shelf-outlook-latest.png (made smaller when Pillow is installed). It then reruns sync_site_metadata.py (the sitemap lists the page's images). Run it with --check to only validate.
+site/assets/shelf-outlook-latest.png (made smaller when Pillow is installed). scores.json (wm_outlook.py obs-score: how
+past outlooks did against OISST) goes to world-model/shelf-emulator/outlook_scores.json and the "How past outlooks
+did" part of the same block. It then reruns sync_site_metadata.py (the sitemap lists the page's images). Run it with --check to only validate.
 Publishing still goes through prepare_site_release.py and a deploy.
 """
 import argparse
@@ -24,6 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = ROOT / "world-model" / "shelf-emulator" / "latest_outlook.json"
 PAGE = ROOT / "site" / "world-model.html"
 PNG = ROOT / "site" / "assets" / "shelf-outlook-latest.png"
+SCORES_JSON = ROOT / "world-model" / "shelf-emulator" / "outlook_scores.json"
+SCORE_KEYS = ["scored_utc", "oisst_through", "next_check", "issues_scored", "units", "region", "method", "by_lead", "rows"]
 START, END = "<!-- shelf-latest-outlook:start", "<!-- shelf-latest-outlook:end -->"
 KEYS = ["issue", "issue_day", "start", "weather_held_from", "weather_age_days", "surface_shift_to_oisst_c",
         "noaa_bottom_measurements_used", "region", "anomaly_reference", "units", "box_mean_anomalies", "note"]
@@ -47,6 +51,44 @@ def check(o):
         sys.exit(f"unexpected region {o['region']}")
 
 
+def check_scores(sc):
+    missing = [k for k in SCORE_KEYS if k not in sc]
+    if missing:
+        sys.exit(f"scores.json lacks {missing}")
+    if sc["region"] != {"latitude": [34, 44], "longitude": [-76, -64]}:
+        sys.exit(f"scores.json: unexpected region {sc['region']}")
+    for r in sc["by_lead"]:
+        for k in ("forecast_box_error", "persistence_box_error", "forecast_rmse", "persistence_rmse", "climatology_rmse"):
+            if not (isinstance(r[k], (int, float)) and 0 <= r[k] < 10):
+                sys.exit(f"scores.json lead {r.get('lead')}: {k} = {r[k]!r} is not a plausible error")
+
+
+def record(sc):
+    """The "How past outlooks did" part: errors by lead against OISST, or when the first check is due."""
+    head = '    <h4 id="shelf-outlook-record">How past outlooks did</h4>\n'
+    intro = ("Each weekly outlook is checked against NOAA’s satellite analysis (OISST) once its days arrive, at the "
+             "surface only: the bottom has no measurements in near real time.")
+    if not sc or not sc["by_lead"]:
+        nxt = sc and sc.get("next_check")
+        when = (f" None has reached a check day yet. The first check is the {nxt['lead']}-day lead of the outlook issued "
+                f"{long_date(nxt['issue'][:10])}, for {long_date(nxt['day'])}; NOAA’s analysis runs through "
+                f"{long_date(sc['oisst_through'])}." if nxt else " None has reached a check day yet.")
+        return head + f"    <p>{intro}{when}</p>\n"
+    rows = "".join(f"<tr><th scope=\"row\">{r['lead']} days</th><td>{r['issues']}</td>"
+                   f"<td>{r['forecast_box_error']:.2f}</td><td>{r['persistence_box_error']:.2f}</td>"
+                   f"<td>{r['forecast_rmse']:.2f}</td><td>{r['persistence_rmse']:.2f}</td>"
+                   f"<td>{r['climatology_rmse']:.2f}</td></tr>" for r in sc["by_lead"])
+    return (head + f"    <p>{intro} Two simple forecasts set the bar: persistence keeps the anomaly of the issue day, "
+            f"and climatology forecasts no anomaly. Lower is better. {sc['issues_scored']} outlook"
+            f"{'s' if sc['issues_scored'] != 1 else ''} checked so far, with NOAA’s analysis through "
+            f"{long_date(sc['oisst_through'])}.</p>\n"
+            f"    <table><caption>Surface temperature error (°C): of the box mean, and across the box’s cells (RMSE)"
+            f"</caption><thead><tr><th scope=\"col\">Lead</th><th scope=\"col\">Outlooks checked</th>"
+            f"<th scope=\"col\">Outlook, box mean</th><th scope=\"col\">Persistence, box mean</th>"
+            f"<th scope=\"col\">Outlook, across the box</th><th scope=\"col\">Persistence, across the box</th>"
+            f"<th scope=\"col\">Climatology, across the box</th></tr></thead><tbody>{rows}</tbody></table>\n")
+
+
 def signed(x):
     return ("+" if x >= 0 else "−") + f"{abs(x):.2f}"
 
@@ -56,7 +98,7 @@ def long_date(d):
     return f"{d.day} {d:%B %Y}"
 
 
-def block(o, maps):
+def block(o, maps, sc=None):
     glo12 = o["issue"].endswith("-glo12")
     start = ("Copernicus Marine’s GLO12 analysis (with its mean difference from GLORYS removed)" if glo12
              else "the GLORYS reanalysis")
@@ -72,7 +114,7 @@ def block(o, maps):
              f'bottom row, at 7, 14, 30, 45, 60 and 90 days. Red is warmer and blue cooler than the 2006–2020 climatology."></a>'
              f'<figcaption style="margin-top:.4rem;font-size:.86rem;line-height:1.45">Surface (top) and bottom (bottom) '
              f'temperature anomaly at each lead, from −3 to +3 °C. Red is warmer than the 2006–2020 climatology and blue '
-             f'cooler; land is white. Select the maps to enlarge them.</figcaption></figure>\n    ') if maps else ""
+             f'cooler; land is white. Select the maps to enlarge them.</figcaption></figure>\n') if maps else ""
     return (f"{START} (written by scripts/sync_shelf_outlook.py) -->\n"
             f"    <h4 id=\"shelf-latest-outlook\">Latest outlook, issued {long_date(o['issue_day'])}</h4>\n"
             f"    <p>The latest outlook uses that recipe. It starts from {start} and moves the surface to NOAA’s "
@@ -81,7 +123,7 @@ def block(o, maps):
             f"    <table><caption>Mean temperature anomaly over the shelf box (°C) · issued {html.escape(o['issue_day'])}"
             f"</caption><thead><tr><th scope=\"col\">Lead</th><th scope=\"col\">Day</th><th scope=\"col\">Surface</th>"
             f"<th scope=\"col\">Bottom</th></tr></thead><tbody>{rows}</tbody></table>\n"
-            f"    {links}{END}")
+            + (f"    {links}" if links else "") + f"{record(sc)}    {END}")
 
 
 def main():
@@ -97,9 +139,16 @@ def main():
     if not found:
         sys.exit(f"{PAGE.name} has no shelf-latest-outlook markers")
     maps = png.exists() or PNG.exists()
+    sfile = args.folder / "scores.json"
+    sc = json.loads(sfile.read_text()) if sfile.exists() else (
+        json.loads(SCORES_JSON.read_text()) if SCORES_JSON.exists() else None)
+    if sc:
+        check_scores(sc)
     if args.check:
-        print(f"ok: {o['issue']}, maps {'yes' if maps else 'no'}")
+        print(f"ok: {o['issue']}, maps {'yes' if maps else 'no'}, scores {sc['issues_scored'] if sc else 'none'}")
         return
+    if sfile.exists():
+        SCORES_JSON.write_text(json.dumps({k: sc[k] for k in SCORE_KEYS}, indent=1, ensure_ascii=False) + "\n")
     OUT_JSON.write_text(json.dumps({k: o[k] for k in KEYS}, indent=1, ensure_ascii=False) + "\n")
     if png.exists():
         try:
@@ -109,11 +158,12 @@ def main():
             im.quantize(colors=128).save(PNG, optimize=True)
         except ImportError:
             shutil.copyfile(png, PNG)
-    PAGE.write_text(page[:found.start()] + block(o, maps) + page[found.end():])
+    PAGE.write_text(page[:found.start()] + block(o, maps, sc) + page[found.end():])
     import subprocess  # the page's images feed the sitemap, which prepare_site_release.py checks
     subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_site_metadata.py")], check=True, stdout=subprocess.DEVNULL)
     print(f"synced {o['issue']}: {OUT_JSON.relative_to(ROOT)}, {PAGE.relative_to(ROOT)}"
-          + (f", {PNG.relative_to(ROOT)}" if png.exists() else ""))
+          + (f", {PNG.relative_to(ROOT)}" if png.exists() else "")
+          + (f", {SCORES_JSON.relative_to(ROOT)}" if sfile.exists() else ""))
 
 
 if __name__ == "__main__":
