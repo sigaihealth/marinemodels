@@ -151,10 +151,10 @@ GLORYS warms the Gulf of Maine bottom about a third faster than measured, and th
 
 ## Outlooks scored against observations
 
-*Added 9 December 2026; bottom correction with eMOLT added 10 December 2026.* GLORYS is about 1 °C from satellite sea-surface temperature and 1.4 °C from NOAA's measured bottom temperatures, so skill against GLORYS says little about skill against the ocean. These outlooks are scored against what was measured.
+*Added 9 December 2026; bottom correction with eMOLT and research gliders added 10 December 2026.* GLORYS is about 1 °C from satellite sea-surface temperature and 1.4 °C from NOAA's measured bottom temperatures, so skill against GLORYS says little about skill against the ocean. These outlooks are scored against what was measured.
 
 **The recipe.**
-- **Start:** the emulator starts from GLORYS corrected towards the observations of the issue day. At the surface it is moved to NOAA's OISST satellite analysis through the mixed layer. At the bottom it is moved towards measured bottom temperatures from the previous 90 days, by optimal interpolation (30 km, 30 days): NOAA's surveys and, since 10 December 2026, eMOLT's sensors on lobster and trawl gear (one value per cell and day, leaving out hauls whose sensor depth does not match the cell's bottom depth). A start from the GLO12 analysis is compared with GLO12 on the days it covers.
+- **Start:** the emulator starts from GLORYS corrected towards the observations of the issue day. At the surface it is moved to NOAA's OISST satellite analysis through the mixed layer. At the bottom it is moved towards measured bottom temperatures from the previous 90 days, by optimal interpolation (30 km, 30 days): NOAA's surveys and, since 10 December 2026, eMOLT's sensors on lobster and trawl gear and research gliders' dives that reach the seabed (each dive's deepest point within 5 m + 10% of the seabed; one value per source, cell and day, leaving out measurements whose depth does not match the cell's bottom depth). A start from the GLO12 analysis is compared with GLO12 on the days it covers.
 - **Run:** it then runs 90 days with the issue day's weather held.
 - **Surface temperature:** OISST climatology + c + a × (emulator − OISST climatology) + k × (OISST anomaly on the issue day). a, c and k are fitted by issue month (pooled with the months either side) and lead, then smoothed over 7 leads.
 - **Bottom temperature:** to 7 days, climatology + c + k × (emulator − climatology). From 8 days, climatology + c + k × (the corrected anomaly on the issue day: the start's anomaly plus the correction). These are fitted by lead bin. The switch moved from 14 to 7 days on 10 December 2026: at eMOLT's sensors, days 8–14 scored 1.64 °C from the corrected anomaly against 1.73 °C from the emulator, with NOAA's survey stations level (1.88 against 1.87). That choice was made on the 2021-on scores; the 2023-on scores agree (1.65 against 1.74, and 1.97 against 1.98).
@@ -180,33 +180,44 @@ Everything is fitted on 2006–2020 and scored on issue days every 7 days from 2
 
 | Lead (days) | Forecasts | Climatology | Damped GLORYS persistence | Damped corrected persistence | Damped emulator, corrected start | Recipe |
 |---|---:|---:|---:|---:|---:|---:|
-| 1-7 | 1,199 | 2.11 | 1.93 | 1.81 | 1.81 | 1.81 |
-| 8-14 | 1,199 | 2.11 | 1.98 | 1.88 | 1.87 | 1.88 |
-| 15-30 | 2,776 | 2.10 | 2.00 | 1.92 | 1.98 | 1.92 |
-| 31-60 | 5,115 | 2.12 | 2.05 | 1.99 | 2.08 | 1.99 |
-| 61-90 | 5,123 | 2.11 | 2.05 | 2.01 | 2.11 | 2.01 |
+| 1-7 | 1,199 | 2.08 | 1.92 | 1.79 | 1.79 | 1.79 |
+| 8-14 | 1,199 | 2.08 | 1.96 | 1.85 | 1.84 | 1.85 |
+| 15-30 | 2,776 | 2.07 | 1.98 | 1.91 | 1.97 | 1.91 |
+| 31-60 | 5,115 | 2.09 | 2.03 | 1.97 | 2.06 | 1.97 |
+| 61-90 | 5,123 | 2.08 | 2.02 | 2.00 | 2.07 | 2.00 |
 
 **Bottom temperature against eMOLT's sensors, 2021 on** (one value per cell and day; hauls whose sensor depth does not match the cell's left out):
 
 | Lead (days) | Forecasts | Climatology | Damped GLORYS persistence | Damped corrected persistence | Damped emulator, corrected start | Recipe |
 |---|---:|---:|---:|---:|---:|---:|
-| 1-7 | 15,015 | 2.16 | 1.96 | 1.44 | 1.43 | 1.43 |
-| 8-14 | 15,015 | 2.16 | 2.01 | 1.64 | 1.73 | 1.64 |
-| 15-30 | 34,485 | 2.17 | 2.05 | 1.77 | 1.98 | 1.77 |
-| 31-60 | 64,309 | 2.16 | 2.10 | 1.97 | 2.14 | 1.97 |
+| 1-7 | 15,015 | 2.16 | 1.95 | 1.40 | 1.40 | 1.40 |
+| 8-14 | 15,015 | 2.16 | 2.00 | 1.63 | 1.71 | 1.63 |
+| 15-30 | 34,485 | 2.17 | 2.05 | 1.76 | 1.97 | 1.76 |
+| 31-60 | 64,309 | 2.16 | 2.10 | 1.97 | 2.13 | 1.97 |
 | 61-90 | 64,162 | 2.16 | 2.13 | 2.09 | 2.16 | 2.09 |
+
+**Bottom temperature along research gliders' tracks, 2021 on** (each dive's deepest point within 5 m + 10% of the seabed; one value per cell and day):
+
+| Lead (days) | Forecasts | Climatology | Damped GLORYS persistence | Damped corrected persistence | Damped emulator, corrected start | Recipe |
+|---|---:|---:|---:|---:|---:|---:|
+| 1-7 | 19,495 | 1.94 | 1.65 | 1.33 | 1.33 | 1.33 |
+| 8-14 | 19,495 | 1.94 | 1.76 | 1.58 | 1.65 | 1.58 |
+| 15-30 | 44,544 | 1.95 | 1.82 | 1.71 | 1.84 | 1.71 |
+| 31-60 | 83,528 | 1.94 | 1.89 | 1.87 | 1.95 | 1.87 |
+| 61-90 | 83,654 | 1.94 | 1.92 | 1.93 | 1.95 | 1.93 |
 
 **What this shows:**
 - **On its own, the emulator never beats carrying the satellite anomaly forward at the surface.** It adds a little alongside it, most at one to three weeks.
-- **Correcting the start towards the observations helps the bottom at every lead.** It lowers the error by 0.04–0.12 °C against persistence of GLORYS's anomaly at NOAA's stations, and by 0.04–0.53 °C at eMOLT's sensors, most in the first week.
+- **Correcting the start towards the observations helps the bottom at every lead.** It lowers the error against persistence of GLORYS's anomaly by 0.02–0.13 °C at NOAA's stations, 0.04–0.55 °C at eMOLT's sensors and up to 0.32 °C along glider tracks, most in the first week.
+- **Gliders help where they fly.** Adding them lowered the recipe's error at NOAA's stations at every lead (1.81 to 1.79 °C at 1–7 days, 2.01 to 2.00 °C at 61–90 days) and at eMOLT's sensors to 30 days (1.43 to 1.40 °C in the first week); beyond 30 days at eMOLT's sensors it changed by 0.01 °C or less. In a hindcast that scored the corrected start alone, they cut the error along glider tracks by 7–20% to 30 days, and nothing where eMOLT's gear already measures.
 - **Running the emulator from the corrected bottom gains nothing over adding the correction to its forecast afterwards.** The two score the same, so the start correction matters only at the surface.
 
-The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 and k = 0.26 at 30 days, and a = 0.05 and k = 0.15 at 90 days. At the bottom, k is 0.69 for the emulator at 1–7 days, 0.48 for the corrected anomaly at 8–14 days and 0.29 at 61–90 days. The recipe was refitted with eMOLT on 10 December 2026; the surface changed only in the third decimal. It was refitted again the same day with the bottom switch at 7 days, which changed only the 8–14-day bottom band.
+The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 and k = 0.26 at 30 days, and a = 0.05 and k = 0.15 at 90 days. At the bottom, k is 0.73 for the emulator at 1–7 days, 0.49 for the corrected anomaly at 8–14 days and 0.26 at 61–90 days, with offsets c of +0.07 to +0.12 °C (+0.03 to +0.04 °C before gliders: GLORYS runs colder than the gliders measure on the outer shelf). The recipe was refitted with eMOLT on 10 December 2026; the surface changed only in the third decimal. It was refitted again the same day with the bottom switch at 7 days, which changed only the 8–14-day bottom band, and again with gliders.
 
 **Caveats.**
 - **The 2021-on scores are not fully independent.** The recipe was chosen after looking at them, so the 2023-on surface scores are the cleaner test.
-- **The bottom correction follows the fishing gear.** NOAA's bottom measurements available here end in 2023, so recent outlooks are corrected only where eMOLT's sensors are: the Gulf of Maine, Georges Bank, Southern New England and part of the Mid-Atlantic Bight, mostly inshore and mid-shelf. Elsewhere the bottom start is uncorrected.
-- **Scores at eMOLT's sensors favour places with gear.** The same gear is measured again on later days, so part of the gain there is local. In a hindcast it held 10–50 km and more than 50 km from any measurement used.
+- **The bottom correction follows the fishing gear and the gliders.** NOAA's bottom measurements available here end in 2023, so recent outlooks are corrected only where eMOLT's sensors are (the Gulf of Maine, Georges Bank, Southern New England and part of the Mid-Atlantic Bight, mostly inshore and mid-shelf) and along recent glider tracks (mostly the New Jersey and New York shelf, Southern New England and off Cape Hatteras). Elsewhere the bottom start is uncorrected.
+- **Scores at eMOLT's sensors and along glider tracks favour places that are measured.** The same gear is measured again on later days and gliders repeat their lines, so part of the gain there is local. In a hindcast it held 10–50 km and more than 50 km from any measurement used.
 - **Research only.** These are not operational forecasts.
 
 **The latest outlook.** Since 9 December the recipe is issued weekly from the latest day with both Copernicus Marine's GLO12 analysis and OISST. GLORYS ends weeks behind today, so the start below the surface is GLO12 with its mean difference from GLORYS removed, in the 9 of 47 channels where that offset helped on recent days. The weather is held from the last ERA5 day in our data, which the weekly job also brings up to date (about 4 days before the issue day). The latest issue is on [the world model page](https://ocean.sig.ai/world-model.html#shelf-latest-outlook) and in the MCP tool `get_shelf_outlook`; its file is [world-model/shelf-emulator/latest_outlook.json](../world-model/shelf-emulator/latest_outlook.json). Since 10 December each weekly outlook is also checked once its days arrive, next to persistence and climatology: against OISST at the surface, and at the bottom against eMOLT's hauls after the issue day within 3 days of each lead's day (they fish mostly near the coast in under 100 m, so this covers only part of the box) ([outlook_scores.json](../world-model/shelf-emulator/outlook_scores.json), shown on the page under "How past outlooks did").
@@ -224,4 +235,5 @@ The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 a
 - Copernicus Marine Service GLORYS12 reanalysis: this study uses E.U. Copernicus Marine Service information. ERA5: contains modified Copernicus Climate Change Service information.
 - NOAA NEFSC bottom-trawl survey and NOAA EcoMon (NCEI accession 0187513) bottom temperatures. US Government data.
 - eMOLT (Environmental Monitors on Lobster Traps and Large Trawlers), with NOAA NEFSC: near-real-time bottom temperatures from fishing gear (erddap.emolt.net, dataset eMOLT_RT). Free to use and redistribute; not intended for legal use.
+- Research gliders from the U.S. IOOS National Glider Data Assembly Center (gliders.ioos.us), operated by Rutgers University, the Ocean Observatories Initiative (NSF), Woods Hole Oceanographic Institution, Stony Brook University, the University of Delaware, the University of Maine, the Virginia Institute of Marine Science and others. Open licences that vary by deployment: most may be redistributed and used without restriction; others are CC BY 4.0, under OOI's open data policy, or approved for public release by the U.S. Navy. Each deployment's licence is kept with the data.
 - SIG.AI's models, code and results: free for academic use with citation and credit to SIG.AI ([license](../LICENSE), [how to cite](../CITATION.cff)); for commercial use, email ocean@sig.ai.

@@ -2275,7 +2275,7 @@
  "observation_outlook": {
   "added": "2026-12-09",
   "run_id": "legacy-step256948",
-  "summary": "Outlook recipe scored against observations rather than GLORYS. The emulator is started from GLORYS (or the GLO12 analysis) corrected towards observations (surface: NOAA OISST through the mixed layer; bottom: measured bottom temperatures of the previous 90 days by optimal interpolation, 30 km, 30 days: NOAA surveys and, since 10 December 2026, eMOLT sensors on fishing gear). Surface: damped emulator anomaly plus damped OISST persistence, 0.5-2.6% better than damped OISST persistence alone. Bottom: damped emulator to 7 days, then damped persistence of the corrected issue-day anomaly.",
+  "summary": "Outlook recipe scored against observations rather than GLORYS. The emulator is started from GLORYS (or the GLO12 analysis) corrected towards observations (surface: NOAA OISST through the mixed layer; bottom: measured bottom temperatures of the previous 90 days by optimal interpolation, 30 km, 30 days: NOAA surveys and, since 10 December 2026, eMOLT sensors on fishing gear and research gliders' dives that reach the seabed). Surface: damped emulator anomaly plus damped OISST persistence, 0.5-2.6% better than damped OISST persistence alone. Bottom: damped emulator to 7 days, then damped persistence of the corrected issue-day anomaly.",
   "recipe": {
    "surface_temperature": "OISST climatology + c + a x (emulator - OISST climatology) + k x (OISST anomaly on the issue day); a, c, k by issue month (pooled with neighbours) and lead, smoothed over 7 leads",
    "bottom_temperature": "to 7 days: climatology + c + k x (emulator - climatology); from 8 days: climatology + c + k x (the start's anomaly on the issue day + the correction); by lead bin (to 14 and from 15 days until 2026-12-10)",
@@ -2283,8 +2283,8 @@
    "issue_days": 1087,
    "every_days": 7,
    "weather": "issue day's weather held",
-   "bottom_measurements": "NOAA NEFSC trawl survey and EcoMon; eMOLT near-real-time hauls (one value per cell and day, sensor depth within 20 m + 30% of the cell's bottom depth); a GLO12 start is compared with GLO12 on the days it covers",
-   "refit": "2026-12-10, with eMOLT; again 2026-12-10 with the bottom switch at 7 days (only the 8-14-day bottom band changed)"
+   "bottom_measurements": "NOAA NEFSC trawl survey and EcoMon; eMOLT near-real-time hauls (sensor depth within 20 m + 30% of the cell's bottom depth); research gliders' dives from the IOOS Glider DAC (deepest point within 5 m + 10% of the ETOPO seabed, seabed 400 m or shallower, same depth match); one value per source, cell and day; a GLO12 start is compared with GLO12 on the days it covers",
+   "refit": "2026-12-10, with eMOLT; again 2026-12-10 with the bottom switch at 7 days (only the 8-14-day bottom band changed); again 2026-12-10 with gliders"
   },
   "surface_temperature_against_oisst": {
    "units": "degC",
@@ -2450,55 +2450,55 @@
      "lead_days": "1-7",
      "n": 1199,
      "rmse": {
-      "climatology": 2.11,
-      "damped_glorys_persistence": 1.93,
-      "damped_corrected_persistence": 1.81,
-      "damped_emulator_corrected_start": 1.81,
-      "recipe": 1.81
+      "climatology": 2.08,
+      "damped_glorys_persistence": 1.92,
+      "damped_corrected_persistence": 1.79,
+      "damped_emulator_corrected_start": 1.79,
+      "recipe": 1.79
      }
     },
     {
      "lead_days": "8-14",
      "n": 1199,
      "rmse": {
-      "climatology": 2.11,
-      "damped_glorys_persistence": 1.98,
-      "damped_corrected_persistence": 1.88,
-      "damped_emulator_corrected_start": 1.87,
-      "recipe": 1.88
+      "climatology": 2.08,
+      "damped_glorys_persistence": 1.96,
+      "damped_corrected_persistence": 1.85,
+      "damped_emulator_corrected_start": 1.84,
+      "recipe": 1.85
      }
     },
     {
      "lead_days": "15-30",
      "n": 2776,
      "rmse": {
-      "climatology": 2.1,
-      "damped_glorys_persistence": 2.0,
-      "damped_corrected_persistence": 1.92,
-      "damped_emulator_corrected_start": 1.98,
-      "recipe": 1.92
+      "climatology": 2.07,
+      "damped_glorys_persistence": 1.98,
+      "damped_corrected_persistence": 1.91,
+      "damped_emulator_corrected_start": 1.97,
+      "recipe": 1.91
      }
     },
     {
      "lead_days": "31-60",
      "n": 5115,
      "rmse": {
-      "climatology": 2.12,
-      "damped_glorys_persistence": 2.05,
-      "damped_corrected_persistence": 1.99,
-      "damped_emulator_corrected_start": 2.08,
-      "recipe": 1.99
+      "climatology": 2.09,
+      "damped_glorys_persistence": 2.03,
+      "damped_corrected_persistence": 1.97,
+      "damped_emulator_corrected_start": 2.06,
+      "recipe": 1.97
      }
     },
     {
      "lead_days": "61-90",
      "n": 5123,
      "rmse": {
-      "climatology": 2.11,
-      "damped_glorys_persistence": 2.05,
-      "damped_corrected_persistence": 2.01,
-      "damped_emulator_corrected_start": 2.11,
-      "recipe": 2.01
+      "climatology": 2.08,
+      "damped_glorys_persistence": 2.02,
+      "damped_corrected_persistence": 2.0,
+      "damped_emulator_corrected_start": 2.07,
+      "recipe": 2.0
      }
     }
    ]
@@ -2513,10 +2513,10 @@
      "n": 15015,
      "rmse": {
       "climatology": 2.16,
-      "damped_glorys_persistence": 1.96,
-      "damped_corrected_persistence": 1.44,
-      "damped_emulator_corrected_start": 1.43,
-      "recipe": 1.43
+      "damped_glorys_persistence": 1.95,
+      "damped_corrected_persistence": 1.4,
+      "damped_emulator_corrected_start": 1.4,
+      "recipe": 1.4
      }
     },
     {
@@ -2524,10 +2524,10 @@
      "n": 15015,
      "rmse": {
       "climatology": 2.16,
-      "damped_glorys_persistence": 2.01,
-      "damped_corrected_persistence": 1.64,
-      "damped_emulator_corrected_start": 1.73,
-      "recipe": 1.64
+      "damped_glorys_persistence": 2.0,
+      "damped_corrected_persistence": 1.63,
+      "damped_emulator_corrected_start": 1.71,
+      "recipe": 1.63
      }
     },
     {
@@ -2536,9 +2536,9 @@
      "rmse": {
       "climatology": 2.17,
       "damped_glorys_persistence": 2.05,
-      "damped_corrected_persistence": 1.77,
-      "damped_emulator_corrected_start": 1.98,
-      "recipe": 1.77
+      "damped_corrected_persistence": 1.76,
+      "damped_emulator_corrected_start": 1.97,
+      "recipe": 1.76
      }
     },
     {
@@ -2548,7 +2548,7 @@
       "climatology": 2.16,
       "damped_glorys_persistence": 2.1,
       "damped_corrected_persistence": 1.97,
-      "damped_emulator_corrected_start": 2.14,
+      "damped_emulator_corrected_start": 2.13,
       "recipe": 1.97
      }
     },
@@ -2565,10 +2565,71 @@
     }
    ]
   },
+  "bottom_temperature_against_gliders": {
+   "units": "degC",
+   "metric": "RMSE of the anomaly at research gliders' bottom dives (one value per cell and day), 2021 on",
+   "rows": [
+    {
+     "lead_days": "1-7",
+     "n": 19495,
+     "rmse": {
+      "climatology": 1.94,
+      "damped_glorys_persistence": 1.65,
+      "damped_corrected_persistence": 1.33,
+      "damped_emulator_corrected_start": 1.33,
+      "recipe": 1.33
+     }
+    },
+    {
+     "lead_days": "8-14",
+     "n": 19495,
+     "rmse": {
+      "climatology": 1.94,
+      "damped_glorys_persistence": 1.76,
+      "damped_corrected_persistence": 1.58,
+      "damped_emulator_corrected_start": 1.65,
+      "recipe": 1.58
+     }
+    },
+    {
+     "lead_days": "15-30",
+     "n": 44544,
+     "rmse": {
+      "climatology": 1.95,
+      "damped_glorys_persistence": 1.82,
+      "damped_corrected_persistence": 1.71,
+      "damped_emulator_corrected_start": 1.84,
+      "recipe": 1.71
+     }
+    },
+    {
+     "lead_days": "31-60",
+     "n": 83528,
+     "rmse": {
+      "climatology": 1.94,
+      "damped_glorys_persistence": 1.89,
+      "damped_corrected_persistence": 1.87,
+      "damped_emulator_corrected_start": 1.95,
+      "recipe": 1.87
+     }
+    },
+    {
+     "lead_days": "61-90",
+     "n": 83654,
+     "rmse": {
+      "climatology": 1.94,
+      "damped_glorys_persistence": 1.92,
+      "damped_corrected_persistence": 1.93,
+      "damped_emulator_corrected_start": 1.95,
+      "recipe": 1.93
+     }
+    }
+   ]
+  },
   "caveats": [
    "The recipe was chosen after looking at scores from 2021 on; the 2023-on surface scores are the cleaner test.",
-   "NOAA's bottom measurements in the cube end in 2023, so recent bottom outlooks are corrected only near eMOLT sensors (Gulf of Maine, Georges Bank, Southern New England, part of the Mid-Atlantic Bight); elsewhere the bottom start is uncorrected.",
-   "Scores at eMOLT sensors come back to the same gear on later days, so part of the gain there is local.",
+   "NOAA's bottom measurements in the cube end in 2023, so recent bottom outlooks are corrected only near eMOLT sensors (Gulf of Maine, Georges Bank, Southern New England, part of the Mid-Atlantic Bight) and along recent glider tracks (mostly the New Jersey and New York shelf, Southern New England, off Cape Hatteras); elsewhere the bottom start is uncorrected.",
+   "Scores at eMOLT sensors and glider dives come back to the same gear and glider lines on later days, so part of the gain there is local.",
    "Research only; not an operational forecast."
   ]
  }
