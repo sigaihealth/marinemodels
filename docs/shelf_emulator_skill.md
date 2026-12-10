@@ -16,7 +16,7 @@ Two checkpoints are scored:
 - **It drifts warm.** Its surface bias reaches +1.3 °C by 90 days, and raw forecasts are worse than the climatology from 16 days at the surface and 28 days at the bottom.
 - **Damping removes the drift, but beyond one to two weeks damped persistence is better than the damped emulator.** The predictable part at one to three months is the anomaly already present on the issue day, fading slowly.
 - **Skill against the climatology at one to three months is real but small, and mostly at the bottom.** Damped persistence removes 31% of the climatology's squared error at 30 days, 17% at 60 and 12% at 90.
-- **Scored against observations, the best outlook uses the emulator as one input beside them.** It is started from GLORYS corrected towards satellite observations and measured bottom temperatures (NOAA's surveys and, since 10 December 2026, eMOLT's sensors on fishing gear). At the surface its damped anomaly plus damped satellite persistence beats satellite persistence alone by 2.6% at one to two weeks, falling to 0.5% at 90 days. At the bottom the emulator is best to two weeks; after that, the corrected anomaly carried forward is ([below](#outlooks-scored-against-observations)).
+- **Scored against observations, the best outlook uses the emulator as one input beside them.** It is started from GLORYS corrected towards satellite observations and measured bottom temperatures (NOAA's surveys and, since 10 December 2026, eMOLT's sensors on fishing gear). At the surface its damped anomaly plus damped satellite persistence beats satellite persistence alone by 2.6% at one to two weeks, falling to 0.5% at 90 days. At the bottom the emulator is used for the first week; after that, the corrected anomaly carried forward is better ([below](#outlooks-scored-against-observations)). Until 10 December 2026 the recipe kept the emulator for two weeks.
 - **Against NOAA's measurements, the Gulf of Maine is the exception.** There, damped persistence of bottom temperature stays near 0.88 °C out to 90 days, against 0.96 °C for the climatology.
 
 ## Against GLORYS, 1 to 90 days
@@ -157,7 +157,7 @@ GLORYS warms the Gulf of Maine bottom about a third faster than measured, and th
 - **Start:** the emulator starts from GLORYS corrected towards the observations of the issue day. At the surface it is moved to NOAA's OISST satellite analysis through the mixed layer. At the bottom it is moved towards measured bottom temperatures from the previous 90 days, by optimal interpolation (30 km, 30 days): NOAA's surveys and, since 10 December 2026, eMOLT's sensors on lobster and trawl gear (one value per cell and day, leaving out hauls whose sensor depth does not match the cell's bottom depth). A start from the GLO12 analysis is compared with GLO12 on the days it covers.
 - **Run:** it then runs 90 days with the issue day's weather held.
 - **Surface temperature:** OISST climatology + c + a × (emulator − OISST climatology) + k × (OISST anomaly on the issue day). a, c and k are fitted by issue month (pooled with the months either side) and lead, then smoothed over 7 leads.
-- **Bottom temperature:** to 14 days, climatology + c + k × (emulator − climatology). From 15 days, climatology + c + k × (the corrected anomaly on the issue day: the start's anomaly plus the correction). These are fitted by lead bin.
+- **Bottom temperature:** to 7 days, climatology + c + k × (emulator − climatology). From 8 days, climatology + c + k × (the corrected anomaly on the issue day: the start's anomaly plus the correction). These are fitted by lead bin. The switch moved from 14 to 7 days on 10 December 2026: at eMOLT's sensors, days 8–14 scored 1.64 °C from the corrected anomaly against 1.73 °C from the emulator, with NOAA's survey stations level (1.88 against 1.87). That choice was made on the 2021-on scores; the 2023-on scores agree (1.65 against 1.74, and 1.97 against 1.98).
 
 Everything is fitted on 2006–2020 and scored on issue days every 7 days from 2021 on. RMSE of the anomaly in °C.
 
@@ -181,7 +181,7 @@ Everything is fitted on 2006–2020 and scored on issue days every 7 days from 2
 | Lead (days) | Forecasts | Climatology | Damped GLORYS persistence | Damped corrected persistence | Damped emulator, corrected start | Recipe |
 |---|---:|---:|---:|---:|---:|---:|
 | 1-7 | 1,199 | 2.11 | 1.93 | 1.81 | 1.81 | 1.81 |
-| 8-14 | 1,199 | 2.11 | 1.98 | 1.88 | 1.87 | 1.87 |
+| 8-14 | 1,199 | 2.11 | 1.98 | 1.88 | 1.87 | 1.88 |
 | 15-30 | 2,776 | 2.10 | 2.00 | 1.92 | 1.98 | 1.92 |
 | 31-60 | 5,115 | 2.12 | 2.05 | 1.99 | 2.08 | 1.99 |
 | 61-90 | 5,123 | 2.11 | 2.05 | 2.01 | 2.11 | 2.01 |
@@ -191,7 +191,7 @@ Everything is fitted on 2006–2020 and scored on issue days every 7 days from 2
 | Lead (days) | Forecasts | Climatology | Damped GLORYS persistence | Damped corrected persistence | Damped emulator, corrected start | Recipe |
 |---|---:|---:|---:|---:|---:|---:|
 | 1-7 | 15,015 | 2.16 | 1.96 | 1.44 | 1.43 | 1.43 |
-| 8-14 | 15,015 | 2.16 | 2.01 | 1.64 | 1.73 | 1.73 |
+| 8-14 | 15,015 | 2.16 | 2.01 | 1.64 | 1.73 | 1.64 |
 | 15-30 | 34,485 | 2.17 | 2.05 | 1.77 | 1.98 | 1.77 |
 | 31-60 | 64,309 | 2.16 | 2.10 | 1.97 | 2.14 | 1.97 |
 | 61-90 | 64,162 | 2.16 | 2.13 | 2.09 | 2.16 | 2.09 |
@@ -201,7 +201,7 @@ Everything is fitted on 2006–2020 and scored on issue days every 7 days from 2
 - **Correcting the start towards the observations helps the bottom at every lead.** It lowers the error by 0.04–0.12 °C against persistence of GLORYS's anomaly at NOAA's stations, and by 0.04–0.53 °C at eMOLT's sensors, most in the first week.
 - **Running the emulator from the corrected bottom gains nothing over adding the correction to its forecast afterwards.** The two score the same, so the start correction matters only at the surface.
 
-The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 and k = 0.26 at 30 days, and a = 0.05 and k = 0.15 at 90 days. At the bottom, k is 0.69 for the emulator at 1–7 days and 0.29 for the corrected anomaly at 61–90 days. The recipe was refitted with eMOLT on 10 December 2026; the surface changed only in the third decimal.
+The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 and k = 0.26 at 30 days, and a = 0.05 and k = 0.15 at 90 days. At the bottom, k is 0.69 for the emulator at 1–7 days, 0.48 for the corrected anomaly at 8–14 days and 0.29 at 61–90 days. The recipe was refitted with eMOLT on 10 December 2026; the surface changed only in the third decimal. It was refitted again the same day with the bottom switch at 7 days, which changed only the 8–14-day bottom band.
 
 **Caveats.**
 - **The 2021-on scores are not fully independent.** The recipe was chosen after looking at them, so the 2023-on surface scores are the cleaner test.

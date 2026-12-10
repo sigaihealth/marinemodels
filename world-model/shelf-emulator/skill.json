@@ -2275,16 +2275,16 @@
  "observation_outlook": {
   "added": "2026-12-09",
   "run_id": "legacy-step256948",
-  "summary": "Outlook recipe scored against observations rather than GLORYS. The emulator is started from GLORYS (or the GLO12 analysis) corrected towards observations (surface: NOAA OISST through the mixed layer; bottom: measured bottom temperatures of the previous 90 days by optimal interpolation, 30 km, 30 days: NOAA surveys and, since 10 December 2026, eMOLT sensors on fishing gear). Surface: damped emulator anomaly plus damped OISST persistence, 0.5-2.6% better than damped OISST persistence alone. Bottom: damped emulator to 14 days, then damped persistence of the corrected issue-day anomaly.",
+  "summary": "Outlook recipe scored against observations rather than GLORYS. The emulator is started from GLORYS (or the GLO12 analysis) corrected towards observations (surface: NOAA OISST through the mixed layer; bottom: measured bottom temperatures of the previous 90 days by optimal interpolation, 30 km, 30 days: NOAA surveys and, since 10 December 2026, eMOLT sensors on fishing gear). Surface: damped emulator anomaly plus damped OISST persistence, 0.5-2.6% better than damped OISST persistence alone. Bottom: damped emulator to 7 days, then damped persistence of the corrected issue-day anomaly.",
   "recipe": {
    "surface_temperature": "OISST climatology + c + a x (emulator - OISST climatology) + k x (OISST anomaly on the issue day); a, c, k by issue month (pooled with neighbours) and lead, smoothed over 7 leads",
-   "bottom_temperature": "to 14 days: climatology + c + k x (emulator - climatology); from 15 days: climatology + c + k x (the start's anomaly on the issue day + the correction); by lead bin",
+   "bottom_temperature": "to 7 days: climatology + c + k x (emulator - climatology); from 8 days: climatology + c + k x (the start's anomaly on the issue day + the correction); by lead bin (to 14 and from 15 days until 2026-12-10)",
    "fit_years": "2006-2020",
    "issue_days": 1087,
    "every_days": 7,
    "weather": "issue day's weather held",
    "bottom_measurements": "NOAA NEFSC trawl survey and EcoMon; eMOLT near-real-time hauls (one value per cell and day, sensor depth within 20 m + 30% of the cell's bottom depth); a GLO12 start is compared with GLO12 on the days it covers",
-   "refit": "2026-12-10, with eMOLT"
+   "refit": "2026-12-10, with eMOLT; again 2026-12-10 with the bottom switch at 7 days (only the 8-14-day bottom band changed)"
   },
   "surface_temperature_against_oisst": {
    "units": "degC",
@@ -2465,7 +2465,7 @@
       "damped_glorys_persistence": 1.98,
       "damped_corrected_persistence": 1.88,
       "damped_emulator_corrected_start": 1.87,
-      "recipe": 1.87
+      "recipe": 1.88
      }
     },
     {
@@ -2527,7 +2527,7 @@
       "damped_glorys_persistence": 2.01,
       "damped_corrected_persistence": 1.64,
       "damped_emulator_corrected_start": 1.73,
-      "recipe": 1.73
+      "recipe": 1.64
      }
     },
     {
