@@ -9,7 +9,7 @@ Copy those two files here, then:
 writes world-model/shelf-emulator/latest_outlook.json (read by mcp/server.cjs, get_shelf_outlook), rewrites the block
 between the shelf-latest-outlook markers in site/world-model.html, and copies the maps (shown under the table) to
 site/assets/shelf-outlook-latest.png (made smaller when Pillow is installed). scores.json (wm_outlook.py obs-score: how
-past outlooks did against OISST) goes to world-model/shelf-emulator/outlook_scores.json and the "How past outlooks
+past outlooks did against OISST at the surface and eMOLT's hauls at the bottom) goes to world-model/shelf-emulator/outlook_scores.json and the "How past outlooks
 did" part of the same block. It then reruns sync_site_metadata.py (the sitemap lists the page's images). Run it with --check to only validate.
 Publishing still goes through prepare_site_release.py and a deploy.
 """
@@ -28,6 +28,7 @@ PAGE = ROOT / "site" / "world-model.html"
 PNG = ROOT / "site" / "assets" / "shelf-outlook-latest.png"
 SCORES_JSON = ROOT / "world-model" / "shelf-emulator" / "outlook_scores.json"
 SCORE_KEYS = ["scored_utc", "oisst_through", "next_check", "issues_scored", "units", "region", "method", "by_lead", "rows"]
+BOTTOM_KEYS = ["emolt_through", "window_days", "issues_scored", "method", "by_lead", "by_issue_lead"]  # optional block
 START, END = "<!-- shelf-latest-outlook:start", "<!-- shelf-latest-outlook:end -->"
 KEYS = ["issue", "issue_day", "start", "weather_held_from", "weather_age_days", "surface_shift_to_oisst_c",
         "noaa_bottom_measurements_used", "region", "anomaly_reference", "units", "box_mean_anomalies", "note"]
@@ -61,19 +62,63 @@ def check_scores(sc):
         for k in ("forecast_box_error", "persistence_box_error", "forecast_rmse", "persistence_rmse", "climatology_rmse"):
             if not (isinstance(r[k], (int, float)) and 0 <= r[k] < 10):
                 sys.exit(f"scores.json lead {r.get('lead')}: {k} = {r[k]!r} is not a plausible error")
+    b = sc.get("bottom_against_emolt")
+    if b is not None:
+        missing = [k for k in BOTTOM_KEYS if k not in b]
+        if missing:
+            sys.exit(f"scores.json bottom_against_emolt lacks {missing}")
+        for r in b["by_lead"]:
+            if not (isinstance(r.get("n"), int) and r["n"] > 0):
+                sys.exit(f"scores.json bottom lead {r.get('lead')}: n = {r.get('n')!r}")
+            for k in ("forecast_mae", "persistence_mae", "climatology_mae"):
+                if r[k] is not None and not (isinstance(r[k], (int, float)) and 0 <= r[k] < 10):
+                    sys.exit(f"scores.json bottom lead {r.get('lead')}: {k} = {r[k]!r} is not a plausible error")
+
+
+def count(n):
+    return ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] if n < 10 else str(n)
+
+
+def mae(x):
+    return "–" if x is None else f"{x:.2f}"
+
+
+def bottom_record(b):
+    """The bottom part of "How past outlooks did": errors by lead at eMOLT's hauls."""
+    intro = ("At the bottom, each outlook is checked against the fishermen’s eMOLT sensors on lobster traps and trawls: "
+             f"every haul after the issue day within {b['window_days']} days of a lead’s day, one value per model cell "
+             "and day. The gear fishes mostly near the coast in under 100 m, so these checks cover only part of the box.")
+    if not b["by_lead"]:
+        return f"    <p>{intro} No haul has reached a check day yet; eMOLT’s data run through {long_date(b['emolt_through'])}.</p>\n"
+    total = sum(r["n"] for r in b["by_lead"])
+    few = (" With this few measurements the numbers will move a lot from week to week." if total < 100 else "")
+    rows = "".join(f"<tr><th scope=\"row\">{r['lead']} days</th><td>{r['n']}</td><td>{r['issues']}</td>"
+                   f"<td>{mae(r['forecast_mae'])}</td><td>{mae(r['persistence_mae'])}</td>"
+                   f"<td>{mae(r['climatology_mae'])}</td></tr>" for r in b["by_lead"])
+    return (f"    <p>{intro} Persistence keeps the outlook’s corrected start anomaly, and climatology forecasts no "
+            f"anomaly. {count(b['issues_scored'])} outlook{'s' if b['issues_scored'] != 1 else ''} checked so far, with eMOLT’s "
+            f"data through {long_date(b['emolt_through'])}.{few}</p>\n"
+            f"    <table><caption>Bottom temperature error at eMOLT’s hauls (°C, mean absolute)</caption><thead><tr>"
+            f"<th scope=\"col\">Lead</th><th scope=\"col\">Measurements</th><th scope=\"col\">Outlooks checked</th>"
+            f"<th scope=\"col\">Outlook</th><th scope=\"col\">Persistence</th><th scope=\"col\">Climatology</th>"
+            f"</tr></thead><tbody>{rows}</tbody></table>\n")
 
 
 def record(sc):
-    """The "How past outlooks did" part: errors by lead against OISST, or when the first check is due."""
+    """The "How past outlooks did" part: errors by lead against OISST (or when the first check is due), then against
+    eMOLT at the bottom when scores.json has that block."""
     head = '    <h4 id="shelf-outlook-record">How past outlooks did</h4>\n'
-    intro = ("Each weekly outlook is checked against NOAA’s satellite analysis (OISST) once its days arrive, at the "
-             "surface only for now.")
+    b = sc.get("bottom_against_emolt") if sc else None
+    tail = bottom_record(b) if b else ""
+    intro = ("At the surface, each weekly outlook is checked against NOAA’s satellite analysis (OISST) once its days "
+             "arrive." if b else "Each weekly outlook is checked against NOAA’s satellite analysis (OISST) once its "
+             "days arrive, at the surface only for now.")
     if not sc or not sc["by_lead"]:
         nxt = sc and sc.get("next_check")
         when = (f" None has reached a check day yet. The first check is the {nxt['lead']}-day lead of the outlook issued "
                 f"{long_date(nxt['issue'][:10])}, for {long_date(nxt['day'])}; NOAA’s analysis runs through "
                 f"{long_date(sc['oisst_through'])}." if nxt else " None has reached a check day yet.")
-        return head + f"    <p>{intro}{when}</p>\n"
+        return head + f"    <p>{intro}{when}</p>\n" + tail
     rows = "".join(f"<tr><th scope=\"row\">{r['lead']} days</th><td>{r['issues']}</td>"
                    f"<td>{r['forecast_box_error']:.2f}</td><td>{r['persistence_box_error']:.2f}</td>"
                    f"<td>{r['forecast_rmse']:.2f}</td><td>{r['persistence_rmse']:.2f}</td>"
@@ -86,7 +131,7 @@ def record(sc):
             f"</caption><thead><tr><th scope=\"col\">Lead</th><th scope=\"col\">Outlooks checked</th>"
             f"<th scope=\"col\">Outlook, box mean</th><th scope=\"col\">Persistence, box mean</th>"
             f"<th scope=\"col\">Outlook, across the box</th><th scope=\"col\">Persistence, across the box</th>"
-            f"<th scope=\"col\">Climatology, across the box</th></tr></thead><tbody>{rows}</tbody></table>\n")
+            f"<th scope=\"col\">Climatology, across the box</th></tr></thead><tbody>{rows}</tbody></table>\n" + tail)
 
 
 def signed(x):
@@ -148,7 +193,10 @@ def main():
         print(f"ok: {o['issue']}, maps {'yes' if maps else 'no'}, scores {sc['issues_scored'] if sc else 'none'}")
         return
     if sfile.exists():
-        SCORES_JSON.write_text(json.dumps({k: sc[k] for k in SCORE_KEYS}, indent=1, ensure_ascii=False) + "\n")
+        keep = {k: sc[k] for k in SCORE_KEYS}
+        if sc.get("bottom_against_emolt"):
+            keep["bottom_against_emolt"] = {k: sc["bottom_against_emolt"][k] for k in BOTTOM_KEYS}
+        SCORES_JSON.write_text(json.dumps(keep, indent=1, ensure_ascii=False) + "\n")
     OUT_JSON.write_text(json.dumps({k: o[k] for k in KEYS}, indent=1, ensure_ascii=False) + "\n")
     if png.exists():
         try:
