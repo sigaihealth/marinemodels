@@ -222,6 +222,24 @@ The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 a
 
 **The latest outlook.** Since 9 December the recipe is issued weekly from the latest day with both Copernicus Marine's GLO12 analysis and OISST. GLORYS ends weeks behind today, so the start below the surface is GLO12 with its mean difference from GLORYS removed, in the 9 of 47 channels where that offset helped on recent days. The weather is held from the last ERA5 day in our data, which the weekly job also brings up to date (about 4 days before the issue day). The latest issue is on [the world model page](https://ocean.sig.ai/world-model.html#shelf-latest-outlook) and in the MCP tool `get_shelf_outlook`; its file is [world-model/shelf-emulator/latest_outlook.json](../world-model/shelf-emulator/latest_outlook.json). Since 10 December each weekly outlook is also checked once its days arrive, next to persistence and climatology: against OISST at the surface, and at the bottom against eMOLT's hauls after the issue day within 3 days of each lead's day (they fish mostly near the coast in under 100 m, so this covers only part of the box) ([outlook_scores.json](../world-model/shelf-emulator/outlook_scores.json), shown on the page under "How past outlooks did").
 
+### Below the surface, 5 to 222 m
+
+*Added 11 December 2026; first issued with the 14 December outlook.* Each weekly issue also gives the temperature anomaly at the eight model levels from 5 to 222 m (5.1, 13.5, 25.2, 47.4, 65.8, 92.3, 130.7 and 222.5 m). No emulator is used below the surface. Each level starts from the same analysis as the outlook, as an anomaly from the GLORYS 2006-2020 day-of-year climatology, corrected by optimal interpolation of the previous 90 days' differences between research gliders' profiles and the analysis at that level (30 km, 30 days, noise ratio 0.1). For GLO12 starts the differences are taken against GLO12, so the last weeks' gliders count. The anomaly is then damped, `c + k x anomaly`, with `c` and `k` fitted by level and lead bin (1-7, 8-14, 15-30, 31-60 and 61-90 days) on weekly issue days from April 2018.
+
+The offset `c` matters. Where gliders fly, GLORYS's climatology runs 0.3-0.8 °C warmer than the gliders at 25-66 m and slightly cooler at 130-220 m, and the fitted `c` keeps that difference at every lead. It also moves between years: at 25 m the gliders' mean anomaly was −1.05 °C in 2018-2020 and −0.22 °C since 2021. So the scores below come from a fit to 2020, on issue days from 2021 that it did not see, while the recipe that is issued is fitted on every year to the end of GLORYS.
+
+| RMSE (°C), 2021 on | 1-7 days | 15-30 days | 61-90 days |
+|---|---:|---:|---:|
+| Gliders, 5.1 m: recipe (uncorrected start) | 1.56 (1.69) | 1.92 (1.94) | 1.98 (1.98) |
+| Gliders, 47.4 m | 2.24 (2.48) | 2.82 (2.88) | 2.95 (2.97) |
+| Gliders, 92.3 m | 1.86 (2.03) | 2.21 (2.25) | 2.36 (2.36) |
+| Gliders, 222.5 m | 1.67 (1.89) | 2.18 (2.18) | 2.29 (2.30) |
+| OOI Pioneer moorings, 92.3 m | 1.41 (1.58) | 1.67 (1.73) | 1.79 (1.84) |
+| OOI Pioneer moorings, 222.5 m | 0.88 (0.88) | 0.98 (0.95) | 1.08 (1.05) |
+| Argo floats, 222.5 m | 1.67 (1.85) | 2.19 (2.22) | 2.30 (2.33) |
+
+The correction helps most in the first week and little after a month. Pioneer's moorings and Argo floats are not used in the correction, so their gains are independent checks. At Pioneer's 222 m it does not help, and from the second week it is slightly worse. These errors are at single places along glider lines, the shelf break and offshore, not over the whole box. All levels, leads and targets: [mid_outlook_skill.json](../world-model/shelf-emulator/mid_outlook_skill.json). The latest issue is in [latest_mid_outlook.json](../world-model/shelf-emulator/latest_mid_outlook.json), on the page under "Below the surface" and in `get_shelf_outlook` as `below_surface`. Each weekly mid-depth outlook is checked against glider values that arrive after its issue day, within 3 days of each lead's day ([mid_outlook_scores.json](../world-model/shelf-emulator/mid_outlook_scores.json)).
+
 ## Limitations
 
 - **GLORYS is the target.** The emulator learns GLORYS, so its real-world skill is bounded by GLORYS's own errors: about 1 °C at the surface against satellite and buoy observations, and 1.4 °C at single measured bottom points.
@@ -236,4 +254,5 @@ The fitted shares at the surface are a = 0.35 and k = 0.43 at 7 days, a = 0.27 a
 - NOAA NEFSC bottom-trawl survey and NOAA EcoMon (NCEI accession 0187513) bottom temperatures. US Government data.
 - eMOLT (Environmental Monitors on Lobster Traps and Large Trawlers), with NOAA NEFSC: near-real-time bottom temperatures from fishing gear (erddap.emolt.net, dataset eMOLT_RT). Free to use and redistribute; not intended for legal use.
 - Research gliders from the U.S. IOOS National Glider Data Assembly Center (gliders.ioos.us), operated by Rutgers University, the Ocean Observatories Initiative (NSF), Woods Hole Oceanographic Institution, Stony Brook University, the University of Delaware, the University of Maine, the Virginia Institute of Marine Science and others. Open licences that vary by deployment: most may be redistributed and used without restriction; others are CC BY 4.0, under OOI's open data policy, or approved for public release by the U.S. Navy. Each deployment's licence is kept with the data.
+- OOI Coastal Pioneer Array moorings (NSF Ocean Observatories Initiative), OOI open data policy; Argo floats (Argo GDAC), freely available without restriction (Argo, doi:10.17882/42182). Both are used only to score the mid-depth recipe.
 - SIG.AI's models, code and results: free for academic use with citation and credit to SIG.AI ([license](../LICENSE), [how to cite](../CITATION.cff)); for commercial use, email ocean@sig.ai.
