@@ -1,0 +1,8 @@
+{
+ "scored_utc": null,
+ "gliders_through": null,
+ "issues_scored": 0,
+ "window_days": 3,
+ "method": "Mid-depth anomaly against glider values (cell-day means interpolated to the level) after the issue day and within 3 days of a lead's day. Baselines: persistence (the corrected start anomaly kept) and climatology (zero anomaly). Gliders fly along a few lines, so these are not box-wide scores.",
+ "by_depth_lead": []
+}

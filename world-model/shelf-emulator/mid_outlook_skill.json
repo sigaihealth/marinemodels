@@ -1,0 +1,655 @@
+{
+ "title": "SIG.AI Northeast US shelf mid-depth outlook: recipe skill against measurements",
+ "levels_m": [
+  5.1,
+  13.5,
+  25.2,
+  47.4,
+  65.8,
+  92.3,
+  130.7,
+  222.5
+ ],
+ "fitted_on": "weekly issue days from 1 April 2018 to the end of 2020 (the scored fit); the issued recipe is refitted on every year to the end of GLORYS (27 October 2026)",
+ "scored_on": "issue days from 1 January 2021 to 27 October 2026, which the scored fit did not see",
+ "metric": "RMSE in degrees C of the anomaly from the GLORYS 2006-2020 day-of-year climatology, at measured cell-days",
+ "methods": {
+  "recipe": "the start's anomaly corrected by optimal interpolation of the previous 90 days' glider-minus-analysis differences at that level (30 km, 30 days), then damped: c + k x anomaly, fitted by level and lead",
+  "uncorrected": "the same damping applied to the uncorrected GLORYS start",
+  "climatology": "no anomaly"
+ },
+ "caution": "Gliders fly along a few lines (mostly the New Jersey and New York shelf, Southern New England and off Cape Hatteras), Pioneer's moorings sit at the shelf break south of New England, and Argo floats are mostly offshore, so these scores describe those places, not the whole box. Pioneer and Argo are not used in the correction.",
+ "source": "marine-pipeline wm_levels.py fit, cube/mid_outlook_fit_scores.csv (11 December 2026)",
+ "rows": [
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 5,
+   "lead_days": "1-7",
+   "n": 25041,
+   "recipe_rmse": 1.56,
+   "uncorrected_rmse": 1.69,
+   "climatology_rmse": 1.98
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 5,
+   "lead_days": "8-14",
+   "n": 25041,
+   "recipe_rmse": 1.83,
+   "uncorrected_rmse": 1.87,
+   "climatology_rmse": 1.98
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 5,
+   "lead_days": "15-30",
+   "n": 57233,
+   "recipe_rmse": 1.92,
+   "uncorrected_rmse": 1.94,
+   "climatology_rmse": 1.98
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 5,
+   "lead_days": "31-60",
+   "n": 107379,
+   "recipe_rmse": 1.96,
+   "uncorrected_rmse": 1.98,
+   "climatology_rmse": 1.98
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 5,
+   "lead_days": "61-90",
+   "n": 107389,
+   "recipe_rmse": 1.98,
+   "uncorrected_rmse": 1.98,
+   "climatology_rmse": 1.98
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 13,
+   "lead_days": "1-7",
+   "n": 25603,
+   "recipe_rmse": 1.79,
+   "uncorrected_rmse": 1.97,
+   "climatology_rmse": 2.29
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 13,
+   "lead_days": "8-14",
+   "n": 25603,
+   "recipe_rmse": 2.1,
+   "uncorrected_rmse": 2.15,
+   "climatology_rmse": 2.29
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 13,
+   "lead_days": "15-30",
+   "n": 58499,
+   "recipe_rmse": 2.21,
+   "uncorrected_rmse": 2.23,
+   "climatology_rmse": 2.29
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 13,
+   "lead_days": "31-60",
+   "n": 109827,
+   "recipe_rmse": 2.25,
+   "uncorrected_rmse": 2.26,
+   "climatology_rmse": 2.28
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 13,
+   "lead_days": "61-90",
+   "n": 109759,
+   "recipe_rmse": 2.27,
+   "uncorrected_rmse": 2.27,
+   "climatology_rmse": 2.28
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 25,
+   "lead_days": "1-7",
+   "n": 24145,
+   "recipe_rmse": 2.01,
+   "uncorrected_rmse": 2.23,
+   "climatology_rmse": 2.69
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 25,
+   "lead_days": "8-14",
+   "n": 24145,
+   "recipe_rmse": 2.39,
+   "uncorrected_rmse": 2.48,
+   "climatology_rmse": 2.69
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 25,
+   "lead_days": "15-30",
+   "n": 55144,
+   "recipe_rmse": 2.56,
+   "uncorrected_rmse": 2.59,
+   "climatology_rmse": 2.69
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 25,
+   "lead_days": "31-60",
+   "n": 103542,
+   "recipe_rmse": 2.61,
+   "uncorrected_rmse": 2.62,
+   "climatology_rmse": 2.69
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 25,
+   "lead_days": "61-90",
+   "n": 103523,
+   "recipe_rmse": 2.64,
+   "uncorrected_rmse": 2.63,
+   "climatology_rmse": 2.67
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 47,
+   "lead_days": "1-7",
+   "n": 19541,
+   "recipe_rmse": 2.24,
+   "uncorrected_rmse": 2.48,
+   "climatology_rmse": 3.01
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 47,
+   "lead_days": "8-14",
+   "n": 19541,
+   "recipe_rmse": 2.64,
+   "uncorrected_rmse": 2.73,
+   "climatology_rmse": 3.01
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 47,
+   "lead_days": "15-30",
+   "n": 44650,
+   "recipe_rmse": 2.82,
+   "uncorrected_rmse": 2.88,
+   "climatology_rmse": 3.01
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 47,
+   "lead_days": "31-60",
+   "n": 83839,
+   "recipe_rmse": 2.89,
+   "uncorrected_rmse": 2.94,
+   "climatology_rmse": 3.01
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 47,
+   "lead_days": "61-90",
+   "n": 83745,
+   "recipe_rmse": 2.95,
+   "uncorrected_rmse": 2.97,
+   "climatology_rmse": 3.01
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 66,
+   "lead_days": "1-7",
+   "n": 17261,
+   "recipe_rmse": 2.08,
+   "uncorrected_rmse": 2.28,
+   "climatology_rmse": 2.78
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 66,
+   "lead_days": "8-14",
+   "n": 17261,
+   "recipe_rmse": 2.44,
+   "uncorrected_rmse": 2.49,
+   "climatology_rmse": 2.78
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 66,
+   "lead_days": "15-30",
+   "n": 39429,
+   "recipe_rmse": 2.54,
+   "uncorrected_rmse": 2.58,
+   "climatology_rmse": 2.78
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 66,
+   "lead_days": "31-60",
+   "n": 74024,
+   "recipe_rmse": 2.64,
+   "uncorrected_rmse": 2.68,
+   "climatology_rmse": 2.78
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 66,
+   "lead_days": "61-90",
+   "n": 73992,
+   "recipe_rmse": 2.71,
+   "uncorrected_rmse": 2.72,
+   "climatology_rmse": 2.77
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 92,
+   "lead_days": "1-7",
+   "n": 15386,
+   "recipe_rmse": 1.86,
+   "uncorrected_rmse": 2.03,
+   "climatology_rmse": 2.4
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 92,
+   "lead_days": "8-14",
+   "n": 15386,
+   "recipe_rmse": 2.13,
+   "uncorrected_rmse": 2.18,
+   "climatology_rmse": 2.4
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 92,
+   "lead_days": "15-30",
+   "n": 35139,
+   "recipe_rmse": 2.21,
+   "uncorrected_rmse": 2.25,
+   "climatology_rmse": 2.4
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 92,
+   "lead_days": "31-60",
+   "n": 66020,
+   "recipe_rmse": 2.3,
+   "uncorrected_rmse": 2.33,
+   "climatology_rmse": 2.4
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 92,
+   "lead_days": "61-90",
+   "n": 65944,
+   "recipe_rmse": 2.36,
+   "uncorrected_rmse": 2.36,
+   "climatology_rmse": 2.4
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 131,
+   "lead_days": "1-7",
+   "n": 13748,
+   "recipe_rmse": 1.67,
+   "uncorrected_rmse": 1.87,
+   "climatology_rmse": 2.14
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 131,
+   "lead_days": "8-14",
+   "n": 13748,
+   "recipe_rmse": 1.92,
+   "uncorrected_rmse": 1.98,
+   "climatology_rmse": 2.14
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 131,
+   "lead_days": "15-30",
+   "n": 31406,
+   "recipe_rmse": 2.01,
+   "uncorrected_rmse": 2.04,
+   "climatology_rmse": 2.14
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 131,
+   "lead_days": "31-60",
+   "n": 59007,
+   "recipe_rmse": 2.07,
+   "uncorrected_rmse": 2.1,
+   "climatology_rmse": 2.15
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 131,
+   "lead_days": "61-90",
+   "n": 58882,
+   "recipe_rmse": 2.12,
+   "uncorrected_rmse": 2.13,
+   "climatology_rmse": 2.15
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 222,
+   "lead_days": "1-7",
+   "n": 11090,
+   "recipe_rmse": 1.67,
+   "uncorrected_rmse": 1.89,
+   "climatology_rmse": 2.32
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 222,
+   "lead_days": "8-14",
+   "n": 11090,
+   "recipe_rmse": 2.04,
+   "uncorrected_rmse": 2.08,
+   "climatology_rmse": 2.32
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 222,
+   "lead_days": "15-30",
+   "n": 25337,
+   "recipe_rmse": 2.18,
+   "uncorrected_rmse": 2.18,
+   "climatology_rmse": 2.32
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 222,
+   "lead_days": "31-60",
+   "n": 47617,
+   "recipe_rmse": 2.29,
+   "uncorrected_rmse": 2.3,
+   "climatology_rmse": 2.33
+  },
+  {
+   "targets": "research gliders (IOOS Glider DAC)",
+   "depth_m": 222,
+   "lead_days": "61-90",
+   "n": 47470,
+   "recipe_rmse": 2.29,
+   "uncorrected_rmse": 2.3,
+   "climatology_rmse": 2.33
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 47,
+   "lead_days": "1-7",
+   "n": 5712,
+   "recipe_rmse": 2.43,
+   "uncorrected_rmse": 2.5,
+   "climatology_rmse": 2.94
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 47,
+   "lead_days": "8-14",
+   "n": 5712,
+   "recipe_rmse": 2.7,
+   "uncorrected_rmse": 2.79,
+   "climatology_rmse": 2.94
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 47,
+   "lead_days": "15-30",
+   "n": 13038,
+   "recipe_rmse": 2.94,
+   "uncorrected_rmse": 2.95,
+   "climatology_rmse": 2.94
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 47,
+   "lead_days": "31-60",
+   "n": 24483,
+   "recipe_rmse": 2.85,
+   "uncorrected_rmse": 2.89,
+   "climatology_rmse": 2.94
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 47,
+   "lead_days": "61-90",
+   "n": 24503,
+   "recipe_rmse": 2.89,
+   "uncorrected_rmse": 2.91,
+   "climatology_rmse": 2.95
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 92,
+   "lead_days": "1-7",
+   "n": 4553,
+   "recipe_rmse": 1.41,
+   "uncorrected_rmse": 1.58,
+   "climatology_rmse": 1.94
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 92,
+   "lead_days": "8-14",
+   "n": 4553,
+   "recipe_rmse": 1.55,
+   "uncorrected_rmse": 1.64,
+   "climatology_rmse": 1.94
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 92,
+   "lead_days": "15-30",
+   "n": 10412,
+   "recipe_rmse": 1.67,
+   "uncorrected_rmse": 1.73,
+   "climatology_rmse": 1.94
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 92,
+   "lead_days": "31-60",
+   "n": 19506,
+   "recipe_rmse": 1.74,
+   "uncorrected_rmse": 1.81,
+   "climatology_rmse": 1.94
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 92,
+   "lead_days": "61-90",
+   "n": 19522,
+   "recipe_rmse": 1.79,
+   "uncorrected_rmse": 1.84,
+   "climatology_rmse": 1.93
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 222,
+   "lead_days": "1-7",
+   "n": 1583,
+   "recipe_rmse": 0.88,
+   "uncorrected_rmse": 0.88,
+   "climatology_rmse": 1.1
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 222,
+   "lead_days": "8-14",
+   "n": 1583,
+   "recipe_rmse": 0.94,
+   "uncorrected_rmse": 0.89,
+   "climatology_rmse": 1.1
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 222,
+   "lead_days": "15-30",
+   "n": 3616,
+   "recipe_rmse": 0.98,
+   "uncorrected_rmse": 0.95,
+   "climatology_rmse": 1.1
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 222,
+   "lead_days": "31-60",
+   "n": 6785,
+   "recipe_rmse": 1.07,
+   "uncorrected_rmse": 1.07,
+   "climatology_rmse": 1.1
+  },
+  {
+   "targets": "OOI Pioneer moorings",
+   "depth_m": 222,
+   "lead_days": "61-90",
+   "n": 6789,
+   "recipe_rmse": 1.08,
+   "uncorrected_rmse": 1.05,
+   "climatology_rmse": 1.1
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 47,
+   "lead_days": "1-7",
+   "n": 4390,
+   "recipe_rmse": 2.33,
+   "uncorrected_rmse": 2.35,
+   "climatology_rmse": 2.98
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 47,
+   "lead_days": "8-14",
+   "n": 4390,
+   "recipe_rmse": 2.62,
+   "uncorrected_rmse": 2.62,
+   "climatology_rmse": 2.98
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 47,
+   "lead_days": "15-30",
+   "n": 10044,
+   "recipe_rmse": 2.79,
+   "uncorrected_rmse": 2.79,
+   "climatology_rmse": 2.99
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 47,
+   "lead_days": "31-60",
+   "n": 18797,
+   "recipe_rmse": 2.87,
+   "uncorrected_rmse": 2.88,
+   "climatology_rmse": 2.98
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 47,
+   "lead_days": "61-90",
+   "n": 18835,
+   "recipe_rmse": 2.94,
+   "uncorrected_rmse": 2.95,
+   "climatology_rmse": 2.99
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 92,
+   "lead_days": "1-7",
+   "n": 4432,
+   "recipe_rmse": 2.1,
+   "uncorrected_rmse": 2.21,
+   "climatology_rmse": 2.67
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 92,
+   "lead_days": "8-14",
+   "n": 4432,
+   "recipe_rmse": 2.35,
+   "uncorrected_rmse": 2.39,
+   "climatology_rmse": 2.67
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 92,
+   "lead_days": "15-30",
+   "n": 10143,
+   "recipe_rmse": 2.51,
+   "uncorrected_rmse": 2.53,
+   "climatology_rmse": 2.69
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 92,
+   "lead_days": "31-60",
+   "n": 18987,
+   "recipe_rmse": 2.58,
+   "uncorrected_rmse": 2.6,
+   "climatology_rmse": 2.67
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 92,
+   "lead_days": "61-90",
+   "n": 19007,
+   "recipe_rmse": 2.63,
+   "uncorrected_rmse": 2.64,
+   "climatology_rmse": 2.69
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 222,
+   "lead_days": "1-7",
+   "n": 4462,
+   "recipe_rmse": 1.67,
+   "uncorrected_rmse": 1.85,
+   "climatology_rmse": 2.37
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 222,
+   "lead_days": "8-14",
+   "n": 4462,
+   "recipe_rmse": 1.95,
+   "uncorrected_rmse": 2.03,
+   "climatology_rmse": 2.37
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 222,
+   "lead_days": "15-30",
+   "n": 10207,
+   "recipe_rmse": 2.19,
+   "uncorrected_rmse": 2.22,
+   "climatology_rmse": 2.37
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 222,
+   "lead_days": "31-60",
+   "n": 19116,
+   "recipe_rmse": 2.31,
+   "uncorrected_rmse": 2.34,
+   "climatology_rmse": 2.37
+  },
+  {
+   "targets": "Argo floats",
+   "depth_m": 222,
+   "lead_days": "61-90",
+   "n": 19138,
+   "recipe_rmse": 2.3,
+   "uncorrected_rmse": 2.33,
+   "climatology_rmse": 2.38
+  }
+ ]
+}

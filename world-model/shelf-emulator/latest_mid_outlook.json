@@ -1,0 +1,4 @@
+{
+ "issue": null,
+ "note": "No mid-depth outlook has been issued yet. The weekly job writes the first one with the 14 December 2026 issue; scripts/sync_shelf_outlook.py then replaces this file."
+}
