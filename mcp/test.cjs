@@ -141,6 +141,29 @@ test("shelf outlook returns the latest issue with box-mean anomalies by lead and
   assert.ok(bottom.by_lead.every(r => r.n > 0 && r.forecast_mae >= 0 && r.climatology_mae >= 0));
 });
 
+test("shelf outlook gives the mid-depth levels, and one level in full with depth_m", async () => {
+  const all = (await call("get_shelf_outlook", {})).below_surface;
+  assert.equal(all.levels_m.length, 8);
+  assert.ok(all.recipe_skill_against_measurements.rows.every(r => r.lead_days === "1-7" || r.lead_days === "61-90"));
+  assert.ok(all.recipe_skill_against_measurements.rows.some(r => r.targets.startsWith("OOI Pioneer")));
+  assert.ok(Array.isArray(all.past_outlooks_against_gliders.by_depth_lead));
+  if (all.status) {
+    assert.match(all.status, /no mid-depth outlook/);
+  } else {
+    assert.deepEqual(all.by_depth.map(l => l.depth_m), all.levels_m);
+    assert.ok(all.by_depth.every(l => l.anomaly_by_lead.map(r => r.lead).join() === "7,14,30,45,60,90"
+      && l.anomaly_by_lead.every(r => Math.abs(r.anomaly) < 10)));
+  }
+  const one = (await call("get_shelf_outlook", {depth_m: 50})).below_surface;
+  assert.equal(one.depth_m, 47.4);
+  assert.equal(one.recipe_skill_against_measurements.rows.length, 15);
+  assert.ok(one.recipe_skill_against_measurements.rows.every(r => r.depth_m === 47));
+  if (!one.status) {
+    assert.equal(one.by_depth.length, 1);
+    assert.ok(one.by_depth[0].box_mean_anomaly.every(r => Math.abs(r.anomaly - r.offset - r.signal) < 0.02));
+  }
+});
+
 test("shelf emulator skill reports errors by lead against GLORYS and, for bottom temperature, NOAA's measurements", async () => {
   const bottom = await call("get_shelf_emulator_skill", {variable: "bottom_temperature"});
   assert.equal(bottom.model, "original");

@@ -1,0 +1,69 @@
+{
+ "scored_utc": "2026-12-14T06:05:13+00:00",
+ "gliders_through": "2026-12-14",
+ "issues_scored": 1,
+ "window_days": 3,
+ "method": "Mid-depth anomaly against glider values (cell-day means interpolated to the level) after the issue day and within 3 days of a lead's day. Baselines: persistence (the corrected start anomaly kept) and climatology (zero anomaly). Gliders fly along a few lines, so these are not box-wide scores.",
+ "by_depth_lead": [
+  {
+   "depth": 5,
+   "lead": 7,
+   "issues": 1,
+   "n": 4,
+   "forecast_mae": 0.6048372283209682,
+   "forecast_rmse": 0.6487355092767817,
+   "persistence_mae": 0.3497972842129622,
+   "persistence_rmse": 0.5071655601970886,
+   "climatology_mae": 1.5157356143893113,
+   "climatology_rmse": 1.5685020821660878
+  },
+  {
+   "depth": 13,
+   "lead": 7,
+   "issues": 1,
+   "n": 4,
+   "forecast_mae": 1.0653207593162843,
+   "forecast_rmse": 1.1819107603975916,
+   "persistence_mae": 0.27555818464358595,
+   "persistence_rmse": 0.3639011779155037,
+   "climatology_mae": 2.2068903439243623,
+   "climatology_rmse": 2.3641490664098397
+  },
+  {
+   "depth": 25,
+   "lead": 7,
+   "issues": 1,
+   "n": 5,
+   "forecast_mae": 1.2148600304630803,
+   "forecast_rmse": 1.7270031198753504,
+   "persistence_mae": 1.3065182631619792,
+   "persistence_rmse": 2.31576751173967,
+   "climatology_mae": 1.6985475147274542,
+   "climatology_rmse": 1.7436528862974296
+  },
+  {
+   "depth": 47,
+   "lead": 7,
+   "issues": 1,
+   "n": 4,
+   "forecast_mae": 0.6985790021731524,
+   "forecast_rmse": 0.911385722673429,
+   "persistence_mae": 0.9369682212927679,
+   "persistence_rmse": 1.3752081526948645,
+   "climatology_mae": 0.7338616070704931,
+   "climatology_rmse": 1.2856378813277274
+  },
+  {
+   "depth": 66,
+   "lead": 7,
+   "issues": 1,
+   "n": 2,
+   "forecast_mae": 1.4394564689680038,
+   "forecast_rmse": 1.9549943847714069,
+   "persistence_mae": 1.3228636053780818,
+   "persistence_rmse": 1.5735128504413078,
+   "climatology_mae": 1.6494915397449432,
+   "climatology_rmse": 2.1144243798547255
+  }
+ ]
+}
