@@ -12,6 +12,7 @@ const shelfRecord = require("../world-model/shelf-emulator/outlook_scores.json")
 const shelfMid = require("../world-model/shelf-emulator/latest_mid_outlook.json");
 const shelfMidRecord = require("../world-model/shelf-emulator/mid_outlook_scores.json");
 const shelfMidSkill = require("../world-model/shelf-emulator/mid_outlook_skill.json");
+const coldPool = require("../world-model/shelf-emulator/cold_pool.json");
 const whoi = require("../site/assets/whoi-coscinodiscus-reference.json");
 const pelgas = require("../site/assets/pelgas-chaetognatha.json");
 const {oc3m} = require("../site/assets/oc3m.mjs");
@@ -147,7 +148,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.9.0"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.10.0"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
@@ -289,6 +290,23 @@ function createServer(fetcher = fetch) {
         {name: "OOI Coastal Pioneer Array moorings (NSF Ocean Observatories Initiative), recipe errors only", license: "OOI open data policy"},
         {name: "Argo floats (Argo GDAC), recipe errors only", license: "Argo data are freely available without restriction (cite Argo, doi:10.17882/42182)"}],
       page: origin + "/world-model.html#shelf-latest-outlook", methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md"}));
+
+  tool("get_cold_pool", "Read the Mid-Atlantic Cold Pool index and outlook", "Read SIG.AI's record of the Mid-Atlantic Cold Pool, the band of cold bottom water on the Mid-Atlantic Bight and Southern New England shelf (20-200 m) each summer: the June-September bottom temperature anomaly index rebuilt from the GLORYS reanalysis for every summer since 2006 beside NOAA's index, the 1 June outlook from the April-May bottom anomaly with its leave-one-year-out errors, this summer's outlook once issued (each 1 June), and where measurements show GLORYS's summer bottom too cold on the inshore edge. Name year for one summer. Research only, not an operational forecast.",
+    {year: z.number().int().min(2006).max(2100).optional()}, ({year}) => {
+      const {years, ...rest} = coldPool;
+      const pick = year === undefined ? years : years.filter(r => r.year === year);
+      return {title: "SIG.AI Mid-Atlantic Cold Pool", ...rest, years: pick,
+        ...(year !== undefined && !pick.length ? {status: `no summer ${year} in the record (${rest.cube_summers.join("-")})` +
+          (rest.outlook && rest.outlook.year === year ? "; see outlook for its forecast" : "")} : {}),
+        interpretation: "Values are degrees C against 2006-2025; negative is a colder Cold Pool. cpi is the index from " +
+          "GLORYS in SIG.AI's shelf cube, noaa_cpi NOAA's GLORYS-based index minus its own 2006-2025 mean, cpi_outlook the " +
+          "1 June outlook with that summer left out of the fit, cpi_corrected the index after the bottom is corrected " +
+          "towards NOAA, eMOLT and glider measurements. An outlook's low-high range is plus or minus its leave-one-year-out " +
+          "RMSE; carrying the spring anomaly forward does almost as well, so the spring tells which way a summer leans " +
+          "more than how far. inshore gives measured minus GLORYS bottom temperature on the inshore edge (20-40 m, north of " +
+          "40.5 N), June-September and the rest of the year.",
+        page: origin + "/world-model.html#shelf-cold-pool", methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md#the-cold-pool"};
+    });
 
   tool("estimate_chlorophyll", "Estimate chlorophyll from MODIS reflectance", "Calculate NASA's R2022 OC3M band-ratio estimate from three remote-sensing reflectances in inverse steradians.",
     {rrs443: z.number(), rrs488: z.number(), rrs547: z.number()}, ({rrs443, rrs488, rrs547}) => {
