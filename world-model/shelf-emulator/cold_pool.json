@@ -1,0 +1,260 @@
+{
+ "updated": "2026-12-12",
+ "units": "degC",
+ "domain": "Mid-Atlantic Bight and Southern New England shelf, 20-200 m, west of 69 W and south of 41.6 N (1,662 cells of 1/12 degree)",
+ "base_years": [
+  2006,
+  2025
+ ],
+ "cube_summers": [
+  2006,
+  2026
+ ],
+ "method": "Cold Pool index: mean over the domain of each cell's June-September bottom temperature minus its 2006-2025 June-September mean, from the GLORYS reanalysis in the shelf cube (NOAA's index, du Pontavice et al. 2022, also from GLORYS since 1993). Outlook on 1 June: a + b x the domain's April-May bottom anomaly, fitted on earlier summers; the range is the leave-one-year-out RMSE.",
+ "agreement_with_noaa": {
+  "cpi": 0.968,
+  "pi": 0.982,
+  "sei": 0.979
+ },
+ "skill": {
+  "cpi": {
+   "years": [
+    2006,
+    2026
+   ],
+   "n": 21,
+   "climatology_rmse": 0.847,
+   "persistence_rmse": 0.586,
+   "outlook_rmse": 0.556,
+   "outlook_r": 0.729
+  },
+  "noaa_cpi": {
+   "years": [
+    2006,
+    2025
+   ],
+   "n": 20,
+   "climatology_rmse": 1.083,
+   "persistence_rmse": 0.737,
+   "outlook_rmse": 0.787,
+   "outlook_r": 0.653
+  }
+ },
+ "years": [
+  {
+   "year": 2006,
+   "spring_anomaly": 0.211,
+   "cpi": 0.289,
+   "cpi_outlook": 0.128,
+   "noaa_cpi": 0.76,
+   "noaa_cpi_outlook": 0.133,
+   "cpi_corrected": 0.314
+  },
+  {
+   "year": 2007,
+   "spring_anomaly": -1.508,
+   "cpi": -1.696,
+   "cpi_outlook": -0.894,
+   "noaa_cpi": -2.157,
+   "noaa_cpi_outlook": -0.977,
+   "cpi_corrected": -1.407
+  },
+  {
+   "year": 2008,
+   "spring_anomaly": -0.049,
+   "cpi": -0.332,
+   "cpi_outlook": -0.026,
+   "noaa_cpi": -0.647,
+   "noaa_cpi_outlook": -0.006,
+   "cpi_corrected": -0.536
+  },
+  {
+   "year": 2009,
+   "spring_anomaly": -0.192,
+   "cpi": -0.728,
+   "cpi_outlook": -0.107,
+   "noaa_cpi": -0.662,
+   "noaa_cpi_outlook": -0.123,
+   "cpi_corrected": -0.905
+  },
+  {
+   "year": 2010,
+   "spring_anomaly": -1.076,
+   "cpi": -0.866,
+   "cpi_outlook": -0.721,
+   "noaa_cpi": -1.022,
+   "noaa_cpi_outlook": -0.823,
+   "cpi_corrected": -0.889
+  },
+  {
+   "year": 2011,
+   "spring_anomaly": -0.507,
+   "cpi": -0.234,
+   "cpi_outlook": -0.359,
+   "noaa_cpi": -0.636,
+   "noaa_cpi_outlook": -0.382,
+   "cpi_corrected": -0.349
+  },
+  {
+   "year": 2012,
+   "spring_anomaly": 2.298,
+   "cpi": 1.086,
+   "cpi_outlook": 1.793,
+   "noaa_cpi": 1.129,
+   "noaa_cpi_outlook": 2.161,
+   "cpi_corrected": 0.733
+  },
+  {
+   "year": 2013,
+   "spring_anomaly": -0.367,
+   "cpi": 0.234,
+   "cpi_outlook": -0.284,
+   "noaa_cpi": 0.374,
+   "noaa_cpi_outlook": -0.329,
+   "cpi_corrected": 0.069
+  },
+  {
+   "year": 2014,
+   "spring_anomaly": -0.679,
+   "cpi": 0.906,
+   "cpi_outlook": -0.574,
+   "noaa_cpi": 1.347,
+   "noaa_cpi_outlook": -0.688,
+   "cpi_corrected": 0.809
+  },
+  {
+   "year": 2015,
+   "spring_anomaly": 0.041,
+   "cpi": 0.838,
+   "cpi_outlook": -0.021,
+   "noaa_cpi": 1.376,
+   "noaa_cpi_outlook": -0.038,
+   "cpi_corrected": 0.459
+  },
+  {
+   "year": 2016,
+   "spring_anomaly": 0.673,
+   "cpi": 1.018,
+   "cpi_outlook": 0.403,
+   "noaa_cpi": 0.914,
+   "noaa_cpi_outlook": 0.498,
+   "cpi_corrected": 0.814
+  },
+  {
+   "year": 2017,
+   "spring_anomaly": -0.53,
+   "cpi": -0.607,
+   "cpi_outlook": -0.351,
+   "noaa_cpi": -0.805,
+   "noaa_cpi_outlook": -0.389,
+   "cpi_corrected": -0.536
+  },
+  {
+   "year": 2018,
+   "spring_anomaly": -1.01,
+   "cpi": -1.146,
+   "cpi_outlook": -0.641,
+   "noaa_cpi": -0.976,
+   "noaa_cpi_outlook": -0.772,
+   "cpi_corrected": -0.925
+  },
+  {
+   "year": 2019,
+   "spring_anomaly": -0.621,
+   "cpi": 0.13,
+   "cpi_outlook": -0.469,
+   "noaa_cpi": 0.043,
+   "noaa_cpi_outlook": -0.529,
+   "cpi_corrected": 0.225
+  },
+  {
+   "year": 2020,
+   "spring_anomaly": 0.847,
+   "cpi": 0.47,
+   "cpi_outlook": 0.576,
+   "noaa_cpi": 0.819,
+   "noaa_cpi_outlook": 0.651,
+   "cpi_corrected": 0.513
+  },
+  {
+   "year": 2021,
+   "spring_anomaly": 1.454,
+   "cpi": 0.874,
+   "cpi_outlook": 0.999,
+   "noaa_cpi": 1.042,
+   "noaa_cpi_outlook": 1.163,
+   "cpi_corrected": 0.969
+  },
+  {
+   "year": 2022,
+   "spring_anomaly": 1.524,
+   "cpi": 0.939,
+   "cpi_outlook": 1.044,
+   "noaa_cpi": 1.284,
+   "noaa_cpi_outlook": 1.179,
+   "cpi_corrected": 1.052
+  },
+  {
+   "year": 2023,
+   "spring_anomaly": 0.616,
+   "cpi": 0.488,
+   "cpi_outlook": 0.404,
+   "noaa_cpi": 0.078,
+   "noaa_cpi_outlook": 0.515,
+   "cpi_corrected": 0.591
+  },
+  {
+   "year": 2024,
+   "spring_anomaly": -0.702,
+   "cpi": -1.056,
+   "cpi_outlook": -0.438,
+   "noaa_cpi": -1.359,
+   "noaa_cpi_outlook": -0.484,
+   "cpi_corrected": -1.02
+  },
+  {
+   "year": 2025,
+   "spring_anomaly": -0.424,
+   "cpi": -0.608,
+   "cpi_outlook": -0.276,
+   "noaa_cpi": -0.902,
+   "noaa_cpi_outlook": -0.297,
+   "cpi_corrected": 0.02
+  },
+  {
+   "year": 2026,
+   "spring_anomaly": -0.404,
+   "cpi": -0.431,
+   "cpi_outlook": -0.272,
+   "cpi_corrected": -0.326
+  }
+ ],
+ "outlook": null,
+ "next_issue": "2027-06-01",
+ "past_outlooks": [],
+ "inshore": [
+  {
+   "source": "NOAA surveys",
+   "summer": 2.4,
+   "summer_n": 65,
+   "rest_of_year": 0.27
+  },
+  {
+   "source": "glider",
+   "summer": 3.2,
+   "summer_n": 177,
+   "rest_of_year": 0.14
+  },
+  {
+   "source": "eMOLT",
+   "summer": 3.81,
+   "summer_n": 1296,
+   "rest_of_year": 0.72
+  }
+ ],
+ "sources": [
+  "NOAA NEFSC State of the Ecosystem, ecodata cold_pool (Cold Pool, persistence and extent indices)",
+  "Copernicus Marine GLORYS12 reanalysis (cmems_mod_glo_phy_my_0.083deg_P1D-m) and GLO12 analysis",
+  "NOAA NEFSC bottom trawl and EcoMon surveys; eMOLT; IOOS Glider DAC"
+ ]
+}
