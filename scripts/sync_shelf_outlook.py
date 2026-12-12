@@ -13,7 +13,9 @@ past outlooks did against OISST at the surface and eMOLT's hauls at the bottom) 
 did" part of the same block. mid.json (wm_levels.py, the same issue's mid-depth outlook at 8 levels from 5 to 222 m) goes to
 world-model/shelf-emulator/latest_mid_outlook.json and the "Below the surface" part of the block, with mid_scores.json
 (those outlooks against later glider values) in world-model/shelf-emulator/mid_outlook_scores.json; both are optional,
-and a stored mid-depth outlook is shown only beside the issue it came with. It then reruns sync_site_metadata.py (the
+and a stored mid-depth outlook is shown only beside the issue it came with. cold_pool.json (wm_coldpool.py site: the Cold
+Pool indices, the 1 June outlook's record and this year's outlook) goes to world-model/shelf-emulator/cold_pool.json and
+the block between the shelf-cold-pool markers; optional too. It then reruns sync_site_metadata.py (the
 sitemap lists the page's images). Run it with --check to only validate.
 Publishing still goes through prepare_site_release.py and a deploy.
 """
@@ -39,6 +41,10 @@ MID_SCORE_KEYS = ["scored_utc", "gliders_through", "issues_scored", "window_days
 SCORE_KEYS = ["scored_utc", "oisst_through", "next_check", "issues_scored", "units", "region", "method", "by_lead", "rows"]
 BOTTOM_KEYS = ["emolt_through", "window_days", "issues_scored", "method", "by_lead", "by_issue_lead"]  # optional block
 START, END = "<!-- shelf-latest-outlook:start", "<!-- shelf-latest-outlook:end -->"
+COLD_JSON = ROOT / "world-model" / "shelf-emulator" / "cold_pool.json"
+COLD_START, COLD_END = "<!-- shelf-cold-pool:start", "<!-- shelf-cold-pool:end -->"
+COLD_KEYS = ["updated", "units", "domain", "base_years", "cube_summers", "method", "agreement_with_noaa", "skill",
+             "years", "outlook", "next_issue", "past_outlooks", "inshore", "sources"]
 KEYS = ["issue", "issue_day", "start", "weather_held_from", "weather_age_days", "surface_shift_to_oisst_c",
         "noaa_bottom_measurements_used", "region", "anomaly_reference", "units", "box_mean_anomalies", "note"]
 
@@ -120,6 +126,38 @@ def check_mid_scores(sc):
         for k in ("forecast_mae", "persistence_mae", "climatology_mae"):
             if not (isinstance(r.get(k), (int, float)) and 0 <= r[k] < 10):
                 sys.exit(f"mid_scores.json {r.get('depth')} m lead {r.get('lead')}: {k} = {r.get(k)!r}")
+
+
+def check_cold(c):
+    """cold_pool.json (marine-pipeline wm_coldpool.py site): the Cold Pool indices, the 1 June outlook's record and
+    this year's outlook."""
+    missing = [k for k in COLD_KEYS if k not in c]
+    if missing:
+        sys.exit(f"cold_pool.json lacks {missing}")
+    ys = [r["year"] for r in c["years"]]
+    if not ys or ys[0] != 2006 or ys != list(range(ys[0], ys[-1] + 1)) or c["cube_summers"] != [ys[0], ys[-1]]:
+        sys.exit(f"cold_pool.json: unexpected summers {ys[:1]}..{ys[-1:]}")
+    for r in c["years"]:
+        for k in ("spring_anomaly", "cpi", "cpi_outlook", "noaa_cpi", "noaa_cpi_outlook", "cpi_corrected"):
+            if k in r and not (isinstance(r[k], (int, float)) and abs(r[k]) < 5):
+                sys.exit(f"cold_pool.json {r['year']}: {k} = {r[k]!r}")
+    if "cpi" not in c["skill"]:
+        sys.exit("cold_pool.json has no skill for the Cold Pool index")
+    for k, v in c["skill"].items():
+        if not all(0 < v[m] < 5 for m in ("climatology_rmse", "persistence_rmse", "outlook_rmse")):
+            sys.exit(f"cold_pool.json skill {k}: {v}")
+    if not all(-1 <= v <= 1 for v in c["agreement_with_noaa"].values()):
+        sys.exit(f"cold_pool.json agreement: {c['agreement_with_noaa']}")
+    o = c["outlook"]
+    if o is not None:
+        f = o.get("cpi", {})
+        if not (isinstance(o.get("year"), int) and o["year"] > ys[-1] and dt.date.fromisoformat(o["issued"])
+                and f.get("low", 9) < f.get("forecast", 9) < f.get("high", -9) and abs(f["forecast"]) < 5):
+            sys.exit(f"cold_pool.json outlook: {o}")
+    dt.date.fromisoformat(c["next_issue"])
+    for r in c["past_outlooks"]:
+        if not (r["year"] in ys and abs(r.get("cpi_forecast", 9)) < 5):
+            sys.exit(f"cold_pool.json past outlook: {r}")
 
 
 def count(n):
@@ -257,6 +295,77 @@ def mid_section(m, msc=None):
     return head + table + skill + past
 
 
+def cold_section(c):
+    """The Cold Pool: what it is, this year's 1 June outlook (or when the next comes), the outlook's record, the
+    indices by summer beside NOAA's, and where GLORYS misses the inshore edge."""
+    if not c:
+        return ""
+    sk, ag = c["skill"]["cpi"], c["agreement_with_noaa"]
+    first, last = c["cube_summers"]
+    o = c["outlook"]
+    if o:
+        f = o["cpi"]
+        word = "warmer" if f["forecast"] > 0 else "colder"
+        src = ("" if o["spring_source"] == "GLORYS" else
+               f" April and May came partly from Copernicus Marine’s GLO12 analysis ({o['glo12_days']} days), shifted by "
+               f"{signed(o['glo12_bias_added'])} °C to match GLORYS on the latest days both have.")
+        now = (f'    <p><strong>Outlook for summer {o["year"]}, issued {long_date(o["issued"])}.</strong> The shelf’s bottom '
+               f"in April and May was {signed(o['spring_anomaly'])} °C from normal, so this summer’s Cold Pool index is "
+               f"expected near {signed(f['forecast'])} °C (likely range {signed(f['low'])} to {signed(f['high'])} °C): "
+               + (f"leaning {word} than usual, though an ordinary summer is within the range."
+                  if f["low"] < 0 < f["high"] else f"a {word} Cold Pool than usual.") + f"{src}</p>\n")
+    else:
+        now = (f"    <p>The next outlook is issued on {long_date(c['next_issue'])}, once the bottom temperatures of April "
+               f"and May are in.</p>\n")
+    n = c["skill"].get("noaa_cpi")
+    skill = (f"    <p>Tested by leaving out each summer from {sk['years'][0]} to {sk['years'][1]} in turn, the 1 June outlook "
+             f"missed the summer’s index by {sk['outlook_rmse']:.2f} °C (RMSE), against {sk['climatology_rmse']:.2f} °C for "
+             f"assuming an ordinary summer. Simply carrying the spring anomaly into summer did almost as well "
+             f"({sk['persistence_rmse']:.2f} °C)."
+             + (f" Against NOAA’s own index the outlook missed by {n['outlook_rmse']:.2f} °C, against "
+                f"{n['climatology_rmse']:.2f} °C for an ordinary summer and {n['persistence_rmse']:.2f} °C for carrying the "
+                f"spring forward." if n else "") + " The spring tells which way a summer leans, not how far.</p>\n")
+    rows = "".join(f"<tr><th scope=\"row\">{r['year']}</th><td>{signed(r['spring_anomaly'])}</td>"
+                   f"<td>{signed(r['cpi_outlook'])}</td><td>{signed(r['cpi'])}</td>"
+                   f"<td>{signed(r['noaa_cpi']) if 'noaa_cpi' in r else '–'}</td></tr>"
+                   for r in c["years"][-12:][::-1])
+    table = ("    <table><caption>Cold Pool index by summer (°C against 2006–2025; negative is colder) · the outlook "
+             "column left that summer out</caption><thead><tr><th scope=\"col\">Summer</th>"
+             "<th scope=\"col\">April–May bottom</th><th scope=\"col\">1 June outlook</th>"
+             "<th scope=\"col\">Index (ours)</th><th scope=\"col\">NOAA’s index</th></tr></thead>"
+             f"<tbody>{rows}</tbody></table>\n")
+    past = ""
+    if c["past_outlooks"]:
+        prow = "".join(f"<tr><th scope=\"row\">{r['year']}</th><td>{long_date(r['issued'])}</td>"
+                       f"<td>{signed(r['cpi_forecast'])}</td><td>{signed(r['cpi_measured'])}</td></tr>"
+                       for r in c["past_outlooks"][::-1] if "cpi_measured" in r)
+        past = ("    <table><caption>Issued outlooks against the summer that came (°C)</caption><thead><tr>"
+                "<th scope=\"col\">Summer</th><th scope=\"col\">Issued</th><th scope=\"col\">Outlook</th>"
+                f"<th scope=\"col\">Index</th></tr></thead><tbody>{prow}</tbody></table>\n") if prow else ""
+    ins = ""
+    if c["inshore"]:
+        by = {r["source"]: r for r in c["inshore"]}
+        parts = [f"{name} {signed(by[k]['summer'])} °C" for k, name in
+                 (("NOAA surveys", "NOAA’s trawl surveys"), ("glider", "research gliders"), ("eMOLT", "fishermen’s eMOLT sensors"))
+                 if k in by]
+        rest = [abs(r["rest_of_year"]) for r in c["inshore"]]
+        ins = ("    <p>Along the Cold Pool’s inshore edge, 20–40 m deep north of 40.5° N off Southern New England, GLORYS’s "
+               f"summer bottom is too cold. From June to September the measurements there read warmer than GLORYS: "
+               f"{', '.join(parts[:-1])} and {parts[-1]}. The rest of the year they agree with it to within "
+               f"{max(rest):.1f} °C. NOAA’s index is built from GLORYS too, so it probably shows that edge of the Cold Pool "
+               "colder than it is. The weekly outlook above corrects the bottom towards these measurements.</p>\n")
+    return (f"{COLD_START} (written by scripts/sync_shelf_outlook.py) -->\n"
+            "    <h4 id=\"shelf-cold-pool\">The Cold Pool, June to September</h4>\n"
+            "    <p>Each summer a band of cold bottom water, the Cold Pool, stays on the Mid-Atlantic and Southern New "
+            "England shelf between the 20 and 200 m depth lines, under the warm surface layer. It is cold-water habitat "
+            "for fish and shellfish, and NOAA tracks it with a Cold Pool index: the June–September bottom temperature "
+            "over that area, as an anomaly (<a href=\"https://noaa-edab.github.io/ecodata/\">NOAA ecodata</a>, du Pontavice "
+            f"et al. 2022). We rebuild it from the GLORYS reanalysis in our shelf cube for {first}–{last}. Year to year it "
+            f"matches NOAA’s index closely (correlation {ag['cpi']:.2f}). Each 1 June we issue an outlook for the coming "
+            "summer from the bottom temperature of April and May. A research outlook, not an operational forecast.</p>\n"
+            + now + skill + table + past + ins + f"    {COLD_END}")
+
+
 def block(o, maps, sc=None, m=None, msc=None):
     glo12 = o["issue"].endswith("-glo12")
     start = ("Copernicus Marine’s GLO12 analysis (with its mean difference from GLORYS removed)" if glo12
@@ -315,10 +424,22 @@ def main():
         json.loads(MID_SCORES_JSON.read_text()) if MID_SCORES_JSON.exists() else None)
     if msc:
         check_mid_scores(msc)
+    cfile = args.folder / "cold_pool.json"
+    c = json.loads(cfile.read_text()) if cfile.exists() else (
+        json.loads(COLD_JSON.read_text()) if COLD_JSON.exists() else None)
+    if c:
+        check_cold(c)
+    cold = re.search(re.escape(COLD_START) + r".*?" + re.escape(COLD_END), page, re.S)
+    if c and not cold:
+        sys.exit(f"{PAGE.name} has no shelf-cold-pool markers")
     if args.check:
         print(f"ok: {o['issue']}, maps {'yes' if maps else 'no'}, scores {sc['issues_scored'] if sc else 'none'}, "
-              f"mid-depth {'yes' if m else 'no'}, mid-depth scores {msc['issues_scored'] if msc else 'none'}")
+              f"mid-depth {'yes' if m else 'no'}, mid-depth scores {msc['issues_scored'] if msc else 'none'}, "
+              f"Cold Pool {(c['cube_summers'][1] if c else 'none')}"
+              + (f" (outlook {c['outlook']['year']})" if c and c["outlook"] else ""))
         return
+    if cfile.exists():
+        COLD_JSON.write_text(json.dumps({k: c[k] for k in COLD_KEYS}, indent=1, ensure_ascii=False) + "\n")
     if mfile.exists():
         MID_JSON.write_text(json.dumps({k: m[k] for k in MID_KEYS}, indent=1, ensure_ascii=False) + "\n")
     if msfile.exists():
@@ -337,14 +458,20 @@ def main():
             im.quantize(colors=128).save(PNG, optimize=True)
         except ImportError:
             shutil.copyfile(png, PNG)
-    PAGE.write_text(page[:found.start()] + block(o, maps, sc, m, msc) + page[found.end():])
+    page = page[:found.start()] + block(o, maps, sc, m, msc) + page[found.end():]
+    if cold:
+        cold = re.search(re.escape(COLD_START) + r".*?" + re.escape(COLD_END), page, re.S)
+        empty = f"{COLD_START} (written by scripts/sync_shelf_outlook.py) -->\n    {COLD_END}"
+        page = page[:cold.start()] + (cold_section(c) if c else empty) + page[cold.end():]
+    PAGE.write_text(page)
     import subprocess  # the page's images feed the sitemap, which prepare_site_release.py checks
     subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_site_metadata.py")], check=True, stdout=subprocess.DEVNULL)
     print(f"synced {o['issue']}: {OUT_JSON.relative_to(ROOT)}, {PAGE.relative_to(ROOT)}"
           + (f", {PNG.relative_to(ROOT)}" if png.exists() else "")
           + (f", {SCORES_JSON.relative_to(ROOT)}" if sfile.exists() else "")
           + (f", {MID_JSON.relative_to(ROOT)}" if mfile.exists() else "")
-          + (f", {MID_SCORES_JSON.relative_to(ROOT)}" if msfile.exists() else ""))
+          + (f", {MID_SCORES_JSON.relative_to(ROOT)}" if msfile.exists() else "")
+          + (f", {COLD_JSON.relative_to(ROOT)}" if cfile.exists() else ""))
 
 
 if __name__ == "__main__":

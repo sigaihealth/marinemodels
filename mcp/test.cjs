@@ -61,7 +61,7 @@ async function call(name, args = {}) {
 
 test("MCP handshake, tool discovery, dataset directory and source links", async () => {
   const {tools} = await client.listTools();
-  assert.equal(tools.length, 12);
+  assert.equal(tools.length, 13);
   const {resources} = await client.listResources();
   const data = JSON.parse((await client.readResource({uri: resources[0].uri})).contents[0].text);
   assert.deepEqual(data, (await call("list_datasets")).datasets);
@@ -139,6 +139,20 @@ test("shelf outlook returns the latest issue with box-mean anomalies by lead and
   assert.ok(bottom, "past_outlooks_against_emolt");
   assert.match(bottom.emolt_through, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(bottom.by_lead.every(r => r.n > 0 && r.forecast_mae >= 0 && r.climatology_mae >= 0));
+});
+
+test("Cold Pool gives every summer beside NOAA's index, the outlook's record, and one summer with year", async () => {
+  const all = await call("get_cold_pool", {});
+  assert.equal(all.years[0].year, 2006);
+  assert.deepEqual(all.cube_summers, [all.years[0].year, all.years.at(-1).year]);
+  assert.ok(all.skill.cpi.outlook_rmse < all.skill.cpi.climatology_rmse);
+  assert.ok(all.agreement_with_noaa.cpi > 0.9);
+  assert.ok(all.years.every(r => Math.abs(r.cpi) < 5 && Math.abs(r.cpi_outlook) < 5));
+  assert.ok(all.outlook === null ? /^\d{4}-06-01$/.test(all.next_issue) : all.outlook.cpi.low < all.outlook.cpi.high);
+  const one = await call("get_cold_pool", {year: 2024});
+  assert.equal(one.years.length, 1);
+  assert.ok(one.years[0].cpi < 0 && one.years[0].noaa_cpi < 0, "2024 was a cold summer on the bottom in both indices");
+  assert.match((await call("get_cold_pool", {year: 2099})).status, /no summer 2099/);
 });
 
 test("shelf outlook gives the mid-depth levels, and one level in full with depth_m", async () => {
