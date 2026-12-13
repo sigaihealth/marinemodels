@@ -1,3 +1,4 @@
+.lab-plate{min-width:0}
 .lab-plate>img{width:100%;height:clamp(9rem,15vw,15rem);object-fit:contain;background:#b8b8b8;margin:.9rem 0 .5rem;display:block}
 .lab-choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);margin:1.8rem 0}
 .lab-choices article{border-top:2px solid #8eac9f;padding-top:.85rem}

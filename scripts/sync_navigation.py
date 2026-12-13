@@ -8,12 +8,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-PRIMARY = ("world-model", "model-catalog", "plankton-lab", "field-studies", "collaborate")
+PRIMARY = ("world-model", "ocean-stories", "model-catalog", "plankton-lab", "field-studies", "collaborate")
 # Titles and immediate parents define the places visitors can browse.
 PAGES = {
     "index": ("Home", None),
     "404": ("Page not found", None),
     "world-model": ("World model", "index"),
+    "ocean-stories": ("Ocean stories", "index"),
     "model-catalog": ("Model workspace", "index"),
     "plankton-lab": ("Plankton lab", "index"),
     "field-studies": ("Field studies", "index"),
@@ -33,7 +34,6 @@ PAGES = {
     "visual-transect": ("Underwater transect review", "field-studies"),
     "v4277": ("Ventana V4277", "field-studies"),
     "whale-habitat": ("Whale habitat study", "field-studies"),
-    "ocean-stories": ("Ocean stories", "field-studies"),
     "axial-seamount": ("Axial Seamount study", "field-studies"),
 }
 CATALOG_LANES = {"try-forecast": "ocean-physics", "try-ocean-color": "satellite"}
@@ -44,9 +44,6 @@ SECTION_LINKS = {
     "whale-habitat": (("Survey models", "models"), ("2010 shift", "shift"), ("Forecasts", "forecasts")),
     "axial-seamount": (("Earthquakes", "location"), ("Pretraining", "pretraining"), ("Whale calls", "whales"),
                        ("Volcano", "volcano")),
-    "ocean-stories": (("Whales", "whales"), ("Fish", "fish"), ("Salmon", "salmon"), ("Plankton", "plankton"),
-                      ("Weather", "weather"), ("Forecasts", "forecasts"),
-                      ("Q&A", "questions")),
 }
 REPORT_TEMPLATES = {
     "pioneer_playback": ROOT / "pioneer_playback.html.in",

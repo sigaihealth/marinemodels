@@ -52,11 +52,27 @@ footer a{color:inherit}
 .ocean-context .ocean-current, .ocean-context .ocean-local-label { font-weight: 650; }
 .ocean-skip { position: absolute; left: .5rem; top: -7rem; padding: .6rem 1rem; z-index: 10; background: white; color: #163c36; }
 .ocean-skip:focus { top: .5rem; }
-@media (max-width: 46rem) {
-  .ocean-header .ocean-bar { display: grid; gap: 0; padding-block: .45rem; }
-  .ocean-header nav { column-gap: 1.05rem; }
+@media (max-width: 61rem) {
+  .ocean-header .ocean-bar { column-gap: 1rem; }
+  .ocean-header nav { column-gap: clamp(.75rem, 5vw - 1.65rem, 1.35rem); }
+  .ocean-header nav a { font-size: clamp(.84rem, 1.7vw, .96rem); }
+}
+@media (max-width: 50rem) {
+  .ocean-header .ocean-bar { width: calc(100% - 2.5rem); }
+}
+@media (max-width: 47rem) {
+  .ocean-header .ocean-bar { width: 91%; display: grid; grid-template-columns: 1fr; gap: 0; padding-block: .45rem; }
   .ocean-header .ocean-brand { width: max-content; min-height: 2.125rem; }
+  .ocean-header nav { justify-content: space-between; }
+  .ocean-header nav a { min-height: 2.75rem; font-size: .875rem; }
   .ocean-context .ocean-bar { gap: 0 1rem; }
+}
+@media (max-width: 42rem) {
+  .ocean-header nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: .625rem; }
+  .ocean-header nav a { font-size: clamp(.875rem, 3.9vw, .96rem); }
+}
+@media (max-width: 22rem) {
+  .ocean-header nav { grid-template-columns: repeat(2, 1fr); }
 }
 @media print { .ocean-header, .ocean-context, .ocean-skip { display: none; } }
 </style>
@@ -68,6 +84,7 @@ footer a{color:inherit}
   <a class="ocean-brand" href="https://ocean.sig.ai/" aria-label="SIG.AI Ocean home">SIG.AI<span>Ocean</span></a>
   <nav aria-label="Main navigation">
     <a href="https://ocean.sig.ai/world-model.html">World model</a>
+    <a href="https://ocean.sig.ai/ocean-stories.html">Ocean stories</a>
     <a href="https://ocean.sig.ai/model-catalog.html">Model workspace</a>
     <a href="https://ocean.sig.ai/plankton-lab.html">Plankton lab</a>
     <a href="https://ocean.sig.ai/field-studies.html" aria-current="location">Field studies</a>
