@@ -8,3 +8,5 @@
 .table-scroll+ul,.table-scroll+p{margin-top:1.2rem}
 .card-section ul+p{margin-top:1.2rem}
 .study-figure+.table-scroll{margin-top:1.8rem}
+.table-scroll+.table-scroll{margin-top:1.4rem}
+.ranges td{white-space:nowrap}
