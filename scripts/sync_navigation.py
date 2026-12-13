@@ -34,6 +34,7 @@ PAGES = {
     "v4277": ("Ventana V4277", "field-studies"),
     "whale-habitat": ("Whale habitat study", "field-studies"),
     "ocean-stories": ("Ocean stories", "field-studies"),
+    "axial-seamount": ("Axial Seamount study", "field-studies"),
 }
 CATALOG_LANES = {"try-forecast": "ocean-physics", "try-ocean-color": "satellite"}
 SECTION_LINKS = {
@@ -41,6 +42,8 @@ SECTION_LINKS = {
                     ("Shelf emulator", "shelf-emulator")),
     "pioneer-storm": (("Observations", "observations"), ("Pioneer models", "models"), ("Roadmap", "roadmap")),
     "whale-habitat": (("Survey models", "models"), ("2010 shift", "shift"), ("Forecasts", "forecasts")),
+    "axial-seamount": (("Earthquakes", "location"), ("Pretraining", "pretraining"), ("Whale calls", "whales"),
+                       ("Volcano", "volcano")),
     "ocean-stories": (("Whales", "whales"), ("Fish", "fish"), ("Salmon", "salmon"), ("Plankton", "plankton"),
                       ("Weather", "weather"), ("Forecasts", "forecasts"),
                       ("Q&A", "questions")),

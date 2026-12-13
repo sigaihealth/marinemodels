@@ -9,6 +9,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://ocean.sig.ai/axial-seamount.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/axial-location-error.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/axial-uplift-earthquakes.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ocean.sig.ai/collaborate.html</loc>
     <image:image>
       <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
