@@ -21,6 +21,25 @@
 <meta name="twitter:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ocean.sig.ai/#website","name":"SIG.AI Ocean","url":"https://ocean.sig.ai/","inLanguage":"en","publisher":{"@id":"https://ocean.sig.ai/#organization"}},{"@type":"Organization","@id":"https://ocean.sig.ai/#organization","name":"SIG.AI","url":"https://ocean.sig.ai/","email":"ocean@sig.ai","sameAs":["https://github.com/sigaihealth"]}]}</script>
 <!-- ocean-sharing:end -->
+<style>
+#ocean-film { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+#ocean-film video, #ocean-film button { grid-area: 1 / 1; border-radius: .5rem; }
+#ocean-film button {
+  position: relative; border: 0; cursor: pointer; padding: 4%; color: white; font: 600 1rem var(--sans);
+  background: linear-gradient(transparent 55%, #031d2d99), #123956 url("media/one-ocean.jpg") center / auto 134% no-repeat;
+}
+#ocean-film button:not([hidden]) { display: flex; align-items: flex-end; }
+#ocean-film button span { display: flex; align-items: center; gap: .8rem; }
+#ocean-film button svg { width: clamp(2.6rem, 4vw, 3.5rem); background: var(--sun); border-radius: 50%; fill: var(--marine); }
+#ocean-film button:hover svg { background: var(--foam); }
+#ocean-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+#ocean-film :focus-visible, .sample-preview summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 5px; }
+#ocean-film figcaption { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; margin-top: .7rem; color: var(--mint); font-size: .92rem; }
+#ocean-film figcaption span:first-child { color: var(--foam); font: 1.85rem/1.1 var(--serif); }
+.sample-preview { margin-top: .8rem; }
+.sample-preview summary { color: var(--muted); font-size: .95rem; font-weight: 600; cursor: pointer; }
+.sample-preview .instrument-plate { margin-top: .8rem; }
+</style>
 </head>
 <body><a class="skip" href="#main">Skip to main content</a>
 <div class="masthead"><!-- ocean-nav:start -->
@@ -37,11 +56,39 @@
 <!-- ocean-nav:end --></div>
 <main id="main"><div class="cover"><section class="hub-hero wrap">
 <div><h1>Ocean models,<br>ready to try.</h1><p class="standfirst">Run a model on a sample, inspect its evidence, and bring another researcher into the experiment.</p><div class="hub-actions"><a class="primary" href="plankton-lab.html">Open the plankton lab</a><a class="text-link" href="world-model.html">Explore the ocean world model</a></div></div>
-<figure class="instrument-plate"><div class="plate-header"><span>Pioneer microscope</span><span>7 m depth</span></div><a class="plate-images" href="plankton-lab.html" aria-label="Open the plankton lab for these microscope images"><img src="assets/D20260201T002546_IFCB200_00139.png" width="288" height="138" alt="Small dark particles in water sample 00139"><img src="assets/D20260201T152545_IFCB200_04627.png" width="120" height="74" alt="Cluster of rounded particles in image region 04627"></a><figcaption>Two original image regions from the OOI Pioneer mooring, February 1, 2026. Each view is independently scaled.</figcaption></figure>
+<figure id="ocean-film">
+  <video width="1920" height="1080" controls playsinline preload="none" poster="media/one-ocean.jpg" aria-label="One ocean, a one-minute film by SIG.AI Ocean">
+    <source src="media/one-ocean.mp4" type="video/mp4">
+    <track kind="captions" src="media/one-ocean.vtt" srclang="en" label="English">
+    <a href="media/one-ocean.mp4">Watch One ocean (MP4)</a>
+  </video>
+  <button type="button" hidden aria-label="Play One ocean">
+    <span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 14 35 24 19 34Z"/></svg>Watch film</span>
+  </button>
+  <figcaption><span>One ocean</span> <span>1 min · English CC</span></figcaption>
+  <script>
+    {
+      const film = document.querySelector('#ocean-film video');
+      const play = document.querySelector('#ocean-film button');
+      play.addEventListener('click', () => {
+        play.hidden = true;
+        film.inert = false;
+        film.focus({ preventScroll: true });
+        film.play().catch(() => {}); // Native controls remain available if playback is blocked.
+      }, { once: true });
+      film.inert = true;
+      play.hidden = false;
+    }
+  </script>
+</figure>
 </section></div>
 <section class="wrap hub-section hub-split hub-stories"><div><p class="eyebrow">Ocean stories</p><h2>Whales, fish and<br> a warming sea.</h2></div><div><p class="lede">Right whales seen half as often after 2010, fish that follow their temperature north and fish that stay put, one young salmon in 550 making it home. Nine illustrated stories, each with our data, our model’s output and the hypothesis we will test next.</p><a class="text-link" href="ocean-stories.html">Read the ocean stories</a></div></section>
 <section class="wrap hub-section"><h2>Start an experiment</h2><div class="hub-tools hub-trials">
-<article><span class="tool-kind">Microscope imagery</span><h3><a href="sigai-plankton.html">SIG.AI Plankton Classifier</a></h3><p>Choose a Pioneer sample or send your own microscope crop for three suggestions across 101 categories. Explore other methods in the <a href="plankton-lab.html">plankton lab</a>.</p></article>
+<article><span class="tool-kind">Microscope imagery</span><h3><a href="sigai-plankton.html">SIG.AI Plankton Classifier</a></h3><p>Choose a Pioneer sample or send your own microscope crop for three suggestions across 101 categories. Explore other methods in the <a href="plankton-lab.html">plankton lab</a>.</p>
+<details class="sample-preview">
+  <summary>View two Pioneer microscope images</summary>
+  <figure class="instrument-plate"><div class="plate-header"><span>Pioneer microscope</span><span>7 m depth</span></div><a class="plate-images" href="plankton-lab.html" aria-label="Open the plankton lab for these microscope images"><img src="assets/D20260201T002546_IFCB200_00139.png" width="288" height="138" alt="Small dark particles in water sample 00139"><img src="assets/D20260201T152545_IFCB200_04627.png" width="120" height="74" alt="Cluster of rounded particles in image region 04627"></a><figcaption>Two original image regions from the OOI Pioneer mooring, February 1, 2026. Each view is independently scaled.</figcaption></figure>
+</details></article>
 <article><span class="tool-kind">Browser calculation</span><h3><a href="try-ocean-color.html">Ocean color</a></h3><p>Change the satellite reflectance inputs and see how a published band-ratio model estimates chlorophyll.</p></article>
 <article><span class="tool-kind">ROV imagery</span><h3><a href="visual-transect.html">Visual transect review</a></h3><p>Follow animals through two seafloor clips. Compare model sightings with expert annotations and inspect where a track changes identity. <a href="v4277.html">Review detector misses on dive V4277</a>.</p></article>
 <article><span class="tool-kind">Forecast output</span><h3><a href="try-forecast.html">Ocean physics</a></h3><p>Explore an archived Mercator GLONET forecast. Read the predicted fields alongside their units, valid times and source.</p></article>
