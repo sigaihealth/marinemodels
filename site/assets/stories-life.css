@@ -1,0 +1,60 @@
+/* Salmon. Keep both eras on the same scale and give the fish room to turn. */
+#salmon .sl-school {
+  position:relative; isolation:isolate; overflow:hidden; margin:.9rem 0;
+  background:radial-gradient(ellipse at 78% 0,#215958,transparent 68%),#0b3438;
+  border-radius:10px; color:#ffda96; container-type:inline-size;
+}
+#salmon .sl-school svg {display:block;width:100%;height:auto;max-height:290px}
+#salmon .sl-rate {
+  position:absolute; left:5%; top:0; height:31%; display:flex;flex-direction:column;
+  justify-content:center; font:550 clamp(.7rem,3.7cqw,1rem)/1.2 var(--sans);color:#e5f5ee;
+}
+#salmon .sl-rate strong {font:400 clamp(1.5rem,10.4cqw,3rem)/1 var(--serif);color:#ffda96}
+#salmon .sl-home ellipse {opacity:0}
+#salmon .sl-home:not(.sl-extra) ellipse, #salmon .sl-early .sl-home ellipse {opacity:1}
+#salmon .sl-home:not(.sl-extra) use, #salmon .sl-early .sl-home use {fill:#ffda96;transform:scale(-1.12,1.5);stroke:#ffda96;stroke-width:.5}
+#salmon .sl-row {transform-origin:center}
+
+/* The track is 24 days wide, with the central tick marking no change. */
+#plankton .sl-temperature, #plankton .sl-fit-label, #plankton .sl-scale {
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:.15rem .45rem;line-height:1.3; font-size:.92rem;
+}
+#plankton .sl-temperature {font-weight:550;margin:.85rem 0 0}
+#plankton .sl-temperature strong {color:#0c675f}
+#plankton #sl-april {display:block;width:100%;height:2.6rem;margin:0;cursor:pointer;accent-color:#10776f}
+#plankton #sl-april:focus-visible {outline:3px solid #bd791a;outline-offset:2px}
+#plankton .sl-scale {font-size:.765rem;font-weight:550;color:#425f5f}
+#plankton .sl-comparison {
+  border-radius:10px;background:linear-gradient(145deg,#e7f2ee,#f5f7ef);
+  padding:1rem 4% .85rem;margin:1rem 0; overflow:hidden;
+}
+#plankton .sl-fit {--sl-color:#10776f}
+#plankton .sl-model {--sl-color:#bd791a;margin-top:.9rem}
+#plankton .sl-fit-label {font-size:.86rem; font-weight:550}
+#plankton .sl-fit-label strong {color:#08665d;font-variant-numeric:tabular-nums}
+#plankton .sl-model strong {color:#85510b}
+#plankton .sl-track {position:relative;margin:.25rem 6%;height:66px;color:var(--sl-color)}
+#plankton .sl-days {position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between}
+#plankton .sl-days i {width:1px;height:10px;background:#95afaa}
+#plankton .sl-days i:nth-child(3n+1) {height:18px}
+#plankton .sl-days i:nth-child(13) {height:38px;background:#567874}
+#plankton .sl-days::before {content:'';position:absolute;width:100%;height:1px;background:#95afaa}
+#plankton .sl-distance {
+  position:absolute;top:calc(50% - 2px);height:4px;background:currentColor;
+  left:min(50%,var(--sl-position));right:min(50%,calc(100% - var(--sl-position)));
+}
+#plankton .sl-bloom {
+  position:absolute;top:50%;left:var(--sl-position);width:min(29%,72px);transform:translate(-50%,-50%);
+}
+#plankton .sl-bloom svg {width:100%;height:auto;display:block;overflow:visible}
+
+@media (prefers-reduced-motion:no-preference) {
+  #salmon.is-in-view .sl-row {animation:sl-arrive .9s var(--sl-delay) both}
+  #salmon.is-in-view .sl-home ellipse {transition:opacity .4s}
+  #salmon.is-in-view .sl-home use {transition:transform .55s,fill .3s}
+  #plankton.is-in-view .sl-cells {animation:sl-open 1.2s both}
+  #plankton.is-in-view .sl-bloom,#plankton.is-in-view .sl-distance {transition:left .28s ease-out,right .28s ease-out}
+}
+@keyframes sl-arrive {from {transform:translateX(-8%);opacity:.1}}
+@keyframes sl-open {from {transform:scale(.2) rotate(-45deg);opacity:.1}}

@@ -1,0 +1,158 @@
+.sf-chart {
+  --sf-ink: #0b3438;
+  --sf-tint: #10776f;
+  --sf-mist: #e7f2ee;
+  color: var(--sf-ink);
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.sf-chart .si-options { margin-block: .85rem 1rem; }
+.sf-chart .sf-plot { margin-bottom: 1rem; }
+.sf-axis {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  color: #446762;
+  font-size: .74rem;
+  line-height: 1.25;
+  margin-bottom: .4rem;
+}
+.sf-axis span {
+  position: absolute;
+  left: var(--sf-origin);
+  transform: translateX(-50%);
+  font-weight: 700;
+  color: var(--sf-ink);
+}
+.sf-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .29rem .5rem;
+  align-items: center;
+  padding-block: .36rem;
+  font-size: clamp(.8rem, 3.65cqi, .94rem);
+  line-height: 1.26;
+  font-weight: 500;
+}
+.sf-row strong { font-weight: 700; color: var(--sf-text, #0d7068); }
+.sf-track {
+  position: relative;
+  grid-column: 1 / -1;
+  background: var(--sf-mist);
+  height: .4rem;
+  border-radius: .4rem;
+}
+.sf-track::after {
+  content: '';
+  position: absolute;
+  inset: -3px auto -3px var(--sf-origin);
+  border-left: 1px solid var(--sf-ink);
+}
+.sf-track i {
+  position: absolute;
+  height: 100%;
+  border-radius: .4rem;
+  left: var(--sf-start, 0);
+  width: var(--sf-length);
+  background: var(--sf-tint);
+  transform-origin: left;
+}
+.sf-shifts .sf-track { margin-inline: .22rem; }
+.sf-shifts .sf-axis { margin-inline: .22rem; }
+.sf-shifts .sf-track i::before {
+  content: '';
+  position: absolute;
+  width: .61rem;
+  height: .61rem;
+  background: inherit;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px white;
+}
+.sf-south .sf-track i { transform-origin: right; }
+.sf-south .sf-track i::before { left: 0; right: auto; transform: translate(-50%,-50%); }
+.sf-model .sf-track i::before { border-radius: 1px; transform: translate(50%, -50%) rotate(45deg); }
+.sf-model, .sf-below { --sf-tint: #bd791a; --sf-text: #885109; }
+.sf-depleted { --sf-tint: #b95640; --sf-text: #a44230; }
+.sf-muted { --sf-tint: #bfceca; --sf-text: #59716e; color: #59716e; }
+
+.sf-temperatures { margin-block: 1rem 1.5rem; }
+.sf-warmer { --sf-tint: #b95640; }
+.sf-epochs {
+  display: flex;
+  justify-content: space-between;
+  color: #446762;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.sf-specimen {
+  align-self: center;
+  width: 30%;
+  max-width: 7.25rem;
+  color: #10776f;
+  fill: #dbefe9;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sf-epochs span:last-child { text-align: right; }
+.sf-epochs b {
+  display: block;
+  color: var(--sf-ink);
+  font: 400 clamp(1.85rem, 9cqi, 2.65rem)/1.2 var(--serif);
+  letter-spacing: -.025em;
+}
+.sf-slope {
+  position: relative;
+  height: clamp(8rem, 41cqi, 11rem);
+  margin: 1.15rem 9% 0 calc(9% + .75rem);
+}
+.sf-slope > div {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed #c6dcd7;
+}
+.sf-slope > div span {
+  position: absolute;
+  right: calc(100% + .75rem);
+  transform: translateY(-50%);
+  color: #446762;
+  font-size: .75rem;
+}
+.sf-slope svg { position: absolute; width: 100%; height: 100%; overflow: visible; }
+.sf-slope line { vector-effect: non-scaling-stroke; stroke-width: 2px; stroke: #bed6d0; }
+.sf-slope line.sf-focus { stroke: var(--sf-tint); stroke-width: 4px; }
+.sf-slope i {
+  position: absolute;
+  width: .96rem;
+  height: .96rem;
+  border: 3px solid var(--sf-tint);
+  border-radius: 50%;
+  background: white;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+.sf-slope i:last-child { left: 100%; background: var(--sf-tint); }
+
+@container (max-width: 19.5rem) {
+  .sf-chart .si-options { gap: .25rem; }
+  .sf-chart .si-options button { font-size: .8rem; padding-inline: .52rem; }
+  .sf-shifts .sf-axis { font-size: .65rem; }
+  .sf-row { padding-block: .3rem; }
+  .sf-shifts .sf-axis, .sf-shifts .sf-track { margin-inline: .32rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story.is-in-view .sf-track i {
+    animation: sf-extend .48s cubic-bezier(.2,.72,.15,1) calc(var(--sf-i) * 45ms) backwards;
+  }
+  .sf-track i { transition: width .4s ease, left .4s ease, background-color .28s; }
+  .sf-specimen { animation: sf-surface .5s ease-out; }
+  .sf-row, .sf-row strong { transition: color .28s; }
+  .story.is-in-view .sf-focus { animation: sf-draw .65s ease-out; }
+}
+@keyframes sf-extend { from { transform: scaleX(0); } }
+@keyframes sf-draw { from { clip-path: inset(-1rem 100% -1rem -1rem); } to { clip-path: inset(-1rem); } }
+@keyframes sf-surface { from { transform: translateY(3px); opacity: .3; } }
