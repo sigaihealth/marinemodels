@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#092e34">
-  <meta name="description" content="Six ways to read earthquakes, fin whale calls and slow volcanic uplift from the cabled seafloor array at Axial Seamount, including a model pretrained on brain recordings, scored on the same held-out week.">
+  <meta name="description" content="Six ways to read earthquakes, fin whale calls and slow volcanic uplift from the cabled seafloor array at Axial Seamount, including a model pretrained on brain recordings, scored on the same held-out earthquakes.">
   <title>Axial Seamount study · SIG.AI Ocean</title>
   <link rel="preload" href="assets/fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/ocean.css">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SIG.AI Ocean">
 <meta property="og:title" content="Axial Seamount study · SIG.AI Ocean">
-<meta property="og:description" content="Six ways to read earthquakes, fin whale calls and slow volcanic uplift from the cabled seafloor array at Axial Seamount, including a model pretrained on brain recordings, scored on the same held-out week.">
+<meta property="og:description" content="Six ways to read earthquakes, fin whale calls and slow volcanic uplift from the cabled seafloor array at Axial Seamount, including a model pretrained on brain recordings, scored on the same held-out earthquakes.">
 <meta property="og:url" content="https://ocean.sig.ai/axial-seamount.html">
 <meta property="og:image" content="https://ocean.sig.ai/assets/ocean-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Axial Seamount study · SIG.AI Ocean">
-<meta name="twitter:description" content="Six ways to read earthquakes, fin whale calls and slow volcanic uplift from the cabled seafloor array at Axial Seamount, including a model pretrained on brain recordings, scored on the same held-out week.">
+<meta name="twitter:description" content="Six ways to read earthquakes, fin whale calls and slow volcanic uplift from the cabled seafloor array at Axial Seamount, including a model pretrained on brain recordings, scored on the same held-out earthquakes.">
 <meta name="twitter:image" content="https://ocean.sig.ai/assets/ocean-share.jpg">
 <meta name="twitter:image:alt" content="SIG.AI Ocean research workspaces with an illustrated ocean cross-section.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ocean.sig.ai/"},{"@type":"ListItem","position":2,"name":"Field studies","item":"https://ocean.sig.ai/field-studies.html"},{"@type":"ListItem","position":3,"name":"Axial Seamount study","item":"https://ocean.sig.ai/axial-seamount.html"}]}</script>
@@ -53,33 +53,33 @@
   <div class="cover"><div class="wrap card-intro">
     <p class="eyebrow station">Northeast Pacific · OOI Regional Cabled Array · 2022–2026</p>
     <h1>Axial Seamount study</h1>
-    <p class="standfirst">Axial Seamount is an underwater volcano about 480 km off Oregon. Eight seafloor stations, cabled to shore, record its earthquakes, the calls of passing fin whales and the slow rise of its floor. Meta’s Universal Brain Model learns to read many brain sensors at once, so we asked whether the same recipe can read a seafloor array. We tested it against five other approaches, each scored on the same held-out week.</p>
+    <p class="standfirst">Axial Seamount is an underwater volcano about 480 km off Oregon. Eight seafloor stations, cabled to shore, record its earthquakes, the calls of passing fin whales and the slow rise of its floor. Meta’s Universal Brain Model learns to read many brain sensors at once, so we asked whether the same recipe can read a seafloor array. We tested it against five other approaches, each scored on the same held-out earthquakes.</p>
     <div class="card-actions"><a class="primary" href="#location">Locating earthquakes</a><a class="text-link" href="#pretraining">What pretraining buys</a><a class="text-link" href="#whales">Fin whale calls</a><a class="text-link" href="#volcano">The volcano’s slow rise</a></div>
   </div></div>
 
   <section class="wrap card-section" id="findings" aria-labelledby="findings-title">
     <h2 id="findings-title">What we found</h2>
     <ul>
-      <li><strong>Pretraining pays when labels are scarce.</strong> A model that first learned from three months of unlabelled recordings located earthquakes to about 1.0 km after seeing only 100 located examples. The same network without that head start managed 1.5 km, little better than guessing the average place (1.7 km). A plain spectrogram fit did about as well as the pretrained model (1.1 km), so the gain is over other networks, not over the simplest method.</li>
-      <li><strong>With thousands of labels, pretraining stops mattering.</strong> Trained on all 7,524 located earthquakes, three different networks reached about 0.6 km (0.57 to 0.71 km across two training lengths), pretrained or not.</li>
+      <li><strong>Pretraining pays when labels are scarce.</strong> A model that first learned from three months of unlabelled recordings located earthquakes to about 1.1 km after seeing only 100 located examples. The same network without that head start managed 1.7 km, no better than guessing the average place (1.6 km). A plain spectrogram fit did nearly as well as the pretrained model (1.2 km), so the gain is over other networks, not over the simplest method.</li>
+      <li><strong>With thousands of labels, pretraining stops mattering.</strong> Trained on all 7,524 located earthquakes, three different networks reached 0.66 to 0.69 km, pretrained or not, and the plain spectrogram fit reached 0.72 km.</li>
       <li><strong>Brain weights gave no lasting advantage.</strong> Starting from Meta’s brain-trained weights helped early in training, but a model started from random weights and trained longer caught up.</li>
       <li><strong>An existing whale model works without any of our labels.</strong> Google’s multispecies whale model separated our windows with fin whale calls from those without at AUC 0.945.</li>
       <li><strong>The volcano’s slow state needs no waveform model.</strong> Seafloor pressure and the earthquake catalog show the floor rising again since 2024 and earthquakes up about sevenfold.</li>
     </ul>
-    <p>These are first results from untuned runs on one volcano and one test week. The <a href="#limits">limitations</a> say what that leaves open.</p>
+    <p>These are first results from untuned runs on one volcano and about two weeks of test earthquakes. The <a href="#limits">limitations</a> say what that leaves open.</p>
   </section>
 
   <section class="wrap card-section" id="location" aria-labelledby="location-title">
     <h2 id="location-title">Locating earthquakes</h2>
     <p>The array is eight stations of the NSF Ocean Observatories Initiative, on and around the caldera: 36 channels of seismometers, accelerometers and three hydrophones, sampled 200 times a second. Lamont-Doherty Earth Observatory publishes a catalog of the earthquakes they record, most of them near magnitude 0.</p>
-    <p>The test: given 8 seconds of the 36 channels around a catalogued earthquake, say where it was. Each method learns from earthquakes between 1 August and 14 November 2026 and is scored on 228 earthquakes from 15 to 21 November. The score is the median horizontal distance from the catalog’s location.</p>
+    <p>The test: given 8 seconds of the 36 channels around a catalogued earthquake, say where it was. Each method learns from earthquakes between 1 August and 14 November 2026 and is scored on later earthquakes it has not seen. The score is the median horizontal distance from the catalog’s location. Every method was scored on 228 earthquakes from 15 to 21 November. The four main methods were then run again and scored on 560 earthquakes from 15 to 30 November; the chart and the second table show that wider test.</p>
     <figure class="study-figure">
-      <img src="assets/axial-location-error.svg" width="1200" height="620" loading="lazy" alt="Line chart of median earthquake location error against the number of labelled earthquakes used for training, from 100 to 7,524, for five methods and a guessing baseline">
-      <figcaption>Median horizontal error on the 228 test earthquakes, by how many located earthquakes each method trained on. At 7,524 the chart shows the better of two training lengths for each network. The dotted line is the error from always guessing the average place.</figcaption>
+      <img src="assets/axial-location-error.svg" width="1200" height="620" loading="lazy" alt="Line chart of median earthquake location error against the number of labelled earthquakes used for training, from 100 to 7,524, for four methods and a guessing baseline">
+      <figcaption>Median horizontal error on 560 test earthquakes from 15 to 30 November, by how many located earthquakes each method trained on. At 7,524 each network’s two training lengths are averaged. The dotted line is the error from always guessing the average place.</figcaption>
     </figure>
     <div class="table-scroll">
       <table>
-        <caption>Median horizontal error in km on 228 held-out earthquakes · lower is better · 7,524 column: two training lengths</caption>
+        <caption>First test week: median horizontal error in km on 228 earthquakes, 15 to 21 November · lower is better · 7,524 column: two training lengths</caption>
         <thead><tr><th scope="col">Method</th><th scope="col">100 labels</th><th scope="col">1,000</th><th scope="col">4,000</th><th scope="col">7,524</th></tr></thead>
         <tbody>
           <tr><th scope="row">Guess the average place</th><td>1.70</td><td>1.70</td><td>1.71</td><td></td></tr>
@@ -94,11 +94,25 @@
         </tbody>
       </table>
     </div>
+    <div class="table-scroll">
+      <table>
+        <caption>Wider test: median horizontal error in km on 560 earthquakes, 15 to 30 November, with 95% ranges from resampling the test earthquakes · 7,524 column: average of two training lengths</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">100 labels</th><th scope="col">1,000</th><th scope="col">4,000</th><th scope="col">7,524</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Guess the average place</th><td>1.63</td><td>1.64</td><td>1.65</td><td>1.65</td></tr>
+          <tr><th scope="row">Spectrogram of each channel, linear fit</th><td>1.20 (1.12–1.29)</td><td>0.77 (0.71–0.82)</td><td>0.75 (0.71–0.81)</td><td>0.72 (0.67–0.78)</td></tr>
+          <tr><th scope="row">Location network trained on labels</th><td>1.61 (1.51–1.69)</td><td>1.24 (1.13–1.35)</td><td>0.75 (0.69–0.81)</td><td>0.69 (0.64–0.76)</td></tr>
+          <tr><th scope="row">Spectrogram-pretrained model, fine-tuned</th><td>1.11 (1.03–1.20)</td><td>0.77 (0.73–0.84)</td><td>0.76 (0.70–0.81)</td><td>0.69 (0.62–0.74)</td></tr>
+          <tr><th scope="row">Same network, no pretraining</th><td>1.67 (1.58–1.77)</td><td>0.85 (0.81–0.91)</td><td>0.72 (0.66–0.79)</td><td>0.66 (0.59–0.70)</td></tr>
+        </tbody>
+      </table>
+    </div>
     <ul>
-      <li><strong>With few labels, two methods lead.</strong> At 100 labels the fine-tuned pretrained model (1.05 km) and the spectrogram fit (1.14 km) are level within the spread between runs, about 0.2 km. Both are well ahead of the location network (1.63 km) and of the fine-tuned network without pretraining (1.54 km). At 1,000 labels the order is the same: 0.75, 0.78, 0.84 and 1.30 km.</li>
-      <li><strong>At 4,000 labels the trained networks converge</strong> at 0.68 to 0.69 km, pretrained or not, and pass the spectrogram fit (0.75 km).</li>
-      <li><strong>With all 7,524 labels the networks overlap.</strong> Each was trained at two lengths. The fine-tuned pretrained model gave 0.65 and 0.57 km, the same network without pretraining 0.59 and 0.63 km, and the location network 0.71 and 0.63 km. Which one leads depends on the training length, and gaps this small are below what 228 test earthquakes can resolve.</li>
-      <li><strong>A plain spectrogram is a strong, cheap baseline.</strong> A linear fit on each channel’s spectrum beat every pretrained model read out the same way, and it took a trained network with thousands of labels to beat it clearly.</li>
+      <li><strong>With few labels, two methods lead.</strong> On the wider test at 100 labels, the fine-tuned pretrained model (1.11 km) and the spectrogram fit (1.20 km) are close. The pretrained model was ahead on three of five draws of the 100 labels, and both move by 0.2 to 0.3 km with the draw. Both are well ahead of the location network (1.61 km) and of the fine-tuned network without pretraining (1.67 km). At 1,000 labels the first two are level at 0.77 km, ahead of 0.85 and 1.24 km.</li>
+      <li><strong>At 4,000 labels all four methods converge</strong> at 0.72 to 0.76 km, pretrained or not.</li>
+      <li><strong>With all 7,524 labels the methods overlap.</strong> Each network was trained at two lengths. Averaged over both, the fine-tuned pretrained model reached 0.69 km, the same network without pretraining 0.66 km, the location network 0.69 km and the spectrogram fit 0.72 km. Which network leads depends on the training length, and repeat runs of one setting moved by up to 0.07 km, so gaps under about 0.1 km are not resolved.</li>
+      <li><strong>The first week flattered the networks.</strong> On the first 228 test earthquakes the best network run reached 0.57 km. The same setting gave 0.61 km when run again, and 0.69 km on the nine days that followed.</li>
+      <li><strong>A plain spectrogram is a strong, cheap baseline.</strong> A linear fit on each channel’s spectrum beat every pretrained model read out the same way, and with every label the trained networks were ahead of it by less than 0.1 km.</li>
       <li><strong>Published pickers were not enough.</strong> We expected off-the-shelf arrival-time pickers to win. On these small earthquakes they found about 6 of 14 possible arrivals and located 181 of the 228 test earthquakes, to 0.74 km; over all 228, 0.88 km.</li>
     </ul>
   </section>
@@ -107,10 +121,10 @@
     <h2 id="pretraining-title">What pretraining buys</h2>
     <p>Pretraining means hiding most of a recording and training a model to fill in what is hidden, with no labels. Meta’s Universal Brain Model does this for brain recordings from many sensors at known positions. We ran the same recipe on three months of Axial recordings, with the stations’ positions in place of electrode positions, in two ways: starting from Meta’s brain-trained weights, and starting from random weights.</p>
     <ul>
-      <li><strong>Brain start against random start.</strong> After the same training the brain start was slightly ahead on location (0.85 km against 0.91 km). A random start trained four times longer closed most of that gap (0.87 km). On whale calls the random start was level or ahead.</li>
+      <li><strong>Brain start against random start.</strong> After the same training the brain start was slightly ahead on location in the first test week (0.85 km against 0.91 km). A random start trained four times longer closed most of that gap (0.87 km). On whale calls the random start was level or ahead.</li>
       <li><strong>Predicting spectrograms works better than predicting waveforms.</strong> A model one-fifth the size, trained for 8 minutes to fill in hidden patches of the spectrogram, matched the waveform models that took one to three hours (0.81 km).</li>
-      <li><strong>The benefit shows when the whole model is fine-tuned.</strong> Read out with a linear fit, no pretrained model beat the plain spectrogram. Fine-tuned on located earthquakes, the spectrogram-pretrained model cut the error at 100 labels from 1.54 km without pretraining to 1.05 km, and at 1,000 labels from 0.84 km to 0.75 km. At 4,000 labels pretraining made no difference (0.68 and 0.69 km), and with all 7,524 the two overlap.</li>
-      <li><strong>Shorter time steps did not help.</strong> A second spectrogram model with quarter-second steps and six times the training time gave the same results when fine-tuned (1.00 and 0.75 km at 100 and 1,000 labels, against 1.05 and 0.75 km).</li>
+      <li><strong>The benefit shows when the whole model is fine-tuned.</strong> Read out with a linear fit, no pretrained model beat the plain spectrogram. Fine-tuned on located earthquakes, the spectrogram-pretrained model cut the error at 100 labels from 1.67 km without pretraining to 1.11 km, and at 1,000 labels from 0.85 km to 0.77 km, on the wider test. From 4,000 labels up, pretraining made no difference.</li>
+      <li><strong>Shorter time steps did not help.</strong> A second spectrogram model with quarter-second steps and six times the training time gave the same results when fine-tuned and scored on the first test week (1.00 and 0.75 km at 100 and 1,000 labels, against 1.05 and 0.75 km).</li>
     </ul>
     <p>So the idea carries over from brains to the seafloor, but the brain weights themselves do not: what helped was pretraining on the ocean recordings.</p>
   </section>
@@ -169,10 +183,10 @@
   <section class="wrap card-section" id="limits" aria-labelledby="limits-title">
     <h2 id="limits-title">Limitations</h2>
     <ul>
-      <li><strong>One week of test earthquakes.</strong> With 228 test earthquakes and two or three runs per setting, differences under about 0.05 km are not meaningful.</li>
+      <li><strong>About two weeks of test earthquakes.</strong> With 560 test earthquakes and two to five runs per setting, differences under about 0.1 km between networks are not meaningful. The linear readouts and the pickers were scored on the first week only (228 earthquakes).</li>
       <li><strong>The catalog is the reference.</strong> Its locations come from another model, so “error” here means distance from the catalog, not from the true source.</li>
       <li><strong>Isolated earthquakes only.</strong> Swarms, where earthquakes overlap, are the harder and more interesting case and are not tested.</li>
-      <li><strong>Depth is barely resolved.</strong> The best methods were off by a median 0.36 to 0.40 km in depth, against 0.52 km for guessing the average depth.</li>
+      <li><strong>Depth is barely resolved.</strong> The best methods were off by a median of about 0.4 km in depth, against 0.54 km for guessing the average depth.</li>
       <li><strong>Whale labels are ours.</strong> The labels come from an AI assistant reading spectrograms for us; no whale acoustics expert has checked them. Google’s blue whale class fired on nearly every window, and we have not established whether that is real calling or an effect of our low sample rate.</li>
       <li><strong>Raw pressure.</strong> The uplift figures are not corrected for sensor drift, which the instrument teams correct with repeat surveys.</li>
       <li><strong>Not for hazard use.</strong> These are research results. They do not replace the monitoring and forecasts of the scientists who run the observatory.</li>
