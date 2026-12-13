@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-13T02:00:00Z",
-  "retrieved_at": "2026-12-13T02:07:09Z",
+  "as_of": "2026-12-13T19:00:00Z",
+  "retrieved_at": "2026-12-13T19:18:26Z",
   "ctd_through": "2026-11-26T03:00:00Z",
   "currents_through": "2026-11-26T03:00:00Z",
-  "tides_through": "2026-12-13T23:00:00Z",
-  "waves_through": "2026-12-13T02:00:00Z",
+  "tides_through": "2026-12-14T23:00:00Z",
+  "waves_through": "2026-12-13T19:00:00Z",
   "wave_bounds_source": {
     "catalog": "https://thredds.cdip.ucsd.edu/thredds/catalog/cdip/archive/192p1/catalog.xml",
     "catalog_sha256": "66cdb5aab178de592a37f0cc8e326ee041c7bd33a8be191e11960dc9036c8339",
@@ -28,18 +28,18 @@
       {
         "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/192p1_rt.nc",
         "deployment": "192p1_d10",
-        "metadata_sha256": "8986cfccaf061a46e817fb4e7c7d3595d50f3ad596f02b8f544b3f4d0f2bc7df",
-        "time_axis_sha256": "9491404f96358d7ceb70144fa77910129068a57f5bb92ced8e50f5944b3de22d",
+        "metadata_sha256": "ff432fc37dd91be375665b6265c3257e4f33245e04aa38fa8ee9200a8a93fcda",
+        "time_axis_sha256": "220fc9ca402779012d52e7b32c4f889c7b5963b49d72ac181d4ec30db0169d21",
         "chunks": [
           {
-            "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/192p1_rt.nc.ascii?waveTime[0:1:444],waveHs[0:1:444],waveFlagPrimary[0:1:444],waveTimeBounds[0:1:444][0:1:1]",
-            "sha256": "34966799a779260e6371dab59019462dc5ceb35d047ee88b4dfbfb462c2349e2"
+            "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/192p1_rt.nc.ascii?waveTime[0:1:479],waveHs[0:1:479],waveFlagPrimary[0:1:479],waveTimeBounds[0:1:479][0:1:1]",
+            "sha256": "7a54e291e329abc893df71ae6a1fa678e37d7feb7bf9770de593028fc66b4cc3"
           }
         ]
       }
     ],
-    "last_actual_native_time": "2026-12-13T01:26:40Z",
-    "last_qc_pass_native_time": "2026-12-13T01:26:40Z"
+    "last_actual_native_time": "2026-12-13T18:56:40Z",
+    "last_qc_pass_native_time": "2026-12-13T18:56:40Z"
   },
   "critical_missing_wave_hours": [
     "2026-11-26T03:00:00Z",
@@ -50,8 +50,7 @@
     "2026-12-03T16:00:00Z",
     "2026-12-03T17:00:00Z",
     "2026-12-03T18:00:00Z",
-    "2026-12-03T19:00:00Z",
-    "2026-12-13T02:00:00Z"
+    "2026-12-03T19:00:00Z"
   ],
   "pending_single_high_hour": null,
   "sources": {
@@ -72,7 +71,7 @@
         {
           "file": "ctd-2026-12-01--2026-12-13.csv.gz",
           "sha256_csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "url": "https://erddap.dataexplorer.oceanobservatories.org/erddap/tabledap/ooi-cp10cnsm-rid27-03-ctdbpc000.csv?time,sea_water_temperature,sea_water_practical_salinity,sea_water_temperature_qc_agg,sea_water_practical_salinity_qc_agg,depth_reading&time%3E=2026-12-01T00:00:00Z&time%3C2026-12-13T03:00:00Z"
+          "url": "https://erddap.dataexplorer.oceanobservatories.org/erddap/tabledap/ooi-cp10cnsm-rid27-03-ctdbpc000.csv?time,sea_water_temperature,sea_water_practical_salinity,sea_water_temperature_qc_agg,sea_water_practical_salinity_qc_agg,depth_reading&time%3E=2026-12-01T00:00:00Z&time%3C2026-12-13T20:00:00Z"
         }
       ],
       "counts": {
@@ -118,7 +117,7 @@
         }
       ],
       "exactly_on_the_hour": 628,
-      "exclusive_end_utc": "2026-12-13T03:00:00Z",
+      "exclusive_end_utc": "2026-12-13T20:00:00Z",
       "first_hour": "2026-10-31T00:00:00Z",
       "hourly_csv_sha256": "36cef67a6bf7c8aac4f8c27ea5dcb37c1cfed9d539083fa6c0ad1a833b634f98",
       "hours": 628,
@@ -192,7 +191,7 @@
         "accepted_with_nominal_depth_only": 2514
       },
       "requested_start": "2026-10-31T00:00:00Z",
-      "requested_last_issue": "2026-12-13T02:00:00Z",
+      "requested_last_issue": "2026-12-13T19:00:00Z",
       "issue_count": 628,
       "first_issue": "2026-10-31T00:00:00Z",
       "last_issue": "2026-11-26T03:00:00Z",
@@ -209,7 +208,7 @@
           "raw_sha256": "bcdbae1e363d305756d070987dd3e123755e2b33ebbefeef238e3ba417757d46"
         },
         {
-          "url": "https://erddap.dataexplorer.oceanobservatories.org/erddap/tabledap/ooi-cp10cnsm-rid26-04-velpta000.csv?time,eastward_sea_water_velocity,northward_sea_water_velocity,eastward_sea_water_velocity_qc_agg,northward_sea_water_velocity_qc_agg,depth_reading&time%3E=2026-12-01T00:00:00Z&time%3C2026-12-13T02:00:01Z",
+          "url": "https://erddap.dataexplorer.oceanobservatories.org/erddap/tabledap/ooi-cp10cnsm-rid26-04-velpta000.csv?time,eastward_sea_water_velocity,northward_sea_water_velocity,eastward_sea_water_velocity_qc_agg,northward_sea_water_velocity_qc_agg,depth_reading&time%3E=2026-12-01T00:00:00Z&time%3C2026-12-13T19:00:01Z",
           "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ]
@@ -229,15 +228,15 @@
       "product": "hourly astronomical tide predictions (metres, UTC)",
       "validation": "Exactly one finite model prediction per hour; no gaps or observation fills.",
       "first": "2026-10-31T00:00:00Z",
-      "last": "2026-12-13T23:00:00Z",
-      "n_hours": 1056,
+      "last": "2026-12-14T23:00:00Z",
+      "n_hours": 1080,
       "minimum_m": -0.104,
       "maximum_m": 1.398,
       "sources": [
         {
-          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=sigai_pioneer_research&begin_date=20261031&end_date=20261213&datum=MLLW&station=8651370&time_zone=gmt&units=metric&interval=h&format=json",
-          "raw_sha256": "88d493d4d5d8cf6e3ae7eefd012dd22111d1c6f6faa88f34fb29a6b4db822f40",
-          "n_hours": 1056
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=sigai_pioneer_research&begin_date=20261031&end_date=20261214&datum=MLLW&station=8651370&time_zone=gmt&units=metric&interval=h&format=json",
+          "raw_sha256": "aacd0612e0a4dc53728d32ed9a5855b4dbd9fc50a5f1071ec51b7a92b840eb22",
+          "n_hours": 1080
         }
       ],
       "metadata_sha256_by_url": {
@@ -245,7 +244,7 @@
         "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8651370/datums.json?units=metric": "af38527964ad9849f31161e9e6b09999d4ded82c29a38a3d5ac647c69f8eb76f",
         "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8651370/harcon.json?units=metric": "ace14d046df852ff001cb12e2059ba8ce8fddde380570e984aa488e69583e2eb"
       },
-      "tides_csv_sha256": "ca7dd4c3058dc3d3777c3ee81a47e5c8271a14b7dd1a86892180866fb12c7945"
+      "tides_csv_sha256": "66cc865cda7a1bec80a5bb95116b5bf9bbf9817ac76903fa2fbf561840a060b7"
     }
   },
   "deployment_asset_url": "https://raw.githubusercontent.com/oceanobservatories/asset-management/master/deployment/CP10CNSM_Deploy.csv",
@@ -253,8 +252,8 @@
   "data_sha256": {
     "ctd_hourly.csv": "36cef67a6bf7c8aac4f8c27ea5dcb37c1cfed9d539083fa6c0ad1a833b634f98",
     "currents.csv": "7fa31616a72302b248f7fd5bddd1a189fc35df8e534edc92067d719b4812a23b",
-    "events.csv": "8eeb9fa593b6993b69cc04d6aca81c8dca6d8700584bbcbf4e6fdf477ddd7a7c",
-    "tides.csv": "ca7dd4c3058dc3d3777c3ee81a47e5c8271a14b7dd1a86892180866fb12c7945",
-    "wave_hourly.csv": "839332a26e14e54bf7a1c416653e85ce64b5c404e0ec035eecd43ad9363466a5"
+    "events.csv": "e5b6f7bad5ddf80abf9cdea7800d7d8fc5c1664c5f2a64639643a15a55180c7e",
+    "tides.csv": "66cc865cda7a1bec80a5bb95116b5bf9bbf9817ac76903fa2fbf561840a060b7",
+    "wave_hourly.csv": "f11b77779df85c9e06b6c208049375a497396ac6f0c9933596388086cc0f65e9"
   }
 }
