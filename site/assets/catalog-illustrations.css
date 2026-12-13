@@ -1,0 +1,61 @@
+.ci-container { container-type:inline-size; min-width:0; }
+.ci-panel {
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(0,52fr) minmax(0,48fr);
+  gap:clamp(18px,3.2cqi,34px);
+  margin:0;
+  padding:1rem;
+  border:1px solid #ccded6;
+  border-radius:8px;
+  background:#ecf5f0;
+}
+.ci-art { min-width:0; }
+.ci-art svg { display:block; width:100%; max-width:445px; margin:auto; border-radius:6px; font-family:var(--sans); }
+.ci-info { min-width:0; text-align:left; }
+.ci-kicker {
+  display:block;
+  color:#0f615c;
+  font:700 .7rem/1.4 var(--sans);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.ci-info .ci-title { margin:.3rem 0; color:var(--ink); font:400 clamp(1.5rem,3.2cqi,1.8rem)/1.1 var(--serif); letter-spacing:-.015em; }
+.ci-info .ci-note { margin:0 0 .75rem; color:var(--muted); font:450 .875rem/1.42 var(--sans); }
+.ci-options { display:flex; flex-wrap:wrap; gap:.4rem; }
+.ci-options button {
+  min-height:36px;
+  padding:.45rem .78rem;
+  color:#0f615c;
+  font:600 .82rem/1.3 var(--sans);
+  border:1px solid #afc9bf;
+  border-radius:99px;
+  background:white;
+  cursor:pointer;
+}
+.ci-options button:hover { border-color:#0f615c; }
+.ci-options button[aria-pressed="true"] { background:#0f615c; border-color:#0f615c; color:white; }
+.ci-options button:focus-visible { outline:3px solid #b97912; outline-offset:3px; }
+.ci-swell { transform-origin:76px 59px; }
+.ci-alt .ci-swell { transform:scaleX(1.64); }
+.ci-alt .ci-crest { transform:translateX(107.52px); }
+.ci-alt .ci-bottle { transform:translateY(51px); }
+.ci-alt .ci-school { transform:translate(-216px,-195px) scale(3); }
+.ci-clicks, .ci-alt .ci-sweeps { opacity:.38; stroke:#8bcabb; }
+.ci-alt .ci-clicks { opacity:1; stroke:#ffe298; }
+.ci-b, .ci-alt .ci-a { opacity:0; }
+.ci-alt .ci-b { opacity:1; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .ci-swell, .ci-crest, .ci-bottle, .ci-school { transition:transform .65s cubic-bezier(.2,.8,.2,1); }
+  .ci-clicks, .ci-sweeps, .ci-a, .ci-b { transition:opacity .3s, stroke .3s; }
+  .ci-options button { transition:background .2s,color .2s; }
+}
+@container (max-width:580px) {
+  .ci-panel { grid-template-columns:minmax(0,1fr); padding:.85rem; }
+  .ci-art svg { max-width:322px; margin:auto; }
+}
+@container (max-width:325px) {
+  .ci-options { gap:.3rem; }
+  .ci-options button { padding-inline:.55rem; font-size:.8rem; }
+}

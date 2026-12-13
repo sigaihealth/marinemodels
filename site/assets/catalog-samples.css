@@ -1,0 +1,199 @@
+.cs-sample {
+  container-type: inline-size;
+  min-width: 0;
+}
+.cs-panel {
+  --cs-sea: #10776f;
+  --cs-deep: #0f615c;
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  align-items: center;
+  gap: clamp(18px, 3.2cqi, 34px);
+  margin: 0;
+  padding: 16px;
+  color: var(--ink);
+  background: #ecf5f0;
+  border: 1px solid #ccded6;
+  border-radius: 8px;
+  font: 450 .875rem/1.42 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.cs-panel:empty { display: none; }
+.cs-panel .cs-kicker {
+  font-size: .7rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--cs-deep);
+}
+.cs-panel h3 {
+  font: 400 clamp(1.5rem, 3.2cqi, 1.8rem)/1.1 var(--serif);
+  margin: .3rem 0;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.cs-panel p {
+  font: inherit;
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.cs-panel .cs-result {
+  color: var(--ink);
+  font-size: .805rem;
+  margin-top: .65rem;
+}
+.cs-panel a { color: var(--cs-deep); font-weight: 650; }
+.cs-options {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: .75rem;
+  gap: .4rem;
+}
+.cs-options button {
+  border-radius: 99px;
+  padding: .45rem .78rem;
+  border: 1px solid #afc9bf;
+  font: 600 .82rem/1.3 var(--sans);
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+  color: var(--cs-deep);
+  min-height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cs-options button:hover { border-color: var(--cs-deep); }
+.cs-options button[aria-pressed=true] {
+  color: #fff;
+  background: var(--cs-deep);
+  border-color: var(--cs-deep);
+}
+.cs-panel :is(input, button, a):focus-visible { outline: 3px solid #ae6e19; outline-offset: 3px; }
+.cs-graphic {
+  line-height: 1.3;
+  font-size: .8rem;
+  background: #ffffffba;
+  padding: 14px 16px;
+  border-radius: 5px;
+}
+.cs-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.2rem;
+  font-size: .75rem;
+  font-weight: 550;
+}
+.cs-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.cs-legend span::before { content: ''; width: 1.15rem; border-top: 3px solid var(--cs-sea); }
+.cs-legend span + span::before { border-top: 2px dashed #a96717; }
+.cs-plot {
+  height: 76px;
+  position: relative;
+  margin: 1.1rem .8rem 1.5rem 1.95rem;
+  background: linear-gradient(#c2d9d3 1px, transparent 1px) 0 0/100% 50%;
+  border-bottom: 1px solid #c2d9d3;
+  font-size: .7rem;
+  color: var(--muted);
+}
+.cs-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cs-plot i, .cs-date, .cs-tick { position: absolute; transform: translate(-50%, -50%); }
+.cs-plot i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: var(--cs-sea);
+}
+.cs-plot { cursor: crosshair; }
+.cs-plot i.cs-active { width: 11px; height: 11px; box-shadow: 0 0 0 3px #14796c38; }
+.cs-day { display: flex; align-items: center; gap: .25rem; font-size: .77rem; font-weight: 600; }
+.cs-day output { min-width: 1.25rem; }
+.catalog-main .cs-day input { flex: 1; min-width: 0; margin: 0; padding: 0; height: 1.65rem; accent-color: var(--cs-deep); cursor: pointer; }
+.cs-date { top: calc(100% + .95rem); white-space: nowrap; }
+.cs-tick { right: calc(100% + .48rem); transform: translateY(-50%); }
+.cs-spectrum { display: grid; gap: 1.05rem; padding-block: 1.2rem; }
+.cs-spectrum > div:first-child { font-weight: 650; }
+.cs-band {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.cs-band i { height: .8rem; border-radius: 2px; background: #e6efec; }
+.cs-band i::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: var(--cs-fill);
+  border-radius: inherit;
+  background: #386aa7;
+}
+.cs-band + .cs-band i::before { background: #228697; }
+.cs-band:last-child i::before { background: #46854d; }
+.cs-details output { display: block; font-size: .85rem; color: var(--muted); }
+.cs-details output strong { color: var(--cs-deep); font-size: 1rem; }
+.cs-details label { display: block; margin-top: 1rem; font-size: .84rem; }
+.cs-details input[type=range] {
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--cs-deep);
+  cursor: pointer;
+}
+.cs-slides {
+  margin-top: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .68rem;
+  background: transparent;
+}
+.cs-slides button {
+  min-width: 0;
+  padding: 3px 3px 8px;
+  border-radius: 6px;
+  white-space: normal;
+  font-size: .76rem;
+}
+.cs-slides img {
+  width: 100%;
+  height: 124px;
+  display: block;
+  margin-bottom: .5rem;
+  border-radius: 3px;
+  object-fit: contain;
+  background: #fff;
+}
+.cs-slides button:first-child img { background: #757575; }
+.cs-record .cs-result { margin-top: .9rem; }
+@container (max-width: 720px) {
+  .cs-options:not(.cs-slides) button { padding-inline: .56rem; }
+}
+@container (max-width: 580px) {
+  .cs-panel { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .cs-graphic:not(.cs-slides) { padding: 8px 12px; }
+  .cs-plot { height: 54px; margin: .75rem .8rem 1.32rem 1.95rem; }
+  .cs-spectrum { gap: .62rem; }
+  .cs-options:not(.cs-slides), .cs-details label, .cs-panel .cs-result { margin-top: .38rem; }
+  .cs-panel h3 { margin-block: .16rem; }
+  .cs-slides img { height: 88px; }
+  .cs-legend { font-size: .7rem; gap: .3rem .72rem; }
+}
+@container (max-width: 285px) {
+  .cs-panel .cs-result, .cs-slides button { font-size: .72rem; }
+  .cs-panel .cs-kicker { font-size: .64rem; }
+  .cs-legend { gap: .35rem; }
+  .cs-legend span::before { width: .85rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-options button { transition: background-color .2s, border-color .2s, color .2s; }
+  .cs-plot svg { animation: cs-sweep .55s ease-out; }
+  .cs-plot i, .cs-record h3 { animation: cs-appear .35s ease-out; }
+  .cs-band i::before { transition: width .18s ease; }
+}
+@keyframes cs-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes cs-appear { from { opacity: .3; } }
