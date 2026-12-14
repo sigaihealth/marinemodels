@@ -14,7 +14,7 @@ Classifier suggestions and forecasts on this site are provisional and meant for 
 
 ## Use the tools
 
-- [MCP server](https://ocean.sig.ai/api/mcp): a public Streamable HTTP Model Context Protocol server, registered as io.github.sigaihealth/ocean. Tools: search_sources, search_models, list_datasets, get_pioneer_observations, get_glonet_forecast, get_pioneer_storm_scores, get_whale_habitat_results, get_shelf_emulator_skill, get_shelf_outlook, estimate_chlorophyll, classify_plankton and classify_ifcb (SIG.AI's latest IFCB model). No account is needed.
+- [MCP server](https://ocean.sig.ai/api/mcp): a public Streamable HTTP Model Context Protocol server, registered as io.github.sigaihealth/ocean. Tools: search_sources, search_models, list_datasets, get_pioneer_observations, get_glonet_forecast, get_pioneer_storm_scores, get_whale_habitat_results, get_shelf_emulator_skill, get_shelf_outlook, get_cold_pool, estimate_chlorophyll, classify_plankton and classify_ifcb (SIG.AI's latest IFCB model). No account is needed.
 - [Agent access guide](https://ocean.sig.ai/collaborate.html#agent-access): how to connect a research agent.
 - [Plankton lab](https://ocean.sig.ai/plankton-lab.html): classify plankton images in the browser and compare classifiers.
 - [Ocean color](https://ocean.sig.ai/try-ocean-color.html): NASA's OC3M chlorophyll estimate from MODIS reflectance.
