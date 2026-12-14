@@ -9,6 +9,9 @@ const whales = require("../world-model/whale-habitat/results.json");
 const shelf = require("../world-model/shelf-emulator/skill.json");
 const shelfLatest = require("../world-model/shelf-emulator/latest_outlook.json");
 const shelfRecord = require("../world-model/shelf-emulator/outlook_scores.json");
+const shelfMid = require("../world-model/shelf-emulator/latest_mid_outlook.json");
+const shelfMidRecord = require("../world-model/shelf-emulator/mid_outlook_scores.json");
+const shelfMidSkill = require("../world-model/shelf-emulator/mid_outlook_skill.json");
 const whoi = require("../site/assets/whoi-coscinodiscus-reference.json");
 const pelgas = require("../site/assets/pelgas-chaetognatha.json");
 const {oc3m} = require("../site/assets/oc3m.mjs");
@@ -63,6 +66,34 @@ const shelfOutlook = variable => {
     {surface_temperature_against_oisst, bottom_temperature_against_noaa, bottom_temperature_against_emolt,
       bottom_temperature_against_gliders})};
 };
+// The mid-depth outlook (5-222 m) of the latest issue, if it came with it; with depth_m, one level in full.
+const nearestLevel = depth => shelfMidSkill.levels_m.reduce((a, b) => Math.abs(b - depth) < Math.abs(a - depth) ? b : a);
+const shelfMidCaution = "No emulator below the surface: each level's start (the analysis) is corrected towards research " +
+  "gliders' profiles from the previous 90 days, then its anomaly is damped by lead. offset is the fitted mean difference " +
+  "between measurements and the GLORYS climatology where gliders fly (GLORYS runs warmer at 25-90 m), kept at every lead; " +
+  "signal is the part that comes from the corrected start. Recipe errors are at glider, Pioneer and Argo locations, not box-wide.";
+function shelfBelowSurface(depth) {
+  const level = depth === undefined ? undefined : nearestLevel(depth);
+  const current = Boolean(shelfMid.issue) && shelfMid.issue === shelfLatest.issue;
+  const skill = {scored_on: shelfMidSkill.scored_on, fitted_on: shelfMidSkill.fitted_on, metric: shelfMidSkill.metric,
+    methods: shelfMidSkill.methods, caution: shelfMidSkill.caution,
+    rows: level === undefined ? shelfMidSkill.rows.filter(r => r.lead_days === "1-7" || r.lead_days === "61-90")
+      : shelfMidSkill.rows.filter(r => nearestLevel(r.depth_m) === level)};
+  const past = {gliders_through: shelfMidRecord.gliders_through, issues_checked: shelfMidRecord.issues_scored,
+    window_days: shelfMidRecord.window_days, method: shelfMidRecord.method,
+    by_depth_lead: shelfMidRecord.by_depth_lead.filter(r => level === undefined || nearestLevel(r.depth) === level)};
+  const head = {levels_m: shelfMidSkill.levels_m, ...(level === undefined ? {} : {depth_m: level})};
+  if (!current) return {...head,
+    status: "This issue has no mid-depth outlook" + (shelfMid.issue ? " (the latest one is " + shelfMid.issue + ")." : ": none has been issued yet."),
+    recipe_skill_against_measurements: skill, past_outlooks_against_gliders: past};
+  const levels = shelfMid.levels.filter(l => level === undefined || nearestLevel(l.depth_m) === level);
+  return {...head, units: shelfMid.units, method: shelfMid.method, caution: shelfMidCaution,
+    by_depth: level === undefined ? levels.map(l => ({depth_m: l.depth_m, glider_cell_days_used: l.glider_cell_days_used,
+      start_anomaly: l.start_anomaly, anomaly_by_lead: l.box_mean_anomaly.map(r => ({lead: r.lead, day: r.day, anomaly: r.anomaly}))}))
+      : levels,
+    recipe_skill_against_measurements: skill, past_outlooks_against_gliders: past,
+    ...(level === undefined ? {more: "Name depth_m for one level in full: offset and signal by lead, all recipe errors and past checks at that depth."} : {})};
+}
 const shelfModels = {original: "legacy-step256948", heat_flux: "20261201T095128Z"};
 const shelfVariables = ["surface_temperature", "bottom_temperature", "mixed_layer_depth"];
 for (const runId of Object.values(shelfModels)) {
@@ -116,7 +147,7 @@ function searchText(s) {
 }
 
 function createServer(fetcher = fetch) {
-  const server = new McpServer({name: "sigai-ocean", version: "1.8.9"}, {
+  const server = new McpServer({name: "sigai-ocean", version: "1.9.0"}, {
     instructions: "Cite source URLs and identify the instrument, site and dates. Model suggestions, archived forecasts and measured observations have different evidentiary status."
   });
   // The classify tools are not read-only: SIG.AI keeps a caller's own PNG (sent with the person's agreement).
@@ -237,8 +268,9 @@ function createServer(fetcher = fetch) {
         methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md"};
     });
 
-  tool("get_shelf_outlook", "Read the latest shelf temperature outlook", "Read SIG.AI's latest research outlook for the Northeast US shelf (34-44 N, 76-64 W): mean surface and bottom temperature anomalies over the shelf box at 7, 14, 30, 45, 60 and 90 days, against the 2006-2020 day-of-year climatology. It also says how the outlook was started, how old the weather it holds is, the recipe's errors against observations, and how past weekly outlooks did once their days arrived: against NOAA's satellite analysis at the surface, and against the fishermen's eMOLT bottom sensors at the bottom. Research only, not an operational forecast.",
-    {}, () => ({title: "SIG.AI Northeast US shelf outlook", ...shelfLatest,
+  tool("get_shelf_outlook", "Read the latest shelf temperature outlook", "Read SIG.AI's latest research outlook for the Northeast US shelf (34-44 N, 76-64 W): mean surface and bottom temperature anomalies over the shelf box at 7, 14, 30, 45, 60 and 90 days, against the 2006-2020 day-of-year climatology. It also says how the outlook was started, how old the weather it holds is, the recipe's errors against observations, and how past weekly outlooks did once their days arrived: against NOAA's satellite analysis at the surface, and against the fishermen's eMOLT bottom sensors at the bottom. Below the surface it gives box-mean anomalies at eight depths from 5 to 222 m, started from the analysis corrected towards research gliders' profiles and damped by lead, with the recipe's errors at gliders, OOI Pioneer moorings and Argo floats; name depth_m (0-250) for the nearest level in full. Research only, not an operational forecast.",
+    {depth_m: z.number().min(0).max(250).optional()}, ({depth_m}) => ({title: "SIG.AI Northeast US shelf outlook", ...shelfLatest,
+      below_surface: shelfBelowSurface(depth_m),
       recipe_skill_against_observations: shelfOutlook(),
       past_outlooks_against_oisst: {oisst_through: shelfRecord.oisst_through, issues_checked: shelfRecord.issues_scored,
         next_check: shelfRecord.next_check, method: shelfRecord.method, by_lead: shelfRecord.by_lead, recent: shelfRecord.rows},
@@ -253,7 +285,9 @@ function createServer(fetcher = fetch) {
         "GLORYS removed; the weather is held at its last available day. Beyond about two weeks the recipe is close to " +
         "carrying today's anomaly forward, which it beats by 0.4-2.7% at the surface.",
       sources: [...shelfSources, {name: "Copernicus Marine Service GLO12 global analysis and forecast (anfc)",
-        license: "Copernicus Marine Service information, used with attribution"}],
+        license: "Copernicus Marine Service information, used with attribution"},
+        {name: "OOI Coastal Pioneer Array moorings (NSF Ocean Observatories Initiative), recipe errors only", license: "OOI open data policy"},
+        {name: "Argo floats (Argo GDAC), recipe errors only", license: "Argo data are freely available without restriction (cite Argo, doi:10.17882/42182)"}],
       page: origin + "/world-model.html#shelf-latest-outlook", methods: repoURL + "/blob/main/docs/shelf_emulator_skill.md"}));
 
   tool("estimate_chlorophyll", "Estimate chlorophyll from MODIS reflectance", "Calculate NASA's R2022 OC3M band-ratio estimate from three remote-sensing reflectances in inverse steradians.",

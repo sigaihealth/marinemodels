@@ -10,7 +10,11 @@ writes world-model/shelf-emulator/latest_outlook.json (read by mcp/server.cjs, g
 between the shelf-latest-outlook markers in site/world-model.html, and copies the maps (shown under the table) to
 site/assets/shelf-outlook-latest.png (made smaller when Pillow is installed). scores.json (wm_outlook.py obs-score: how
 past outlooks did against OISST at the surface and eMOLT's hauls at the bottom) goes to world-model/shelf-emulator/outlook_scores.json and the "How past outlooks
-did" part of the same block. It then reruns sync_site_metadata.py (the sitemap lists the page's images). Run it with --check to only validate.
+did" part of the same block. mid.json (wm_levels.py, the same issue's mid-depth outlook at 8 levels from 5 to 222 m) goes to
+world-model/shelf-emulator/latest_mid_outlook.json and the "Below the surface" part of the block, with mid_scores.json
+(those outlooks against later glider values) in world-model/shelf-emulator/mid_outlook_scores.json; both are optional,
+and a stored mid-depth outlook is shown only beside the issue it came with. It then reruns sync_site_metadata.py (the
+sitemap lists the page's images). Run it with --check to only validate.
 Publishing still goes through prepare_site_release.py and a deploy.
 """
 import argparse
@@ -27,6 +31,11 @@ OUT_JSON = ROOT / "world-model" / "shelf-emulator" / "latest_outlook.json"
 PAGE = ROOT / "site" / "world-model.html"
 PNG = ROOT / "site" / "assets" / "shelf-outlook-latest.png"
 SCORES_JSON = ROOT / "world-model" / "shelf-emulator" / "outlook_scores.json"
+MID_JSON = ROOT / "world-model" / "shelf-emulator" / "latest_mid_outlook.json"
+MID_SCORES_JSON = ROOT / "world-model" / "shelf-emulator" / "mid_outlook_scores.json"
+MID_SKILL = ROOT / "world-model" / "shelf-emulator" / "mid_outlook_skill.json"
+MID_KEYS = ["issue", "issue_day", "units", "method", "levels", "note"]
+MID_SCORE_KEYS = ["scored_utc", "gliders_through", "issues_scored", "window_days", "method", "by_depth_lead"]
 SCORE_KEYS = ["scored_utc", "oisst_through", "next_check", "issues_scored", "units", "region", "method", "by_lead", "rows"]
 BOTTOM_KEYS = ["emolt_through", "window_days", "issues_scored", "method", "by_lead", "by_issue_lead"]  # optional block
 START, END = "<!-- shelf-latest-outlook:start", "<!-- shelf-latest-outlook:end -->"
@@ -73,6 +82,44 @@ def check_scores(sc):
             for k in ("forecast_mae", "persistence_mae", "climatology_mae"):
                 if r[k] is not None and not (isinstance(r[k], (int, float)) and 0 <= r[k] < 10):
                     sys.exit(f"scores.json bottom lead {r.get('lead')}: {k} = {r[k]!r} is not a plausible error")
+
+
+def check_mid(m, o):
+    """mid.json must be the same issue as latest.json, at 8 levels from 5 to 222 m and the same leads."""
+    missing = [k for k in MID_KEYS if k not in m]
+    if missing:
+        sys.exit(f"mid.json lacks {missing}")
+    if m["issue"] != o["issue"] or m["issue_day"] != o["issue_day"]:
+        sys.exit(f"mid.json is issue {m['issue']}, latest.json {o['issue']}")
+    depths = [lv["depth_m"] for lv in m["levels"]]
+    if len(depths) != 8 or depths != sorted(depths) or not (4 < depths[0] < 6 and 220 < depths[-1] < 225):
+        sys.exit(f"mid.json: unexpected levels {depths}")
+    day = dt.date.fromisoformat(m["issue_day"])
+    for lv in m["levels"]:
+        if [r["lead"] for r in lv["box_mean_anomaly"]] != [7, 14, 30, 45, 60, 90]:
+            sys.exit(f"mid.json {lv['depth_m']} m: unexpected leads")
+        if not (isinstance(lv["glider_cell_days_used"], int) and lv["glider_cell_days_used"] >= 0):
+            sys.exit(f"mid.json {lv['depth_m']} m: glider_cell_days_used = {lv['glider_cell_days_used']!r}")
+        for r in lv["box_mean_anomaly"]:
+            if dt.date.fromisoformat(r["day"]) != day + dt.timedelta(days=r["lead"]):
+                sys.exit(f"mid.json {lv['depth_m']} m lead {r['lead']}: day {r['day']} does not match the issue day")
+            for k in ("anomaly", "offset", "signal"):
+                if not (isinstance(r[k], (int, float)) and abs(r[k]) < 10):
+                    sys.exit(f"mid.json {lv['depth_m']} m lead {r['lead']}: {k} = {r[k]!r} is not plausible")
+        if not (isinstance(lv["start_anomaly"], (int, float)) and abs(lv["start_anomaly"]) < 10):
+            sys.exit(f"mid.json {lv['depth_m']} m: start_anomaly = {lv['start_anomaly']!r}")
+
+
+def check_mid_scores(sc):
+    missing = [k for k in MID_SCORE_KEYS if k not in sc]
+    if missing:
+        sys.exit(f"mid_scores.json lacks {missing}")
+    for r in sc["by_depth_lead"]:
+        if not (isinstance(r.get("n"), int) and r["n"] > 0):
+            sys.exit(f"mid_scores.json {r.get('depth')} m lead {r.get('lead')}: n = {r.get('n')!r}")
+        for k in ("forecast_mae", "persistence_mae", "climatology_mae"):
+            if not (isinstance(r.get(k), (int, float)) and 0 <= r[k] < 10):
+                sys.exit(f"mid_scores.json {r.get('depth')} m lead {r.get('lead')}: {k} = {r.get(k)!r}")
 
 
 def count(n):
@@ -143,7 +190,74 @@ def long_date(d):
     return f"{d.day} {d:%B %Y}"
 
 
-def block(o, maps, sc=None):
+def depth_label(d, levels=None):
+    """A depth as the model level it names: 47 (rounded, as the score files give it) -> 47.4 m."""
+    if levels:
+        d = min(levels, key=lambda x: abs(x - d))
+    return f"{d:g} m"
+
+
+def mid_section(m, msc=None):
+    """The "Below the surface" part: the issue's box-mean anomaly at each level and lead, the recipe's hindcast errors
+    at the gliders, and (when any have arrived) how past mid-depth outlooks did against later glider values."""
+    if not m:
+        return ""
+    head = ('    <h4 id="shelf-outlook-depth">Below the surface, 5 to 222 m</h4>\n'
+            '    <p>The same issue also gives the temperature anomaly at eight depths. No emulator is used below the '
+            'surface: each depth starts from the analysis, corrected towards the research gliders’ profiles from the '
+            'previous 90 days, and the anomaly is then carried forward with a damping fitted by depth and lead. Part '
+            'of each number is a fixed offset: where gliders measure, GLORYS’s climatology runs warmer than they do '
+            'at 25–90 m and slightly cooler at 130–220 m, and the recipe keeps that difference at every lead. The '
+            'glider count is how many glider cell-days from the last 90 days corrected each depth’s start.</p>\n')
+    rows = "".join(f"<tr><th scope=\"row\">{depth_label(lv['depth_m'])}</th><td>{lv['glider_cell_days_used']:,}</td>"
+                   f"<td>{signed(lv['start_anomaly'])}</td>"
+                   + "".join(f"<td>{signed(r['anomaly'])}</td>" for r in lv["box_mean_anomaly"]) + "</tr>"
+                   for lv in m["levels"])
+    leads = "".join(f"<th scope=\"col\">{r['lead']} days</th>" for r in m["levels"][0]["box_mean_anomaly"])
+    table = (f"    <table><caption>Mean temperature anomaly over the shelf box by depth (°C) · issued "
+             f"{html.escape(m['issue_day'])}</caption><thead><tr><th scope=\"col\">Depth</th>"
+             f"<th scope=\"col\">Glider cell-days</th><th scope=\"col\">Start</th>{leads}</tr></thead>"
+             f"<tbody>{rows}</tbody></table>\n")
+    sk = json.loads(MID_SKILL.read_text())
+    g = {(r["depth_m"], r["lead_days"]): r for r in sk["rows"] if r["targets"].startswith("research gliders")}
+    lv_m = sk["levels_m"]
+    srows = "".join(f"<tr><th scope=\"row\">{depth_label(d, lv_m)}</th>"
+                    + "".join(f"<td>{g[(d, b)]['recipe_rmse']:.2f} ({g[(d, b)]['uncorrected_rmse']:.2f})</td>"
+                              for b in ("1-7", "15-30", "61-90")) + "</tr>"
+                    for d in sorted({k[0] for k in g}))
+    skill = ("    <p>Checked on 2021–2026 against glider measurements it was not fitted on, the correction helps most in the "
+             "first week (for example 2.24 against 2.48 °C at 47 m) and little after a month. At OOI’s Pioneer moorings "
+             "on the shelf break it also helps at 92 m (1.41 against 1.58 °C in the first week), not at 222 m. These "
+             "errors are for single places along the glider lines, so they are larger than the error of a box mean.</p>\n"
+             "    <table><caption>Mid-depth error at the gliders, 2021–2026 (°C, RMSE): recipe (uncorrected start)</caption>"
+             "<thead><tr><th scope=\"col\">Depth</th><th scope=\"col\">1–7 days</th><th scope=\"col\">15–30 days</th>"
+             f"<th scope=\"col\">61–90 days</th></tr></thead><tbody>{srows}</tbody></table>\n")
+    past = ""
+    if msc is not None:
+        by = msc["by_depth_lead"]
+        if not by:
+            past = (f"    <p>Each weekly mid-depth outlook is checked against the glider values that arrive after its "
+                    f"issue day, within {msc['window_days']} days of each lead’s day. None has reached a check day yet; the "
+                    f"gliders’ data run through {long_date(msc['gliders_through'])}.</p>\n") if msc.get("gliders_through") else ""
+        else:
+            total = sum(r["n"] for r in by)
+            prow = "".join(f"<tr><th scope=\"row\">{depth_label(r['depth'], lv_m)}</th><td>{r['lead']} days</td><td>{r['n']}</td>"
+                           f"<td>{r['forecast_mae']:.2f}</td><td>{r['persistence_mae']:.2f}</td>"
+                           f"<td>{r['climatology_mae']:.2f}</td></tr>" for r in by)
+            past = (f"    <p>Each weekly mid-depth outlook is checked against the glider values that arrive after its issue "
+                    f"day, within {msc['window_days']} days of each lead’s day: {count(msc['issues_scored']).lower()} "
+                    f"outlook{'s' if msc['issues_scored'] != 1 else ''} so far, with glider data through "
+                    f"{long_date(msc['gliders_through'])}."
+                    + (" With this few measurements the numbers will move a lot from week to week." if total < 500 else "")
+                    + "</p>\n"
+                    f"    <table><caption>Mid-depth error at later glider values (°C, mean absolute)</caption><thead><tr>"
+                    f"<th scope=\"col\">Depth</th><th scope=\"col\">Lead</th><th scope=\"col\">Measurements</th>"
+                    f"<th scope=\"col\">Outlook</th><th scope=\"col\">Persistence</th><th scope=\"col\">Climatology</th>"
+                    f"</tr></thead><tbody>{prow}</tbody></table>\n")
+    return head + table + skill + past
+
+
+def block(o, maps, sc=None, m=None, msc=None):
     glo12 = o["issue"].endswith("-glo12")
     start = ("Copernicus Marine’s GLO12 analysis (with its mean difference from GLORYS removed)" if glo12
              else "the GLORYS reanalysis")
@@ -168,7 +282,7 @@ def block(o, maps, sc=None):
             f"    <table><caption>Mean temperature anomaly over the shelf box (°C) · issued {html.escape(o['issue_day'])}"
             f"</caption><thead><tr><th scope=\"col\">Lead</th><th scope=\"col\">Day</th><th scope=\"col\">Surface</th>"
             f"<th scope=\"col\">Bottom</th></tr></thead><tbody>{rows}</tbody></table>\n"
-            + (f"    {links}" if links else "") + f"{record(sc)}    {END}")
+            + (f"    {links}" if links else "") + mid_section(m, msc) + f"{record(sc)}    {END}")
 
 
 def main():
@@ -189,9 +303,26 @@ def main():
         json.loads(SCORES_JSON.read_text()) if SCORES_JSON.exists() else None)
     if sc:
         check_scores(sc)
+    # the mid-depth outlook: from the folder, else the stored one if it came with this issue; scores likewise
+    mfile, msfile = args.folder / "mid.json", args.folder / "mid_scores.json"
+    m = json.loads(mfile.read_text()) if mfile.exists() else (
+        json.loads(MID_JSON.read_text()) if MID_JSON.exists() else None)
+    if m and not mfile.exists() and m.get("issue") != o["issue"]:
+        m = None
+    if m:
+        check_mid(m, o)
+    msc = json.loads(msfile.read_text()) if msfile.exists() else (
+        json.loads(MID_SCORES_JSON.read_text()) if MID_SCORES_JSON.exists() else None)
+    if msc:
+        check_mid_scores(msc)
     if args.check:
-        print(f"ok: {o['issue']}, maps {'yes' if maps else 'no'}, scores {sc['issues_scored'] if sc else 'none'}")
+        print(f"ok: {o['issue']}, maps {'yes' if maps else 'no'}, scores {sc['issues_scored'] if sc else 'none'}, "
+              f"mid-depth {'yes' if m else 'no'}, mid-depth scores {msc['issues_scored'] if msc else 'none'}")
         return
+    if mfile.exists():
+        MID_JSON.write_text(json.dumps({k: m[k] for k in MID_KEYS}, indent=1, ensure_ascii=False) + "\n")
+    if msfile.exists():
+        MID_SCORES_JSON.write_text(json.dumps({k: msc[k] for k in MID_SCORE_KEYS}, indent=1, ensure_ascii=False) + "\n")
     if sfile.exists():
         keep = {k: sc[k] for k in SCORE_KEYS}
         if sc.get("bottom_against_emolt"):
@@ -206,12 +337,14 @@ def main():
             im.quantize(colors=128).save(PNG, optimize=True)
         except ImportError:
             shutil.copyfile(png, PNG)
-    PAGE.write_text(page[:found.start()] + block(o, maps, sc) + page[found.end():])
+    PAGE.write_text(page[:found.start()] + block(o, maps, sc, m, msc) + page[found.end():])
     import subprocess  # the page's images feed the sitemap, which prepare_site_release.py checks
     subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_site_metadata.py")], check=True, stdout=subprocess.DEVNULL)
     print(f"synced {o['issue']}: {OUT_JSON.relative_to(ROOT)}, {PAGE.relative_to(ROOT)}"
           + (f", {PNG.relative_to(ROOT)}" if png.exists() else "")
-          + (f", {SCORES_JSON.relative_to(ROOT)}" if sfile.exists() else ""))
+          + (f", {SCORES_JSON.relative_to(ROOT)}" if sfile.exists() else "")
+          + (f", {MID_JSON.relative_to(ROOT)}" if mfile.exists() else "")
+          + (f", {MID_SCORES_JSON.relative_to(ROOT)}" if msfile.exists() else ""))
 
 
 if __name__ == "__main__":
