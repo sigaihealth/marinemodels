@@ -78,6 +78,15 @@ def reachable(graph):
 
 def audit(root):
     root = root.resolve()
+    # In a staged Vercel release, unchanged versioned assets share their
+    # stable files. Resolve only the exact generated rewrite after real files.
+    config = root.parent / "vercel.json"
+    prefixes = []
+    if root.name == "public" and config.is_file():
+        for rule in json.loads(config.read_text()).get("rewrites", []):
+            if (re.fullmatch(r"/_static/[0-9a-f]{24}/:path\*", rule["source"])
+                    and rule.get("destination") == "/assets/:path*"):
+                prefixes.append(rule["source"][1:-len(":path*")])
     pages = {
         path.relative_to(root).as_posix(): Page(path.read_text(encoding="utf-8"))
         for path in sorted(root.rglob("*.html"))
@@ -120,6 +129,11 @@ def audit(root):
             if not name or name.endswith("/"):
                 name += HOME
             path = (root / name).resolve()
+            if not path.is_file():
+                for prefix in prefixes:
+                    if name.startswith(prefix):
+                        path = (root / "assets" / name.removeprefix(prefix)).resolve()
+                        break
             if not path.is_relative_to(root) or not path.is_file():
                 errors.add(f"{source} -> {href}: missing file in site/")
                 continue

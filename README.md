@@ -28,6 +28,8 @@ The site navigation groups the [world model](https://ocean.sig.ai/world-model.ht
 
 For the existing Vercel project, run `python3 scripts/prepare_site_release.py --release /path/to/linked/staging-project` before deployment. This stages the public files, writes content-versioned asset URLs and bundles the MCP function with Node 22.12+ and npm. Use the linked hosting project containing the private inference service. HTML can revalidate on each visit, while the versioned assets and content-hashed report media can be cached for a year.
 
+The release script replaces the entire staging project's `public/` directory on each successful build. Keep source files in `site/`. Only files whose contents change during versioning need a second copy under `_static/`. Vercel serves the remaining versioned URLs from `/assets/` through a rewrite specific to the current version. Deploy the generated `vercel.json` with the site so those URLs resolve.
+
 To reproduce the archived forecast used by the physics explorer, run `uv run extract_glonet_subset.py --output forecast.json --audit-manifest forecast-audit.json` from the repository root. The script retrieves the selected OceanBench chunks and records their URLs and checksums. Compare the result with `site/assets/glonet-midatlantic-2024.json`. The explorer displays practical salinity as a dimensionless value. The download retains OceanBench’s original `1e-3` units string in `archiveUnits` for provenance.
 
 ## Run the Pioneer event replay

@@ -9,8 +9,10 @@ import json
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 import threading
 import unittest
+from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -226,6 +228,68 @@ class LinkChecker(unittest.TestCase):
 
 
 class ReleaseUrls(unittest.TestCase):
+    def test_repeated_releases_replace_generated_assets_and_keep_stable_urls(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            site = root / "site"
+            assets = site / "assets"
+            assets.mkdir(parents=True)
+            (site / "index.html").write_text('<script src="assets/app.js"></script>')
+            (assets / "app.js").write_text('fetch("assets/model.wasm")')
+            (assets / "model.wasm").write_bytes(b"first")
+            other = {"source": "/docs", "destination": "/info.html"}
+            config = {"rewrites": [other]}
+            output = root / "release"
+            (output / "public/_static/obsolete").mkdir(parents=True)
+            (output / "private_models").mkdir()
+            model = output / "private_models/model.bin"
+            model.write_bytes(b"private")
+
+            def build():
+                with TemporaryDirectory(dir=root) as folder, patch.object(release, "SITE", site):
+                    work = Path(folder)
+                    prefix = release.build_public(work / "public", config)
+                    (work / "api").mkdir()
+                    (work / "api/mcp.js").write_text("test")
+                    (work / "vercel.json").write_text(json.dumps(config))
+                    release.install_output(work, output)
+                    return prefix
+
+            first = build()
+            self.assertEqual(build(), first)
+            (assets / "model.wasm").write_bytes(b"second")
+            current = build()
+            self.assertNotEqual(first, current)
+            public = output / "public"
+            version = public / current.strip("/")
+            self.assertEqual(list((public / "_static").iterdir()), [version])
+            self.assertEqual(list(public.rglob("*.wasm")), [public / "assets/model.wasm"])
+            self.assertEqual((public / "assets/model.wasm").read_bytes(), b"second")
+            self.assertEqual((version / "app.js").read_text(), f'fetch("{current}model.wasm")')
+            self.assertEqual((public / "assets/app.js").read_text(), 'fetch("assets/model.wasm")')
+            self.assertIn(current + "app.js", (public / "index.html").read_text())
+            self.assertEqual(config["rewrites"], [
+                {"source": current + ":path*", "destination": "/assets/:path*"}, other,
+            ])
+            self.assertEqual(model.read_bytes(), b"private")
+
+    def test_failed_install_restores_previous_release(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            output, work = root / "release", root / "work"
+            for project in (output, work):
+                (project / "public").mkdir(parents=True)
+                (project / "api").mkdir()
+                (project / "public/index.html").write_text(project.name)
+                (project / "api/mcp.js").write_text(project.name)
+            (output / "vercel.json").write_text("previous")
+            # The final file is missing from the new build.
+            with self.assertRaises(FileNotFoundError):
+                release.install_output(work, output)
+            self.assertEqual((output / "public/index.html").read_text(), "release")
+            self.assertEqual((output / "api/mcp.js").read_text(), "release")
+            self.assertEqual((output / "vercel.json").read_text(), "previous")
+
     def test_stable_and_versioned_references(self):
         prefix = "/_static/abc/"
         cases = {
