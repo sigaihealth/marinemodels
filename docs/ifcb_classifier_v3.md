@@ -48,10 +48,10 @@ The SIG.AI IFCB Classifier identifies single Imaging FlowCytobot (IFCB) images. 
 
 | Terms | Images |
 |---|---:|
-| Open | 224,164 |
+| Open | 290,570 |
 | Mixed-source compilation | 36,408 |
-| Non-commercial or restricted | 22,143 |
-| Not recorded (mostly EcoTaxa projects) | 934,727 |
+| Non-commercial or restricted | 234,582 |
+| Not recorded (mostly EcoTaxa projects) | 655,882 |
 
 Check the source terms before any commercial use. The table at the end lists every collection.
 
@@ -204,16 +204,18 @@ Acanthoica, Alexandrium, Amoeba, Amphidinium, Apedinella, Aphanizomenon, Apocala
 
 We thank the teams who collected, labeled and shared these IFCB images. Images selected from each collection, by part; `ecotaxa-N` is [EcoTaxa](https://ecotaxa.obs-vlfr.fr/) project N.
 
+**Terms, checked 15 December 2026.** "Not recorded" means that the EcoTaxa project states no license. Six EcoTaxa collections, which hold 8 of these projects, are published on GBIF under CC BY-NC 4.0. SMHI's 3 projects hold images it publishes under CC BY 4.0 as its IFCB reference library, and the Utö 2021 project holds images the Finnish Environment Institute publishes under CC BY 4.0. Earlier versions of this card listed these 12 projects as not recorded.
+
 | Collection | Training | Validation | Test | Classes | Terms |
 |---|---:|---:|---:|---:|---|
-| ecotaxa-16503-ifcb-cgfs-2024-continuous | 69,359 | 5,452 | 10,482 | 56 | not recorded |
+| ecotaxa-16503-ifcb-cgfs-2024-continuous | 69,359 | 5,452 | 10,482 | 56 | [CC BY-NC 4.0](https://doi.org/10.15468/cakj7h) |
 | nes-plankton-ifcb-classifier-2022-training-data | 54,426 | 10,576 | 0 | 75 | open |
 | ecotaxa-12844-reference-ifcb-takuvik-arctic-subarctic-phytoplank | 50,193 | 5,275 | 7,612 | 46 | not recorded |
 | ecotaxa-14387-ifcb-la-perouse-may-2024 | 44,686 | 3,067 | 6,347 | 67 | not recorded |
 | ecotaxa-10449-ifcb-la-perouse-may-2023 | 42,340 | 3,787 | 6,229 | 56 | not recorded |
 | syke-plankton_ifcb_2025 | 42,139 | 4,369 | 3,668 | 53 | open |
 | daplankton | 39,532 | 4,987 | 5,188 | 31 | open |
-| ecotaxa-14079-ifcb-seinemo-2-stations | 38,745 | 3,932 | 6,947 | 47 | not recorded |
+| ecotaxa-14079-ifcb-seinemo-2-stations | 38,745 | 3,932 | 6,947 | 47 | [CC BY-NC 4.0](https://doi.org/10.15468/hxtguu) |
 | ecotaxa-14388-ifcb-la-perouse-sept-2024 | 36,066 | 4,091 | 4,142 | 68 | not recorded |
 | ecotaxa-276-ifcb-naames01 | 36,918 | 2,915 | 3,872 | 48 | not recorded |
 | ecotaxa-22945-ifcb-carparc-continuous | 35,298 | 3,606 | 4,556 | 47 | not recorded |
@@ -222,16 +224,16 @@ We thank the teams who collected, labeled and shared these IFCB images. Images s
 | ecotaxa-12392-ifcb-apero | 28,785 | 2,074 | 3,416 | 37 | not recorded |
 | ecotaxa-373-ifcb-naames02-station-2 | 22,684 | 2,637 | 2,899 | 31 | not recorded |
 | ecotaxa-1283-ifcb-exports-niskins | 20,464 | 2,333 | 2,891 | 31 | not recorded |
-| ecotaxa-5635-ifcb-ut-2021-jerico-ri-gulf-of-finland-pilot-super | 21,445 | 1,838 | 1,463 | 26 | not recorded |
+| ecotaxa-5635-ifcb-ut-2021-jerico-ri-gulf-of-finland-pilot-super | 21,445 | 1,838 | 1,463 | 26 | [CC BY 4.0](https://obis.org/dataset/d9c9d38f-add2-45dc-a3fe-234f46c1d41d) |
 | ecotaxa-11915-ifcb-cgfs-2023-continuous | 18,801 | 1,052 | 3,373 | 54 | not recorded |
 | ecotaxa-647-ifcb-naames03-cultures | 20,386 | 2,285 | 111 | 7 | not recorded |
 | ecotaxa-20092-ifcb-tara-europa-all-stations | 18,877 | 1,755 | 1,698 | 54 | not recorded |
 | womack-et-al.-plankton-imaging-benchmark-compilation | 5,684 | 16,377 | 82 | 35 | non-commercial or restricted |
-| ecotaxa-899-ifcb110-smhi-imaging-flow-cytometry-data-from-smhi | 16,665 | 3,343 | 1,518 | 29 | not recorded |
-| ecotaxa-12257-ifcb-ibts24-stations | 16,604 | 1,427 | 2,206 | 49 | not recorded |
-| ecotaxa-14990-ifcb-cgfs-2024-stations | 14,766 | 1,946 | 1,402 | 56 | not recorded |
-| ecotaxa-822-ifcb134-smhi-imaging-flow-cytometry-data-from-r-v- | 15,773 | 1,041 | 1,253 | 29 | not recorded |
-| ecotaxa-12901-ifcb-seinemo-1-2024-continuous | 16,243 | 1,102 | 690 | 46 | not recorded |
+| ecotaxa-899-ifcb110-smhi-imaging-flow-cytometry-data-from-smhi | 16,665 | 3,343 | 1,518 | 29 | [CC BY 4.0](https://doi.org/10.17044/scilifelab.25883455) |
+| ecotaxa-12257-ifcb-ibts24-stations | 16,604 | 1,427 | 2,206 | 49 | [CC BY-NC 4.0](https://doi.org/10.15468/g4bg6g) |
+| ecotaxa-14990-ifcb-cgfs-2024-stations | 14,766 | 1,946 | 1,402 | 56 | [CC BY-NC 4.0](https://doi.org/10.15468/cakj7h) |
+| ecotaxa-822-ifcb134-smhi-imaging-flow-cytometry-data-from-r-v- | 15,773 | 1,041 | 1,253 | 29 | [CC BY 4.0](https://doi.org/10.17044/scilifelab.25883455) |
+| ecotaxa-12901-ifcb-seinemo-1-2024-continuous | 16,243 | 1,102 | 690 | 46 | [CC BY-NC 4.0](https://doi.org/10.15468/22xs5s) |
 | ecotaxa-502-ifcb-naames02-station-5 | 11,229 | 1,583 | 1,659 | 37 | not recorded |
 | ecotaxa-21629-ifcb-tara-europa-all-stations-copy | 11,089 | 1,438 | 1,108 | 56 | not recorded |
 | ecotaxa-16198-ra2403 | 11,465 | 415 | 1,422 | 31 | not recorded |
@@ -240,9 +242,9 @@ We thank the teams who collected, labeled and shared these IFCB images. Images s
 | smhi-ifcb-plankton-image-reference-library | 10,306 | 413 | 380 | 57 | open |
 | ecotaxa-782-ifcb-naames-beads | 8,487 | 1,061 | 1,041 | 7 | not recorded |
 | ecotaxa-12242-ifcb-dhyphyrad-srn-somlit | 7,985 | 724 | 1,041 | 50 | not recorded |
-| ecotaxa-11971-ifcb-ibts-2023-stations | 7,322 | 703 | 1,457 | 51 | not recorded |
+| ecotaxa-11971-ifcb-ibts-2023-stations | 7,322 | 703 | 1,457 | 51 | [CC BY-NC 4.0](https://doi.org/10.15468/ecvwuc) |
 | ecotaxa-289-ifcb-naames02-station-4 | 7,837 | 634 | 850 | 38 | not recorded |
-| ecotaxa-22414-ifcb-carparc-stations | 7,662 | 593 | 556 | 46 | not recorded |
+| ecotaxa-22414-ifcb-carparc-stations | 7,662 | 593 | 556 | 46 | [CC BY-NC 4.0](https://doi.org/10.15468/mjstjz) |
 | ecotaxa-17396-ifcb-la-perouse-may-2025 | 6,441 | 682 | 1,161 | 49 | not recorded |
 | ecotaxa-3309-ifcb-tara-oceans-polar-circle-leg-02-murmansk-dudi | 6,545 | 228 | 386 | 22 | not recorded |
 | ecotaxa-14868-ifcb-amundsen-2024-leg-5 | 5,940 | 254 | 831 | 42 | not recorded |
@@ -258,13 +260,13 @@ We thank the teams who collected, labeled and shared these IFCB images. Images s
 | ecotaxa-14077-ifcb-biotherm | 3,283 | 307 | 393 | 27 | not recorded |
 | ecotaxa-3326-ifcb-tara-oceans-polar-circle-leg-01-lorient-troms | 2,874 | 239 | 288 | 55 | not recorded |
 | ecotaxa-17820-woac-april-2025 | 2,560 | 163 | 285 | 33 | not recorded |
-| ecotaxa-12370-ifcb-seinemo-1-2024-stations | 2,140 | 119 | 584 | 40 | not recorded |
+| ecotaxa-12370-ifcb-seinemo-1-2024-stations | 2,140 | 119 | 584 | 40 | [CC BY-NC 4.0](https://doi.org/10.15468/22xs5s) |
 | ecotaxa-12176-ifcb-cgfs-2023-stations | 1,937 | 298 | 561 | 49 | not recorded |
 | ecotaxa-3334-ifcb-tara-oceans-polar-circle-leg-03-dudinka-pevek | 2,210 | 236 | 331 | 17 | not recorded |
 | ecotaxa-642-ifcb-naames03-micro-layer | 2,090 | 38 | 268 | 19 | not recorded |
 | ecotaxa-425-ifcb-naames02-station-0 | 1,716 | 295 | 159 | 26 | not recorded |
 | ecotaxa-3314-ifcb-tara-oceans-polar-circle-leg-02-tromso-murman | 1,417 | 660 | 82 | 24 | not recorded |
-| ecotaxa-14392-ifcb134-smhi-imaging-flow-cytometry-data-from-r-v- | 1,853 | 80 | 134 | 43 | not recorded |
+| ecotaxa-14392-ifcb134-smhi-imaging-flow-cytometry-data-from-r-v- | 1,853 | 80 | 134 | 43 | [CC BY 4.0](https://doi.org/10.17044/scilifelab.25883455) |
 | ecotaxa-799-ifcb-oo2017 | 1,711 | 34 | 306 | 32 | not recorded |
 | ecotaxa-3297-ifcb-tara-oceans-polar-circle-leg-01-lorient-troms | 1,550 | 74 | 144 | 33 | not recorded |
 | ecotaxa-7276-ifcb-arctic-habs2022 | 1,373 | 273 | 61 | 19 | not recorded |

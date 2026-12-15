@@ -59,7 +59,15 @@ Version 9.1 has 168 classes and 17 group classes.
 
 **Drawn scale bars and white padding.** 299,274 images in the release selection carry a drawn bar. Some EcoTaxa projects draw a "10 µm" bar inside every image, and two compilations, the Womack et al. benchmark compilation and Arctic HABs 2022, put white padding around every image. Left in, a bar or padding tells the model which collection an image came from, and the model can learn it as a sign of that collection's common classes.
 
-**Licenses.** Each collection keeps its own terms; [version 7's card](ifcb_classifier_v7.md#collections) lists every collection. Check the source terms before any commercial use.
+**Licenses.** Each collection keeps its own terms; [version 7's card](ifcb_classifier_v7.md#collections) lists every collection. Checked 15 December 2026, for the 980,031 training images:
+
+| Terms | Training images | Share |
+|---|---:|---:|
+| CC BY 4.0 or MIT | 265,146 | 27% |
+| CC BY-NC 4.0 (8 EcoTaxa projects) | 172,915 | 18% |
+| None stated (88 EcoTaxa projects) | 541,970 | 55% |
+
+Two compilations count as open here, because the training images taken from them are WHOI's, which WHOI publishes under the MIT License. Check the source terms before any commercial use.
 
 ## Results
 
