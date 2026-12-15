@@ -1,6 +1,6 @@
 {
   "model_sha256": "f8c2fa186b81b6fcc53b801b54d35cdc68f1891f48636f9b4458fd29e964a683",
-  "wave_observed_through": "2026-12-14T10:00:00Z",
+  "wave_observed_through": "2026-12-15T07:00:00Z",
   "ctd_through": "2026-11-26T03:00:00Z",
   "currents_through": "2026-11-26T03:00:00Z",
   "forecast_count": 49,
@@ -22,6 +22,25 @@
       "additional_persistence_mae": 0.41105573301905357,
       "additional_fixed_mae": 0.41520146586075535,
       "additional_gain": -0.004145732841701777,
+      "recorded_before_valid": 0
+    },
+    {
+      "slot": "Next 1",
+      "onset": "2026-12-14T16:00:00Z",
+      "window_start": "2026-12-14T04:00:00Z",
+      "window_end": "2026-12-15T07:00:00Z",
+      "status": "wave coverage under review",
+      "hours_in_window": 28,
+      "forecast_hours": 0,
+      "paired": 0,
+      "missing_pairs": 28,
+      "persistence_mae": null,
+      "fixed_mae": null,
+      "gain": null,
+      "additional_pairs": 0,
+      "additional_persistence_mae": null,
+      "additional_fixed_mae": null,
+      "additional_gain": null,
       "recorded_before_valid": 0
     }
   ],

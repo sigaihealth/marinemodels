@@ -2,12 +2,12 @@
 
 The November event and the next three distinct wave-defined storms use the same frozen tide-and-current model. Persistence carries the latest measured salinity forward. Lower mean absolute error (MAE) is better. A positive gain favors the fixed model.
 
-Wave coverage through **2026-12-14T10:00:00Z**. Latest usable CTD **2026-11-26T03:00:00Z**. Latest usable currents **2026-11-26T03:00:00Z**.
+Wave coverage through **2026-12-15T07:00:00Z**. Latest usable CTD **2026-11-26T03:00:00Z**. Latest usable currents **2026-11-26T03:00:00Z**.
 
 | Storm (UTC onset) | Status | Verified / window hours | Persistence MAE | Fixed model MAE | Gain |
 |---|---|---:|---:|---:|---:|
 | November · 2026-11-24 | wave window open or unconfirmed | 43 / 104 | 0.4296 | 0.4224 | 0.0073 |
-| Next 1 | Awaiting a qualifying event | — | — | — | — |
+| Next 1 · 2026-12-14 | wave coverage under review | 0 / 28 | — | — | — |
 | Next 2 | Awaiting a qualifying event | — | — | — | — |
 | Next 3 | Awaiting a qualifying event | — | — | — | — |
 
