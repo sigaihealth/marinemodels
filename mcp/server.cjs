@@ -282,8 +282,9 @@ function createServer(fetcher = fetch) {
         caution: "Scored only where eMOLT's gear fished (mostly near the coast, under 100 m); with few measurements the " +
           "numbers change a lot from week to week."}} : {}),
       interpretation: "Box means hide large differences inside the box: see the maps on the page. The surface starts from " +
-        "NOAA's satellite analysis and the deeper ocean from Copernicus Marine's GLO12 analysis with its mean difference from " +
-        "GLORYS removed; the weather is held at its last available day. Beyond about two weeks the recipe is close to " +
+        "NOAA's satellite analysis and the deeper ocean from Copernicus Marine's GLO12 analysis: its temperatures as published, " +
+        "with salinity and currents at a few depths shifted by their mean difference from GLORYS. The mid-depth anomalies at 45 " +
+        "and 60 days are equal because one damping is fitted for days 31 to 60. The weather is held at its last available day. Beyond about two weeks the recipe is close to " +
         "carrying today's anomaly forward, which it beats by 0.4-2.7% at the surface.",
       sources: [...shelfSources, {name: "Copernicus Marine Service GLO12 global analysis and forecast (anfc)",
         license: "Copernicus Marine Service information, used with attribution"},
