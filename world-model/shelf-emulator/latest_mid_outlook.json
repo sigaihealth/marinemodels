@@ -1,398 +1,398 @@
 {
- "issue": "2026-12-09-glo12",
- "issue_day": "2026-12-09",
+ "issue": "2026-12-19-glo12",
+ "issue_day": "2026-12-19",
  "units": "degrees C",
  "method": "At each level: the start's anomaly from the GLORYS day-of-year climatology 2006-2020, corrected by optimal interpolation of the previous 90 days' glider-minus-analysis differences, then damped c + k x anomaly by lead (fitted on 2018 to the end of GLORYS). No emulator below the surface. offset is c, the mean difference between the measurements and the GLORYS climatology where they were taken (mostly along the glider lines, where GLORYS runs warm at mid-depth); signal is the rest, k x the corrected start anomaly.",
  "levels": [
   {
    "depth_m": 5.1,
-   "glider_cell_days_used": 719,
-   "start_anomaly": 0.751,
+   "glider_cell_days_used": 740,
+   "start_anomaly": 0.889,
    "box_mean_anomaly": [
     {
      "lead": 7,
-     "day": "2026-12-16",
-     "anomaly": 0.403,
+     "day": "2026-12-26",
+     "anomaly": 0.487,
      "offset": -0.054,
-     "signal": 0.457
+     "signal": 0.541
     },
     {
      "lead": 14,
-     "day": "2026-12-23",
-     "anomaly": 0.212,
+     "day": "2027-01-02",
+     "anomaly": 0.263,
      "offset": -0.067,
-     "signal": 0.278
+     "signal": 0.33
     },
     {
      "lead": 30,
-     "day": "2027-01-08",
-     "anomaly": 0.117,
+     "day": "2027-01-18",
+     "anomaly": 0.149,
      "offset": -0.058,
-     "signal": 0.175
+     "signal": 0.207
     },
     {
      "lead": 45,
-     "day": "2027-01-23",
-     "anomaly": 0.048,
+     "day": "2027-02-02",
+     "anomaly": 0.065,
      "offset": -0.046,
-     "signal": 0.093
+     "signal": 0.111
     },
     {
      "lead": 60,
-     "day": "2027-02-07",
-     "anomaly": 0.048,
+     "day": "2027-02-17",
+     "anomaly": 0.065,
      "offset": -0.046,
-     "signal": 0.093
+     "signal": 0.111
     },
     {
      "lead": 90,
-     "day": "2027-03-09",
-     "anomaly": -0.003,
+     "day": "2027-03-19",
+     "anomaly": 0.003,
      "offset": -0.039,
-     "signal": 0.036
+     "signal": 0.042
     }
    ]
   },
   {
    "depth_m": 13.5,
-   "glider_cell_days_used": 699,
-   "start_anomaly": 0.799,
+   "glider_cell_days_used": 723,
+   "start_anomaly": 0.957,
    "box_mean_anomaly": [
     {
      "lead": 7,
-     "day": "2026-12-16",
-     "anomaly": 0.365,
+     "day": "2026-12-26",
+     "anomaly": 0.463,
      "offset": -0.132,
-     "signal": 0.497
+     "signal": 0.595
     },
     {
      "lead": 14,
-     "day": "2026-12-23",
-     "anomaly": 0.119,
+     "day": "2027-01-02",
+     "anomaly": 0.18,
      "offset": -0.188,
-     "signal": 0.308
+     "signal": 0.369
     },
     {
      "lead": 30,
-     "day": "2027-01-08",
-     "anomaly": -0.004,
+     "day": "2027-01-18",
+     "anomaly": 0.034,
      "offset": -0.196,
-     "signal": 0.193
+     "signal": 0.231
     },
     {
      "lead": 45,
-     "day": "2027-01-23",
-     "anomaly": -0.078,
+     "day": "2027-02-02",
+     "anomaly": -0.056,
      "offset": -0.19,
-     "signal": 0.112
+     "signal": 0.134
     },
     {
      "lead": 60,
-     "day": "2027-02-07",
-     "anomaly": -0.078,
+     "day": "2027-02-17",
+     "anomaly": -0.056,
      "offset": -0.19,
-     "signal": 0.112
+     "signal": 0.134
     },
     {
      "lead": 90,
-     "day": "2027-03-09",
-     "anomaly": -0.129,
+     "day": "2027-03-19",
+     "anomaly": -0.119,
      "offset": -0.182,
-     "signal": 0.053
+     "signal": 0.063
     }
    ]
   },
   {
    "depth_m": 25.2,
-   "glider_cell_days_used": 551,
-   "start_anomaly": 0.773,
+   "glider_cell_days_used": 579,
+   "start_anomaly": 0.918,
    "box_mean_anomaly": [
     {
      "lead": 7,
-     "day": "2026-12-16",
-     "anomaly": 0.263,
+     "day": "2026-12-26",
+     "anomaly": 0.361,
      "offset": -0.263,
-     "signal": 0.525
+     "signal": 0.624
     },
     {
      "lead": 14,
-     "day": "2026-12-23",
-     "anomaly": -0.037,
+     "day": "2027-01-02",
+     "anomaly": 0.03,
      "offset": -0.393,
-     "signal": 0.356
+     "signal": 0.423
     },
     {
      "lead": 30,
-     "day": "2027-01-08",
-     "anomaly": -0.195,
+     "day": "2027-01-18",
+     "anomaly": -0.151,
      "offset": -0.431,
-     "signal": 0.236
+     "signal": 0.28
     },
     {
      "lead": 45,
-     "day": "2027-01-23",
-     "anomaly": -0.283,
+     "day": "2027-02-02",
+     "anomaly": -0.253,
      "offset": -0.44,
-     "signal": 0.157
+     "signal": 0.186
     },
     {
      "lead": 60,
-     "day": "2027-02-07",
-     "anomaly": -0.283,
+     "day": "2027-02-17",
+     "anomaly": -0.253,
      "offset": -0.44,
-     "signal": 0.157
+     "signal": 0.186
     },
     {
      "lead": 90,
-     "day": "2027-03-09",
-     "anomaly": -0.352,
+     "day": "2027-03-19",
+     "anomaly": -0.334,
      "offset": -0.445,
-     "signal": 0.094
+     "signal": 0.111
     }
    ]
   },
   {
    "depth_m": 47.4,
-   "glider_cell_days_used": 335,
-   "start_anomaly": 0.678,
+   "glider_cell_days_used": 364,
+   "start_anomaly": 0.773,
    "box_mean_anomaly": [
     {
      "lead": 7,
-     "day": "2026-12-16",
-     "anomaly": -0.055,
+     "day": "2026-12-26",
+     "anomaly": 0.009,
      "offset": -0.512,
-     "signal": 0.457
+     "signal": 0.521
     },
     {
      "lead": 14,
-     "day": "2026-12-23",
-     "anomaly": -0.311,
+     "day": "2027-01-02",
+     "anomaly": -0.262,
      "offset": -0.661,
-     "signal": 0.351
+     "signal": 0.4
     },
     {
      "lead": 30,
-     "day": "2027-01-08",
-     "anomaly": -0.478,
+     "day": "2027-01-18",
+     "anomaly": -0.441,
      "offset": -0.738,
-     "signal": 0.261
+     "signal": 0.297
     },
     {
      "lead": 45,
-     "day": "2027-01-23",
-     "anomaly": -0.596,
+     "day": "2027-02-02",
+     "anomaly": -0.569,
      "offset": -0.793,
-     "signal": 0.197
+     "signal": 0.224
     },
     {
      "lead": 60,
-     "day": "2027-02-07",
-     "anomaly": -0.596,
+     "day": "2027-02-17",
+     "anomaly": -0.569,
      "offset": -0.793,
-     "signal": 0.197
+     "signal": 0.224
     },
     {
      "lead": 90,
-     "day": "2027-03-09",
-     "anomaly": -0.701,
+     "day": "2027-03-19",
+     "anomaly": -0.683,
      "offset": -0.834,
-     "signal": 0.133
+     "signal": 0.152
     }
    ]
   },
   {
    "depth_m": 65.8,
-   "glider_cell_days_used": 248,
-   "start_anomaly": 0.542,
+   "glider_cell_days_used": 268,
+   "start_anomaly": 0.725,
    "box_mean_anomaly": [
     {
      "lead": 7,
-     "day": "2026-12-16",
-     "anomaly": 0.036,
+     "day": "2026-12-26",
+     "anomaly": 0.161,
      "offset": -0.333,
-     "signal": 0.369
+     "signal": 0.494
     },
     {
      "lead": 14,
-     "day": "2026-12-23",
-     "anomaly": -0.2,
+     "day": "2027-01-02",
+     "anomaly": -0.108,
      "offset": -0.47,
-     "signal": 0.271
+     "signal": 0.362
     },
     {
      "lead": 30,
-     "day": "2027-01-08",
-     "anomaly": -0.25,
+     "day": "2027-01-18",
+     "anomaly": -0.174,
      "offset": -0.476,
-     "signal": 0.226
+     "signal": 0.303
     },
     {
      "lead": 45,
-     "day": "2027-01-23",
-     "anomaly": -0.345,
+     "day": "2027-02-02",
+     "anomaly": -0.287,
      "offset": -0.519,
-     "signal": 0.174
+     "signal": 0.233
     },
     {
      "lead": 60,
-     "day": "2027-02-07",
-     "anomaly": -0.345,
+     "day": "2027-02-17",
+     "anomaly": -0.287,
      "offset": -0.519,
-     "signal": 0.174
+     "signal": 0.233
     },
     {
      "lead": 90,
-     "day": "2027-03-09",
-     "anomaly": -0.412,
+     "day": "2027-03-19",
+     "anomaly": -0.372,
      "offset": -0.53,
-     "signal": 0.118
+     "signal": 0.158
     }
    ]
   },
   {
    "depth_m": 92.3,
-   "glider_cell_days_used": 143,
-   "start_anomaly": 0.288,
+   "glider_cell_days_used": 156,
+   "start_anomaly": 0.524,
    "box_mean_anomaly": [
     {
      "lead": 7,
-     "day": "2026-12-16",
-     "anomaly": 0.005,
+     "day": "2026-12-26",
+     "anomaly": 0.159,
      "offset": -0.183,
-     "signal": 0.188
+     "signal": 0.342
     },
     {
      "lead": 14,
-     "day": "2026-12-23",
-     "anomaly": -0.052,
+     "day": "2027-01-02",
+     "anomaly": 0.066,
      "offset": -0.195,
-     "signal": 0.144
+     "signal": 0.261
     },
     {
      "lead": 30,
-     "day": "2027-01-08",
-     "anomaly": -0.075,
+     "day": "2027-01-18",
+     "anomaly": 0.023,
      "offset": -0.194,
-     "signal": 0.12
+     "signal": 0.218
     },
     {
      "lead": 45,
-     "day": "2027-01-23",
-     "anomaly": -0.083,
+     "day": "2027-02-02",
+     "anomaly": -0.005,
      "offset": -0.179,
-     "signal": 0.096
+     "signal": 0.174
     },
     {
      "lead": 60,
-     "day": "2027-02-07",
-     "anomaly": -0.083,
+     "day": "2027-02-17",
+     "anomaly": -0.005,
      "offset": -0.179,
-     "signal": 0.096
+     "signal": 0.174
     },
     {
      "lead": 90,
-     "day": "2027-03-09",
-     "anomaly": -0.073,
+     "day": "2027-03-19",
+     "anomaly": -0.015,
      "offset": -0.145,
-     "signal": 0.072
+     "signal": 0.13
     }
    ]
   },
   {
    "depth_m": 130.7,
-   "glider_cell_days_used": 131,
-   "start_anomaly": -0.066,
+   "glider_cell_days_used": 144,
+   "start_anomaly": 0.079,
    "box_mean_anomaly": [
     {
      "lead": 7,
-     "day": "2026-12-16",
-     "anomaly": 0.045,
+     "day": "2026-12-26",
+     "anomaly": 0.142,
      "offset": 0.089,
-     "signal": -0.044
+     "signal": 0.053
     },
     {
      "lead": 14,
-     "day": "2026-12-23",
-     "anomaly": 0.127,
+     "day": "2027-01-02",
+     "anomaly": 0.196,
      "offset": 0.158,
-     "signal": -0.032
+     "signal": 0.038
     },
     {
      "lead": 30,
-     "day": "2027-01-08",
-     "anomaly": 0.184,
+     "day": "2027-01-18",
+     "anomaly": 0.24,
      "offset": 0.209,
-     "signal": -0.026
+     "signal": 0.031
     },
     {
      "lead": 45,
-     "day": "2027-01-23",
-     "anomaly": 0.24,
+     "day": "2027-02-02",
+     "anomaly": 0.284,
      "offset": 0.26,
-     "signal": -0.02
+     "signal": 0.024
     },
     {
      "lead": 60,
-     "day": "2027-02-07",
-     "anomaly": 0.24,
+     "day": "2027-02-17",
+     "anomaly": 0.284,
      "offset": 0.26,
-     "signal": -0.02
+     "signal": 0.024
     },
     {
      "lead": 90,
-     "day": "2027-03-09",
-     "anomaly": 0.316,
+     "day": "2027-03-19",
+     "anomaly": 0.345,
      "offset": 0.329,
-     "signal": -0.013
+     "signal": 0.016
     }
    ]
   },
   {
    "depth_m": 222.5,
-   "glider_cell_days_used": 94,
-   "start_anomaly": 0.133,
+   "glider_cell_days_used": 103,
+   "start_anomaly": 0.164,
    "box_mean_anomaly": [
     {
      "lead": 7,
-     "day": "2026-12-16",
-     "anomaly": 0.105,
+     "day": "2026-12-26",
+     "anomaly": 0.128,
      "offset": 0.004,
-     "signal": 0.1
+     "signal": 0.123
     },
     {
      "lead": 14,
-     "day": "2026-12-23",
-     "anomaly": 0.161,
+     "day": "2027-01-02",
+     "anomaly": 0.178,
      "offset": 0.086,
-     "signal": 0.075
+     "signal": 0.092
     },
     {
      "lead": 30,
-     "day": "2027-01-08",
-     "anomaly": 0.206,
+     "day": "2027-01-18",
+     "anomaly": 0.219,
      "offset": 0.151,
-     "signal": 0.056
+     "signal": 0.069
     },
     {
      "lead": 45,
-     "day": "2027-01-23",
-     "anomaly": 0.243,
+     "day": "2027-02-02",
+     "anomaly": 0.252,
      "offset": 0.202,
-     "signal": 0.041
+     "signal": 0.05
     },
     {
      "lead": 60,
-     "day": "2027-02-07",
-     "anomaly": 0.243,
+     "day": "2027-02-17",
+     "anomaly": 0.252,
      "offset": 0.202,
-     "signal": 0.041
+     "signal": 0.05
     },
     {
      "lead": 90,
-     "day": "2027-03-09",
-     "anomaly": 0.272,
+     "day": "2027-03-19",
+     "anomaly": 0.279,
      "offset": 0.24,
-     "signal": 0.031
+     "signal": 0.039
     }
    ]
   }

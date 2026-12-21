@@ -1,12 +1,12 @@
 {
- "scored_utc": "2026-12-14T06:05:03+00:00",
- "oisst_through": "2026-12-09",
+ "scored_utc": "2026-12-21T06:18:13+00:00",
+ "oisst_through": "2026-12-19",
  "next_check": {
   "issue": "2026-12-06-glo12",
-  "lead": 7,
-  "day": "2026-12-13"
+  "lead": 14,
+  "day": "2026-12-20"
  },
- "issues_scored": 0,
+ "issues_scored": 3,
  "units": "degC",
  "region": {
   "latitude": [
@@ -19,10 +19,60 @@
   ]
  },
  "method": "Surface temperature anomaly against NOAA OISST, over the shelf box's cells, against the OISST day-of-year climatology 2006-2020. Box error: the absolute difference of box means. RMSE: over the box's cells. Baselines: persistence (the issue day's observed anomaly kept) and climatology (zero anomaly). The bottom is scored against eMOLT's hauls: see bottom_against_emolt.",
- "by_lead": [],
- "rows": [],
+ "by_lead": [
+  {
+   "lead": 7,
+   "issues": 3,
+   "forecast_box_error": 0.20524497826894125,
+   "persistence_box_error": 0.13128594557444254,
+   "forecast_rmse": 0.9366196195284525,
+   "persistence_rmse": 0.9740742444992065,
+   "climatology_rmse": 2.0452016989390054
+  }
+ ],
+ "rows": [
+  {
+   "issue": "2026-12-06-glo12",
+   "issue_day": "2026-12-06",
+   "lead": 7,
+   "day": "2026-12-13",
+   "forecast": 1.1222673654556274,
+   "observed": 1.3970139026641846,
+   "persistence": 1.4448858499526978,
+   "forecast_rmse": 0.9921013712882996,
+   "persistence_rmse": 1.015468955039978,
+   "climatology_rmse": 2.117232322692871,
+   "cells": 14378
+  },
+  {
+   "issue": "2026-12-07-glo12",
+   "issue_day": "2026-12-07",
+   "lead": 7,
+   "day": "2026-12-14",
+   "forecast": 1.223629117012024,
+   "observed": 1.3034766912460327,
+   "persistence": 1.6029350757598877,
+   "forecast_rmse": 0.9701821804046631,
+   "persistence_rmse": 1.0696353912353516,
+   "climatology_rmse": 2.0552902221679688,
+   "cells": 14378
+  },
+  {
+   "issue": "2026-12-09-glo12",
+   "issue_day": "2026-12-09",
+   "lead": 7,
+   "day": "2026-12-16",
+   "forecast": 1.0173336267471313,
+   "observed": 1.2784744501113892,
+   "persistence": 1.3250019550323486,
+   "forecast_rmse": 0.847575306892395,
+   "persistence_rmse": 0.83711838722229,
+   "climatology_rmse": 1.9630825519561768,
+   "cells": 14378
+  }
+ ],
  "bottom_against_emolt": {
-  "emolt_through": "2026-12-13",
+  "emolt_through": "2026-12-20",
   "window_days": 3,
   "issues_scored": 3,
   "method": "Bottom temperature anomaly against eMOLT (fishermen's sensors on lobster traps and trawls, with NOAA NEFSC and CFRF): every haul on the bottom after the issue day and within 3 days of a lead's day, one value per cell and day, after a depth check. Anomalies against the GLORYS day-of-year climatology 2006-2020. MAE and RMSE over those cell-days, pooled over issues; bias is forecast minus measured. Baselines: persistence (the start's corrected bottom anomaly kept) and climatology (zero anomaly). The hauls sit where the gear fishes, mostly near the coast in under 100 m, not across the box.",
@@ -30,46 +80,88 @@
    {
     "lead": 7,
     "issues": 3,
-    "n": 50,
-    "forecast_mae": 0.8165724691306928,
-    "forecast_rmse": 0.979815297922681,
-    "forecast_bias": -0.6472331045263436,
-    "persistence_mae": 0.7862341972687997,
-    "persistence_rmse": 0.9869316135976001,
-    "persistence_bias": -0.45543741699987916,
-    "climatology_mae": 1.1833883133611283,
-    "climatology_rmse": 1.3254776725684534,
-    "climatology_bias": -1.1158876031332639,
-    "persistence_n": 50
+    "n": 168,
+    "forecast_mae": 0.818658593998248,
+    "forecast_rmse": 1.0183322084916357,
+    "forecast_bias": -0.5961977213725236,
+    "persistence_mae": 0.8367041564423099,
+    "persistence_rmse": 1.0712569582883444,
+    "persistence_bias": -0.43998800855633197,
+    "climatology_mae": 1.1196692035339117,
+    "climatology_rmse": 1.3323728865344269,
+    "climatology_bias": -1.0315636529344832,
+    "persistence_n": 168
+   },
+   {
+    "lead": 14,
+    "issues": 3,
+    "n": 42,
+    "forecast_mae": 1.1102506014181899,
+    "forecast_rmse": 1.3945344729839497,
+    "forecast_bias": -1.1102506014181899,
+    "persistence_mae": 0.9403680667583872,
+    "persistence_rmse": 1.3311979319639005,
+    "persistence_bias": -0.8290422106046916,
+    "climatology_mae": 1.838881926306885,
+    "climatology_rmse": 1.9597462501259826,
+    "climatology_bias": -1.838881926306885,
+    "persistence_n": 42
    }
   ],
   "by_issue_lead": [
    {
     "issue": "2026-12-06-glo12",
     "lead": 7,
-    "n": 31,
-    "observed": 1.1192283980861595,
-    "forecast_mae": 0.7922951852143367,
-    "persistence_mae": 0.7755428444532548,
-    "climatology_mae": 1.1736644547215342
+    "n": 69,
+    "observed": 0.9652229872767628,
+    "forecast_mae": 0.8315059087830753,
+    "persistence_mae": 0.8401517776076466,
+    "climatology_mae": 1.0448812010757993
+   },
+   {
+    "issue": "2026-12-06-glo12",
+    "lead": 14,
+    "n": 20,
+    "observed": 1.892357189843788,
+    "forecast_mae": 1.1669704927898787,
+    "persistence_mae": 0.9431877082010527,
+    "climatology_mae": 1.892357189843788
    },
    {
     "issue": "2026-12-07-glo12",
     "lead": 7,
-    "n": 18,
-    "observed": 1.1079388174095446,
-    "forecast_mae": 0.8951467727506098,
-    "persistence_mae": 0.7999151182337451,
-    "climatology_mae": 1.2016898038371342
+    "n": 56,
+    "observed": 0.9587557378075011,
+    "forecast_mae": 0.9340825583376766,
+    "persistence_mae": 0.9239037701109079,
+    "climatology_mae": 1.056906036952743
+   },
+   {
+    "issue": "2026-12-07-glo12",
+    "lead": 14,
+    "n": 19,
+    "observed": 1.876340452521113,
+    "forecast_mae": 1.1251325075350456,
+    "persistence_mae": 1.0071741401698735,
+    "climatology_mae": 1.876340452521113
    },
    {
     "issue": "2026-12-09-glo12",
     "lead": 7,
-    "n": 1,
-    "observed": 1.1554011026204432,
-    "forecast_mae": 0.15483080537923222,
-    "persistence_mae": 0.8714095571816767,
-    "climatology_mae": 1.1554011026204432
+    "n": 43,
+    "observed": 1.2328368896203834,
+    "forecast_mae": 0.6477235539247341,
+    "persistence_mae": 0.7176096395620833,
+    "climatology_mae": 1.3214159360491493
+   },
+   {
+    "issue": "2026-12-09-glo12",
+    "lead": 14,
+    "n": 3,
+    "observed": 1.2451428367040833,
+    "forecast_mae": 0.6378659202001771,
+    "persistence_mae": 0.4984653255345381,
+    "climatology_mae": 1.2451428367040833
    }
   ]
  }
