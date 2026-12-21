@@ -243,7 +243,8 @@ def mid_section(m, msc=None):
     head = ('    <h4 id="shelf-outlook-depth">Below the surface, 5 to 222 m</h4>\n'
             '    <p>The same issue also gives the temperature anomaly at eight depths. No emulator is used below the '
             'surface: each depth starts from the analysis, corrected towards the research gliders’ profiles from the '
-            'previous 90 days, and the anomaly is then carried forward with a damping fitted by depth and lead. Part '
+            'previous 90 days, and the anomaly is then carried forward with a damping fitted by depth and lead. The '
+            '45- and 60-day columns are the same because one damping is fitted for days 31 to 60. Part '
             'of each number is a fixed offset: where gliders measure, GLORYS’s climatology runs warmer than they do '
             'at 25–90 m and slightly cooler at 130–220 m, and the recipe keeps that difference at every lead. The '
             'glider count is how many glider cell-days from the last 90 days corrected each depth’s start.</p>\n')
@@ -368,7 +369,8 @@ def cold_section(c):
 
 def block(o, maps, sc=None, m=None, msc=None):
     glo12 = o["issue"].endswith("-glo12")
-    start = ("Copernicus Marine’s GLO12 analysis (with its mean difference from GLORYS removed)" if glo12
+    start = ("Copernicus Marine’s GLO12 analysis (its temperatures as published, with salinity and currents at a few "
+             "depths shifted by their mean difference from GLORYS)" if glo12
              else "the GLORYS reanalysis")
     weather = (f"The weather is held from {long_date(o['weather_held_from'])}, the last day of ERA5 in our data"
                + (f", {o['weather_age_days']} days before the issue day." if o["weather_age_days"] > 1 else "."))
