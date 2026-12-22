@@ -21,7 +21,7 @@
 .cover-carousel button, #cover-motion { border-radius:50%; background:#07232c55; color:white; border:1px solid #d2f0ee8c; width:2.7rem; height:2.7rem; font-size:1.32rem; display:grid; place-items:center; padding:0; }
 .cover-tools button:hover { background:#f2ffff29; border-color:#fff; }
 #cover-index { color:white; }
-.cover-stripe { width:clamp(2.6rem,6vw,6rem); height:2px; background:linear-gradient(to right,var(--sun) var(--part,11.11%), #b1dbce61 0); }
+.cover-stripe { width:clamp(2.6rem,6vw,6rem); height:2px; background:linear-gradient(to right,var(--sun) var(--part,10%), #b1dbce61 0); }
 .cover-credit { margin-left:auto; color:#e0ece8; font-weight:500; font-size:.8rem; text-shadow:0 1px 4px #012; }
 #cover-motion::before { content:""; display:block; width:.34rem; height:.83rem; border-inline:3px solid white; }
 #cover-motion[aria-pressed=true]::before { width:0; height:0; border:solid transparent; border-width:7px 0 7px 11px; border-left-color:white; margin-left:3px; }

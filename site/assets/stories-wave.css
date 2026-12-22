@@ -1,0 +1,30 @@
+/* The wave-power siting map. */
+.wp-panel { container-type:inline-size; font-variant-numeric:tabular-nums; }
+.story .wp-panel .si-options { margin-bottom:.95rem; }
+.wp-map { position:relative; overflow:hidden; border-radius:.42rem; cursor:crosshair; }
+.wp-map:focus-visible { outline:3px solid #b86d17; outline-offset:3px; }
+.wp-map canvas { display:block; width:100%; aspect-ratio:1.879; image-rendering:pixelated; }
+.wp-place, .wp-scale { position:absolute; pointer-events:none; font:600 .75rem/1 var(--sans); color:#223f3c; }
+.wp-place { translate:.5rem -50%; }
+.wp-place::before { content:""; position:absolute; left:-.62rem; top:50%; translate:0 -50%; width:.36rem; height:.36rem; border-radius:50%; background:#223f3c; }
+.wp-scale { left:.7rem; bottom:.6rem; padding:.2rem 0 .22rem; border-bottom:3px solid #0b3438; background:#fffffff0; text-align:center; white-space:nowrap; }
+.wp-pin { position:absolute; pointer-events:none; width:1.05rem; height:1.05rem; translate:-50% -50%; border-radius:50%; background:#f0a33a; border:3px solid #fff; box-shadow:0 0 0 1.5px #0b3438, 0 2px 7px #001b32a6; }
+.wp-key { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem .9rem; margin-top:.62rem; font-size:.79rem; line-height:1.3; color:#42645f; }
+.wp-key ol { display:flex; flex-wrap:wrap; gap:.25rem .7rem; list-style:none; margin:0; padding:0; }
+.wp-key li { display:flex; align-items:center; gap:.3rem; margin:0; }
+.wp-key li::before { content:""; width:.8rem; height:.8rem; border-radius:2px; background:var(--c); }
+.wp-facts { display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:.6rem; margin:1rem 0 .55rem; padding-top:.8rem; border-top:1px solid #d5e5e2; }
+.wp-facts dt { white-space:nowrap; font-size:.81rem; font-weight:600; color:#42645f; }
+.wp-facts dd { margin:.18rem 0 0; font:400 1.72rem/1.05 var(--serif); color:#0c5f5a; white-space:nowrap; }
+.story .wp-panel p.wp-note { margin:0 0 .75rem; font-size:.81rem; line-height:1.42; color:#42645f; }
+.wp-limit { display:block; margin-top:.5rem; font-size:.87rem; font-weight:600; color:#235450; }
+.wp-limit b { color:var(--ink); font-weight:700; }
+.wp-limit input { display:block; width:100%; margin:0; }
+.story .wp-panel p.wp-count { margin:.7rem 0 0; font-size:.87rem; font-weight:650; color:#235450; }
+.story .wp-panel p.si-caption { margin-top:.4rem; min-height:4.6em; }
+@container (max-width: 330px) {
+  .wp-facts dd { font-size:1.32rem; }
+  .wp-place { font-size:.66rem; }
+  .wp-panel .si-options { gap:.3rem; }
+  .wp-panel .si-options button { padding-inline:.55rem; font-size:.8rem; }
+}

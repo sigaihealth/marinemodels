@@ -14,7 +14,8 @@
     'How many young salmon make it home to Maine? Watch a school of 550 fish reveal four decades of change.',
     'What happens to the spring bloom when April warms by a degree? Move the thermometer and watch the timing shift.',
     'A storm passed the Pioneer mooring. Replay six days of samples to see what changed below the waves.',
-    'How long does the seafloor remember a warm spell? Compare three forecasts as you look further ahead.'
+    'How long does the seafloor remember a warm spell? Compare three forecasts as you look further ahead.',
+    'Where would you put a wave-power machine? Set your limits and see how much of the Pacific is left.'
   ];
   let current=0;
   function preview(index) {

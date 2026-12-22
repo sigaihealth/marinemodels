@@ -1,8 +1,8 @@
 # Ocean stories: whales, fish and a warming sea
 
-By the SIG.AI Ocean research team. Published 1 December 2026, updated 2 December 2026. Web page: https://ocean.sig.ai/ocean-stories.html
+By the SIG.AI Ocean research team. Published 1 December 2026, updated 22 December 2026. Web page: https://ocean.sig.ai/ocean-stories.html
 
-Nine stories about whales, fish, salmon, plankton and storms. Each is built from three things: what the data shows, what our models predict, and what we think is going on, with the test that could prove us wrong.
+Ten stories about whales, fish, salmon, plankton, storms and wave power. Each is built from three things: what the data shows, what our models predict, and what we think is going on, with the test that could prove us wrong.
 
 Each story has three parts: what the data shows (What we saw), what SIG.AI's models output (What our model says), and a working explanation that is not yet proven (Our hypothesis), with the test that could overturn it.
 
@@ -17,6 +17,7 @@ Each story has three parts: what the data shows (What we saw), what SIG.AI's mod
 - [The spring bloom](https://ocean.sig.ai/ocean-stories.html#plankton) of the cyanobacterium *Synechococcus* off Martha’s Vineyard came about 5 days earlier for each extra 1 °C of April water.
 - [As Winter Storm Gianna passed](https://ocean.sig.ai/ocean-stories.html#weather) the Pioneer mooring on 1 February 2026, particles in the water rose 7.45-fold and the water turned fresher.
 - [Warm and cold spells at the sea floor](https://ocean.sig.ai/ocean-stories.html#forecasts) last for months: letting today’s anomaly fade beats the average for the date even 90 days ahead.
+- [Waves about 500 km off the Pacific Northwest](https://ocean.sig.ai/ocean-stories.html#wave-power) carry a third more power than those near Newport, Oregon, but the winter chance of two calm days drops from 18% to 10%.
 
 ## 1. Right whales were seen half as often after 2010, as the sea floor warmed
 
@@ -171,6 +172,23 @@ How we know: NOAA’s bottom trawl surveys; SIG.AI’s shelf emulator, scored on
 Photo: NOAA Ship Henry B. Bigelow under way at sea. Peter Gamache, public domain (https://commons.wikimedia.org/wiki/File:NOAA_Ship_Henry_B_Bigelow.jpg).
 The page also shows an AI illustration of this hypothesis; it is not a photograph.
 
+## 10. The strongest waves are the hardest to work in
+
+Wave power · 1 in 10 · https://ocean.sig.ai/ocean-stories.html#wave-power
+
+**What we saw.** Two NOAA buoys show the trade-off. Far offshore, about 500 km from land, waves carried **a third more power** than they did 37 km off Newport, Oregon: 45 against 34 kW for each metre of wave crest, 2012–2025. But crews need calm seas to install and repair a machine. Pick a random moment between October and March: off Newport, the chance that waves would stay under 2.5 m for the next two days was 18%. Far offshore it was **10%**.
+
+**What our model says.** We corrected 14 years of wave data to match the buoys and ran them through the published power table of Reference Model 3, a public US design. Its average output climbs from 24% of rated power 14 km off Newport to 29% at 56 km, then slowly to 41% about 1,000 km out. We mapped 2,289 squares of sea. None of the tenth with the strongest waves is among the calmer half in winter. Close to shore the map is a little too hopeful: its winter chance of calm is 2 to 7 points higher than seven buoys measured.
+
+**Our hypothesis.** The best first sites off Oregon and Washington lie a few tens of kilometres out, not where the waves are strongest. Going from 14 to 56 km off Newport adds 7 kW per metre; the next 7 take about 300 km more. Machines that use their power at sea, with no cable to shore, could go further. **Next test:** add water depth, sea floor, cables, fishing grounds and repair costs to the map, then check it against the first machines at the PacWave South test site, now expected to make power in 2028.
+
+Figure: How average output and the winter chance of two calm days change with distance from land. Lines: our map, due west of Newport. Dots: eleven buoys off Oregon, Washington and northern California, at their own distance from land.
+
+How we know: Wave buoys run by NOAA and the Coastal Data Information Program; the Copernicus WAVERYS wave record, corrected to those buoys; Reference Model 3’s power table. The output is calculated, not measured. [Read the wave study](https://ocean.sig.ai/waves.html)
+
+Photo: The red nose of a Pelamis wave-power machine bursting through a wave off Portugal, 2008. P123, Wikimedia Commons, public domain (https://commons.wikimedia.org/wiki/File:Pelamis_bursts_out_of_a_wave.JPG).
+The page also shows an AI illustration of this hypothesis; it is not a photograph. An interactive map there lets readers set limits on winter calm and distance from land and see which squares of sea are left.
+
 ## Questions and answers
 
 ### Why are North Atlantic right whales seen less often in the Gulf of Maine?
@@ -192,6 +210,10 @@ At the Martha’s Vineyard Coastal Observatory, the spring bloom of the cyanobac
 ### How far ahead can AI forecast ocean temperature at the sea floor?
 
 Our AI model of the Northeast US shelf matches the best simple method for about a week. Beyond that, letting today’s warm or cold spell slowly fade does better, and even 90 days ahead it beats the average for the date.
+
+### How do you choose a site for wave power?
+
+Start with the energy in the waves. Then ask how much of it a machine can turn into power, how often the sea is calm enough to install and repair it, how rough the worst storms get, and how far it is to a port and the grid. Water depth, the sea floor, fishing and wildlife can each rule a place out. A 2016 US national laboratory ranking scored sites on six criteria but left out seasons, extreme storms, port distance and permits. Our map adds the seasons and calm spells; it does not cover depth, cables or fishing.
 
 ### Are these official NOAA statistics?
 
@@ -216,6 +238,7 @@ These are SIG.AI research results built from public data and our own models, not
 - **Salmon:** Gulf of Maine Atlantic salmon returns and return rates from NOAA’s Northeast Fisheries Science Center, published in [ecodata](https://github.com/NOAA-EDAB/ecodata).
 - **Plankton bloom:** Hunter-Cevera et al. (2020), *Limnology and Oceanography*, [doi:10.1002/lno.11374](https://doi.org/10.1002/lno.11374); data [Seasons of Syn](https://zenodo.org/records/5012019), CC0.
 - **Storm:** the NSF Ocean Observatories Initiative’s Coastal Pioneer array.
+- **Wave power:** NOAA’s [National Data Buoy Center](https://www.ndbc.noaa.gov/) (stations 46050 off Newport and 46005 far offshore, and six more) and the [Coastal Data Information Program](https://cdip.ucsd.edu/); the Copernicus Marine [WAVERYS](https://doi.org/10.48670/moi-00022) reanalysis; Reference Model 3 from the [System Advisor Model](https://github.com/NatLabRockies/SAM) library. Siting criteria: Kilcher and Thresher (2016), [doi:10.2172/1330617](https://doi.org/10.2172/1330617). PacWave South’s timetable: [Central Lincoln People’s Utility District](https://clpud.org/2026/10/pacwave-from-concept-to-reality/), October 2026. Methods and scores: the [wave study](https://ocean.sig.ai/waves.html).
 - **Our models:** SIG.AI’s whale and fish habitat models and the shelf emulator (the world model) use the GLORYS12 reanalysis and other ocean data. This page uses E.U. Copernicus Marine Service information. See the [whale habitat study](https://ocean.sig.ai/whale-habitat.html) and the [world model](https://ocean.sig.ai/world-model.html#shelf-emulator).
 
-Cite as: SIG.AI (2026). Ocean stories: whales, fish and a warming sea. SIG.AI Ocean, 2 December 2026. https://ocean.sig.ai/ocean-stories.html
+Cite as: SIG.AI (2026). Ocean stories: whales, fish and a warming sea. SIG.AI Ocean, 22 December 2026. https://ocean.sig.ai/ocean-stories.html
