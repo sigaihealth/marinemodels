@@ -164,6 +164,23 @@
       "accessGroup": "Benchmark"
     },
     {
+      "lane": 1,
+      "name": "SIG.AI Northeast shelf emulator",
+      "task": "Forecast temperature, salinity, currents and sea level on the Northeast US shelf, one day at a time, to 90 days.",
+      "input": "A starting ocean state on a 1/12° grid (34–44° N, 76–64° W, 11 levels from 0.5 to 541 m) and daily surface weather. Trained on the GLORYS12 reanalysis for 2006–2020.",
+      "output": "Daily temperature, salinity and currents at 11 levels, sea level, mixed layer depth and bottom temperature. The published outlook combines it with satellite and seabed measurements.",
+      "compute": "Trained on a GPU on the OOI JupyterHub. The 90-day outlook also runs on a CPU.",
+      "access": "The weights are not public. Skill tables and the weekly research outlook are on this site and through the MCP server's get_shelf_emulator_skill and get_shelf_outlook tools.",
+      "license": "Free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai. Training data: Copernicus Marine and ERA5, each with its own terms.",
+      "benchmark": "Surface temperature RMSE against GLORYS at day 7, issue days from 2021: 1.26 °C damped, against 1.48 °C for damped persistence and 1.91 °C for climatology. At the bottom it ties damped persistence at day 7, and beyond one to two weeks damped persistence is better.",
+      "source": "https://github.com/sigaihealth/marinemodels/blob/main/docs/shelf_emulator_skill.md",
+      "artifact": "",
+      "notes": "Left alone it drifts 1.3 °C warm at the surface by day 90, so its forecasts are damped toward the climatology. A research outlook, not an operational forecast.",
+      "accessGroup": "Data product",
+      "action": "Read its skill and latest outlook",
+      "actionUrl": "world-model.html#shelf-emulator"
+    },
+    {
       "lane": 2,
       "name": "Aurora 0.25° Wave",
       "task": "Forecast global ocean surface waves and atmospheric conditions.",
@@ -177,6 +194,23 @@
       "artifact": "https://huggingface.co/microsoft/aurora/blob/main/aurora-0.25-wave.ckpt",
       "notes": "This is the wave-specific checkpoint, distinct from the atmospheric Aurora checkpoints. Input contract: https://microsoft.github.io/aurora/models.html. Example: https://microsoft.github.io/aurora/example_wave.html.",
       "accessGroup": "Public weights"
+    },
+    {
+      "lane": 2,
+      "name": "SIG.AI wave corrections for Oregon and Washington",
+      "task": "Correct wave height and period in a global reanalysis and in NOAA's forecasts, using buoys, from 3 hours to 16 days ahead.",
+      "input": "WAVERYS reanalysis, GFS-Wave point spectra or 31 GEFS-Wave members, with recent wave readings from NDBC and CDIP buoys for the 3-day version.",
+      "output": "Significant wave height, energy period and wave power; to 16 days, the chance that waves pass or stay under a given height.",
+      "compute": "Least-squares fits, a ridge regression and boosted trees. All run on a CPU.",
+      "access": "Results only. The fitted models are not public; ask at ocean@sig.ai.",
+      "license": "Free for academic use with citation and credit to SIG.AI; for commercial use, email ocean@sig.ai. Copernicus Marine, NOAA and CDIP data keep their own terms.",
+      "benchmark": "13 buoys, 2023–2026, fitted on earlier years only: height RMSE 36% below NOAA's GFS-Wave at 3 hours, 6% at 24 hours and 2% at 72 hours. 292 weekly starts of GEFS-Wave, 2020–2026: error of the chances for the day's highest wave 4.0% lower over 16 days at five open-ocean buoys (95% range 2.7 to 5.4%).",
+      "source": "https://ocean.sig.ai/waves.html",
+      "artifact": "",
+      "notes": "Scored at buoys only. It reads the longest periods 0.2 to 0.4 s short in the 3-day forecast, and shelf heights about 7 cm low in the reanalysis.",
+      "accessGroup": "Published results",
+      "action": "Read the wave study",
+      "actionUrl": "waves.html"
     },
     {
       "lane": 3,

@@ -11,3 +11,5 @@
 .table-scroll+.table-scroll{margin-top:1.4rem}
 .ranges td{white-space:nowrap}
 .card-section .ranges td[colspan]{text-align:center}
+.table-scroll.after-text{margin-top:1.4rem}
+.card-section thead tr+tr th:first-child{text-align:right}

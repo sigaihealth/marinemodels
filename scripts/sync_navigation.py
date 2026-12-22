@@ -35,6 +35,7 @@ PAGES = {
     "v4277": ("Ventana V4277", "field-studies"),
     "whale-habitat": ("Whale habitat study", "field-studies"),
     "axial-seamount": ("Axial Seamount study", "field-studies"),
+    "waves": ("Waves off Oregon and Washington", "field-studies"),
 }
 CATALOG_LANES = {"try-forecast": "ocean-physics", "try-ocean-color": "satellite"}
 SECTION_LINKS = {
@@ -44,6 +45,8 @@ SECTION_LINKS = {
     "whale-habitat": (("Survey models", "models"), ("2010 shift", "shift"), ("Forecasts", "forecasts")),
     "axial-seamount": (("Earthquakes", "location"), ("Pretraining", "pretraining"), ("Whale calls", "whales"),
                        ("Volcano", "volcano")),
+    "waves": (("Climate", "climate"), ("3 days", "hours"), ("16 days", "days"), ("Weeks and months", "weeks"),
+              ("Devices", "devices")),
 }
 REPORT_TEMPLATES = {
     "pioneer_playback": ROOT / "pioneer_playback.html.in",
