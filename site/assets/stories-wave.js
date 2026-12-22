@@ -113,25 +113,32 @@
     'zzzyyxxwwvvuttssrrqqpponnmmllkkjjiihggffeeddccbbaaZZYYXWWVVUSPLIFC852----',
     'zzzyyxxwwvvuutssrrqqppoonnmllkkjjiihhggffeedccbbaaZZYYXWWVVUSPMIFC9532---'
   ].join('')
+  // Squares with at least 10 km2 of sea 40-100 m deep, outside the Olympic Coast sanctuary and about 0.8 km clear of charted cables.
+  // Depth: NOAA ETOPO 2022, 15 arc-seconds. Cables: MarineCadastre. Numbers count squares from the north-west corner.
+  const room = new Set([
+    213, 505, 506, 578, 579, 651, 652, 653, 725, 726, 798, 799, 872, 945, 1018, 1091,
+    1164, 1237, 1310, 1382, 1383, 1455, 1456, 1527, 1528, 1529, 1599, 1600, 1601, 1602, 1672, 1674,
+    1675, 1748, 1820, 1821, 1893, 1965, 2038, 2039, 2111, 2184, 2185, 2257, 2258, 2331, 2404,
+  ])
   const COLS = 73, ROWS = 33, EXTRA = 15
   const digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
   const squares = []
   for (let i = 0; i < output.length; i++) {
     if (output[i] === '-' || output[i] === '.') continue
     const far = digits.indexOf(land[i])
-    squares.push({ i, output: 12 + digits.indexOf(output[i]) / 2, calm: digits.indexOf(calm[i]), km: far <= 30 ? far * 5 : 150 + (far - 30) * 30 })
+    squares.push({ i, output: 12 + digits.indexOf(output[i]) / 2, calm: digits.indexOf(calm[i]), room: room.has(i), km: far <= 30 ? far * 5 : 150 + (far - 30) * 30 })
   }
   const at = new Map(squares.map(s => [s.i, s]))
   const stops = [25, 50, 75, 100, 150, 200, 300, 500, 800, Infinity]
   const ramp = [[25, '#7bbac2'], [30, '#55a0ab'], [35, '#2f8795'], [40, '#166b7a'], [Infinity, '#07505d']]
   const colour = value => ramp.find(step => value < step[0])[1]
   const presets = [
-    { name: 'Most power', calm: 0, reach: 9,
-      note: 'No limits, so the pin goes to the highest output. It is a long way from any port, and calm seas are rare.' },
-    { name: 'Easier repairs', calm: 25, reach: 9,
-      note: 'Ask for a one-in-four chance of calm and only a strip along the coast is left. The machine makes less power there.' },
-    { name: 'A balance', calm: 20, reach: 1,
-      note: 'Give up some output, stay within 50 km of land, and the chance of calm is about three times that of the most powerful site.' },
+    { name: 'Most power', calm: 0, reach: 9, depth: false,
+      note: 'No limits, so the pin goes to the highest output. But the water there is far too deep for this machine, any port is a long way off and calm seas are rare.' },
+    { name: 'Right depth', calm: 0, reach: 9, depth: true,
+      note: 'Only a strip of shelf is left. The machine makes about 14 points less there, but the chance of calm is about three times as high.' },
+    { name: 'Easier repairs', calm: 25, reach: 9, depth: true,
+      note: 'Now ask for a one-in-four chance of calm as well. The pin moves in to about 25 km from land and gives up only 2 points of output.' },
   ]
   const places = [['Astoria', 46.19, -123.83], ['Newport', 44.63, -124.05], ['Coos Bay', 43.37, -124.22]]
   const left = lon => 100 * (lon + 138.1) / (.2 * (COLS + EXTRA))
@@ -155,17 +162,19 @@
     </div>
     <dl class="wp-facts"><div><dt>Average output</dt><dd></dd></div><div><dt>Chance of calm</dt><dd></dd></div><div><dt>From land</dt><dd></dd></div></dl>
     <p class="wp-note">Chance of calm: from a random moment in October–March, waves stay under 2.5 m for two days.</p>
+    <label class="wp-depth"><input type="checkbox"> <span>Only water 40–100 m deep, the depth this machine is meant for</span></label>
     <label class="wp-limit"><span>Chance of calm, at least <b></b></span><input type="range" min="0" max="35" step="1"></label>
     <label class="wp-limit"><span>Distance from land <b></b></span><input type="range" min="0" max="9" step="1"></label>
     <p class="wp-count"></p>
     <p class="si-caption" role="status"></p>`
   const find = selector => root.querySelector(selector)
   const map = find('.wp-map'), pin = find('.wp-pin'), context = find('canvas').getContext('2d')
-  const [need, reach] = root.querySelectorAll('input')
+  const [need, reach] = root.querySelectorAll('input[type=range]')
+  const deep = find('.wp-depth input')
   const [needText, reachText] = root.querySelectorAll('.wp-limit b')
   const facts = root.querySelectorAll('.wp-facts dd')
   const buttons = root.querySelectorAll('.si-options button')
-  const passes = square => square.calm >= need.valueAsNumber && square.km <= stops[reach.valueAsNumber]
+  const passes = square => square.calm >= need.valueAsNumber && square.km <= stops[reach.valueAsNumber] && (square.room || !deep.checked)
   let current
 
   function place(square) {
@@ -196,7 +205,7 @@
     const limit = stops[reach.valueAsNumber]
     reachText.textContent = limit === Infinity ? 'any' : 'up to ' + limit + ' km'
     reach.setAttribute('aria-valuetext', reachText.textContent)
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(presets[i].calm === need.valueAsNumber && presets[i].reach === reach.valueAsNumber)))
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(presets[i].calm === need.valueAsNumber && presets[i].reach === reach.valueAsNumber && presets[i].depth === deep.checked)))
     find('.wp-count').textContent = `${open.length.toLocaleString('en-US')} of ${squares.length.toLocaleString('en-US')} squares of sea left`
     find('.si-caption').textContent = note || (best ? 'The pin marks the highest output left. Tap the map to try another square.' : 'Nowhere is left. Loosen one of the limits.')
   }
@@ -204,16 +213,18 @@
   function choose(square) {
     if (!square) return
     place(square)
-    find('.si-caption').textContent = passes(square) ? 'Your square passes both limits.' :
+    find('.si-caption').textContent = passes(square) ? 'Your square passes the limits.' :
+      deep.checked && !square.room ? 'Your square is ruled out: too little water 40–100 m deep that is clear of cables and the marine sanctuary.' :
       square.calm < need.valueAsNumber ? 'Your square is ruled out: too little chance of calm.' : 'Your square is ruled out: too far from land.'
   }
 
   buttons.forEach((button, i) => button.addEventListener('click', () => {
     need.value = presets[i].calm
     reach.value = presets[i].reach
+    deep.checked = presets[i].depth
     update(presets[i].note)
   }))
-  for (const slider of [need, reach]) slider.addEventListener('input', () => update())
+  for (const limit of [need, reach, deep]) limit.addEventListener('input', () => update())
   map.addEventListener('click', event => {
     const box = map.getBoundingClientRect()
     const x = Math.floor((event.clientX - box.left) / box.width * (COLS + EXTRA)), y = Math.floor((event.clientY - box.top) / box.height * ROWS)
