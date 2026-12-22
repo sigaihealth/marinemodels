@@ -186,6 +186,7 @@ Figure: How average output and the winter chance of two calm days change with di
 
 How we know: Wave buoys run by NOAA and the Coastal Data Information Program; the Copernicus WAVERYS wave record, corrected to those buoys; Reference Model 3’s power table. The output is calculated, not measured. [Read the wave study](https://ocean.sig.ai/waves.html)
 
+Photo: The red nose of a Pelamis wave-power machine bursting through a wave off Portugal, 2008. P123, Wikimedia Commons, public domain (https://commons.wikimedia.org/wiki/File:Pelamis_bursts_out_of_a_wave.JPG).
 The page also shows an AI illustration of this hypothesis; it is not a photograph. An interactive map there lets readers set limits on winter calm and distance from land and see which squares of sea are left.
 
 ## Questions and answers

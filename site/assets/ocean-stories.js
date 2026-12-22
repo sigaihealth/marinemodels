@@ -109,9 +109,8 @@
   // Give every chapter the same reading controls and preserve the photo credits.
   function evidence(story) {
     const media=story.querySelector('.story-media');
-    let photo=media.querySelector('.story-photo');
+    const photo=media.querySelector('.story-photo');
     const art=media.querySelector('.story-illustration');
-    if(!photo){photo=art.cloneNode(true);art.before(photo);}
     const note=document.createElement('div');
     note.className='media-credit';
     media.after(note);
