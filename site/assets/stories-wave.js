@@ -113,12 +113,13 @@
     'zzzyyxxwwvvuttssrrqqpponnmmllkkjjiihggffeeddccbbaaZZYYXWWVVUSPLIFC852----',
     'zzzyyxxwwvvuutssrrqqppoonnmllkkjjiihhggffeedccbbaaZZYYXWWVVUSPMIFC9532---'
   ].join('')
-  // Squares with at least 10 km2 of sea 40-100 m deep, outside the Olympic Coast sanctuary and about 0.8 km clear of charted cables.
-  // Depth: NOAA ETOPO 2022, 15 arc-seconds. Cables: MarineCadastre. Numbers count squares from the north-west corner.
+  // Squares with at least 10 km2 of sea 40-100 m deep over soft sea floor, about 0.8 km clear of charted cables, outside the Olympic Coast
+  // sanctuary and the fish-habitat areas of 50 CFR 660.77-660.78. Depth: NOAA ETOPO 2022, 15 arc-seconds. Cables: MarineCadastre.
+  // Sea floor: PMEP West Coast substrate map, read at 20 or more points a square; every cell where the answer was close. Numbers count squares from the north-west corner.
   const room = new Set([
-    213, 505, 506, 578, 579, 651, 652, 653, 725, 726, 798, 799, 872, 945, 1018, 1091,
-    1164, 1237, 1310, 1382, 1383, 1455, 1456, 1527, 1528, 1529, 1599, 1600, 1601, 1602, 1672, 1674,
-    1675, 1748, 1820, 1821, 1893, 1965, 2038, 2039, 2111, 2184, 2185, 2257, 2258, 2331, 2404,
+    505, 506, 578, 579, 651, 652, 653, 725, 726, 798, 799, 872, 945, 1018, 1091, 1164,
+    1237, 1310, 1382, 1383, 1455, 1456, 1527, 1528, 1529, 1601, 1602, 1674, 1675, 1748, 1820, 1821,
+    1893, 1965, 2038, 2039, 2111, 2184, 2185, 2257, 2258, 2331, 2404,
   ])
   const COLS = 73, ROWS = 33, EXTRA = 15
   const digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
@@ -135,10 +136,10 @@
   const presets = [
     { name: 'Most power', calm: 0, reach: 9, depth: false,
       note: 'No limits, so the pin goes to the highest output. But the water there is far too deep for this machine, any port is a long way off and calm seas are rare.' },
-    { name: 'Right depth', calm: 0, reach: 9, depth: true,
-      note: 'Only a strip of shelf is left. The machine makes about 14 points less there, but the chance of calm is about three times as high.' },
+    { name: 'Right sea floor', calm: 0, reach: 9, depth: true,
+      note: 'Only a strip of shelf is left, and the pin sits in a soft gap between two rocky, protected banks. The machine makes about 14 points less there, but the chance of calm is about three times as high.' },
     { name: 'Easier repairs', calm: 25, reach: 9, depth: true,
-      note: 'Now ask for a one-in-four chance of calm as well. The pin moves in to about 25 km from land and gives up only 2 points of output.' },
+      note: 'Now ask for a one-in-four chance of calm as well. The pin moves in to about 25 km from land and gives up only about 2 points of output.' },
   ]
   const places = [['Astoria', 46.19, -123.83], ['Newport', 44.63, -124.05], ['Coos Bay', 43.37, -124.22]]
   const left = lon => 100 * (lon + 138.1) / (.2 * (COLS + EXTRA))
@@ -162,7 +163,7 @@
     </div>
     <dl class="wp-facts"><div><dt>Average output</dt><dd></dd></div><div><dt>Chance of calm</dt><dd></dd></div><div><dt>From land</dt><dd></dd></div></dl>
     <p class="wp-note">Chance of calm: from a random moment in October–March, waves stay under 2.5 m for two days.</p>
-    <label class="wp-depth"><input type="checkbox"> <span>Only water 40–100 m deep, the depth this machine is meant for</span></label>
+    <label class="wp-depth"><input type="checkbox"> <span>Only water 40–100 m deep, with a soft sea floor outside protected areas</span></label>
     <label class="wp-limit"><span>Chance of calm, at least <b></b></span><input type="range" min="0" max="35" step="1"></label>
     <label class="wp-limit"><span>Distance from land <b></b></span><input type="range" min="0" max="9" step="1"></label>
     <p class="wp-count"></p>
@@ -214,7 +215,7 @@
     if (!square) return
     place(square)
     find('.si-caption').textContent = passes(square) ? 'Your square passes the limits.' :
-      deep.checked && !square.room ? 'Your square is ruled out: too little water 40–100 m deep that is clear of cables and the marine sanctuary.' :
+      deep.checked && !square.room ? 'Your square is ruled out: too little water 40–100 m deep with a soft sea floor, clear of cables and protected areas.' :
       square.calm < need.valueAsNumber ? 'Your square is ruled out: too little chance of calm.' : 'Your square is ruled out: too far from land.'
   }
 
