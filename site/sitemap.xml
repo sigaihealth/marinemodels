@@ -206,6 +206,9 @@
     <image:image>
       <image:loc>https://ocean.sig.ai/assets/waves-forecast-error.svg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/waves-low-power.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ocean.sig.ai/whale-habitat.html</loc>

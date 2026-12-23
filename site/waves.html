@@ -47,7 +47,7 @@
 </div></div>
 <div class="ocean-context"><div class="ocean-bar">
   <nav aria-label="Breadcrumb"><a href="field-studies.html">Field studies</a> <span class="ocean-separator" aria-hidden="true">/</span> <span class="ocean-current" aria-current="page">Waves off Oregon and Washington</span></nav>
-  <nav aria-label="On this page"><span class="ocean-local-label">On this page</span> <a href="#climate">Climate</a> <a href="#hours">3 days</a> <a href="#days">16 days</a> <a href="#weeks">Weeks and months</a> <a href="#devices">Devices</a></nav>
+  <nav aria-label="On this page"><span class="ocean-local-label">On this page</span> <a href="#climate">Climate</a> <a href="#hours">3 days</a> <a href="#days">16 days</a> <a href="#weeks">Weeks and months</a> <a href="#devices">Devices</a> <a href="#low-power">Low-power days</a></nav>
 </div></div>
 <!-- ocean-nav:end --></div>
 <main id="main">
@@ -66,6 +66,7 @@
       <li><strong>Buoys sharpen NOAA’s forecast mostly in the first day.</strong> Adding what the buoys have just measured cuts the height error by 36% at 3 hours, 16% at 12 hours and 6% at 24 hours. From two days on the gain is 2%.</li>
       <li><strong>At 16 days a forecast still knows a little.</strong> For the chances of each day’s highest wave, our correction lowers the error of NOAA’s ensemble by 20% on day 1 and by 4% over all 16 days. On day 16 the error is still 7% below that of the long-term average.</li>
       <li><strong>Week 3 is about the limit.</strong> A weather-driven forecast cuts the error of a week’s average wave power by 58% for the first week, 21% for the second and 4% for the third. We found nothing useful for weeks 4 and 5, or for months ahead.</li>
+      <li><strong>A day with little power can be forecast about a week ahead.</strong> For one public stand-in device in the open ocean, our chance of a whole day below 10% of rated power has 40% less error than the seasonal average on day 5 and 26% less on day 7. By day 10 the gain is 9%.</li>
     </ul>
     <p>These are research results from a small number of buoys. The <a href="#limits">limitations</a> say what they leave open.</p>
   </section>
@@ -213,6 +214,37 @@
     <p>Two choices are ours and are the same for every design: no output below 10% of rated power, and none when waves are over 8 m. The tables come from calculations or a developer’s brochure. No measured output exists here to check them against, so read the numbers as examples, not predictions.</p>
   </section>
 
+  <section class="wrap card-section" id="low-power" aria-labelledby="low-power-title">
+    <h2 id="low-power-title">How far ahead a low-power day can be forecast</h2>
+    <p>To plan energy storage or a repair trip, an operator needs to know when a device will make little power for a whole day. We call a day low-power when the device would make less than 10% of its rated power at every six-hourly time that day, because the waves are too small or because it has shut down in waves over 8 m.</p>
+    <p>From NOAA’s archive of past ensemble forecasts we took five runs from each of 3,130 start dates in 2011–2019. We put each run’s wave height and period through the same device tables at 12 buoys, then turned the runs into a chance with a curve fitted on the other half of the years. No device was there to measure, so “what happened” is the table applied to the waves the buoy recorded.</p>
+    <figure class="study-figure">
+      <a href="assets/waves-low-power.svg"><img src="assets/waves-low-power.svg" width="1120" height="610" loading="lazy" alt="Two charts for Reference Model 3. Left: how much smaller the error of the chance of a low-power day is than the seasonal average’s, 1 to 16 days ahead. It falls from about 60% on day 1 to 26% in the open ocean and 34% on the shelf on day 7, and is close to zero from day 15. Right: the chance stated against how often a low-power day came, for days 1 to 3. All points lie close to the diagonal."></a>
+      <figcaption>Reference Model 3, a public stand-in. Left: how much smaller the error of the chance (Brier score) is than the seasonal average’s; the shading is the 95% range. The seasonal average is how often each buoy had such a day at that time of year in other years. Right: 93,389 forecasts for days 1 to 3, grouped by the chance they stated.</figcaption>
+    </figure>
+    <p><strong>The warning is useful for about a week.</strong> In the open ocean the error is 40% smaller on day 5, 26% on day 7 and 9% on day 10. On the shelf it is 46%, 34% and 13% smaller. The chance stays measurably better than the seasonal average to day 13 in the open ocean and day 14 on the shelf, but a gain that small is little help in planning. Longer spells can be forecast less far ahead: in the open ocean, two low-power days in a row to day 11 and three to day 10.</p>
+    <p><strong>In the first three days the stated chance can be taken at its word.</strong> When it was 90% or more, the low-power day came about 97% of the time. Two shortcuts fail. Counting NOAA’s runs misses many: in the open ocean, two in five of the low-power days came when none of the five runs showed one. Multiplying the chances of the single hours comes out too low, because low-power hours cluster together: for day 5 in the open ocean it gives 4% on average, and 8% of days were low-power.</p>
+    <div class="table-scroll after-text">
+      <table>
+        <caption>Low-power days for six public stand-ins, 2011–2019 · open-ocean buoys, except the last column · “error removed” is compared with the seasonal average</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2">Public stand-in</th><th scope="col" rowspan="2">Share of days</th><th scope="colgroup" colspan="3">Error removed</th><th scope="colgroup" colspan="2">Measurably better to</th></tr>
+          <tr><th scope="col">Day 1</th><th scope="col">Day 5</th><th scope="col">Day 10</th><th scope="col">Open ocean</th><th scope="col">Shelf</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Reference Model 3</th><td>8.5%</td><td>59%</td><td>40%</td><td>9%</td><td>day 13</td><td>day 14</td></tr>
+          <tr><th scope="row">Reference Model 5</th><td>1.9%</td><td>56%</td><td>36%</td><td>5%</td><td>day 12</td><td>day 12</td></tr>
+          <tr><th scope="row">AquaBuOY</th><td>14.5%</td><td>66%</td><td>46%</td><td>10%</td><td>day 13</td><td>day 15</td></tr>
+          <tr><th scope="row">Pelamis P-750</th><td>11.9%</td><td>64%</td><td>44%</td><td>10%</td><td>day 13</td><td>day 14</td></tr>
+          <tr><th scope="row">F-2HB</th><td>20.0%</td><td>61%</td><td>47%</td><td>14%</td><td>day 13</td><td>day 15</td></tr>
+          <tr><th scope="row">F-3OF</th><td>27.4%</td><td>70%</td><td>46%</td><td>11%</td><td>day 13</td><td>day 13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We repeated the test with separate code that keeps the two halves of the years fully apart. For these six designs no score moved by more than 1.2 points, and no last day by more than one.</p>
+    <p>This is a test on past forecasts, not a service. As above, the 10% and 8 m limits are our own choices, and the numbers are examples, not predictions for any company’s device.</p>
+  </section>
+
   <section class="wrap card-section" id="data" aria-labelledby="data-title">
     <h2 id="data-title">Data and methods</h2>
     <ul class="study-sources">
@@ -223,6 +255,7 @@
       <li><strong>Device tables:</strong> Reference Models 3 and 5 from the <a href="https://github.com/NatLabRockies/SAM">System Advisor Model</a> library (Reference Model 3 first published in Sandia report SAND2014-9040); Pelamis from <a href="https://doi.org/10.3390/en6031344">Silva and others (2013)</a>; AquaBuOY from the InVEST sample data, after <a href="https://doi.org/10.1016/j.renene.2008.04.034">Dunnett and Wallace (2009)</a>; F-2HB and F-3OF from <a href="https://doi.org/10.1016/j.renene.2011.10.002">Babarit and others (2012)</a>.</li>
       <li><strong>Correction of the record:</strong> heights are matched to the buoys’ distribution; a boosted-tree model reads the energy period from the sea state. Both use open-ocean buoy data from July 2011 on.</li>
       <li><strong>Correction of the forecasts:</strong> up to 3 days, a least-squares fit for each buoy and lead time, with a ridge regression on the other buoys’ errors where it helped in the training years. Up to 16 days, a log-normal curve for each forecast day with a seasonal term.</li>
+      <li><strong>Chance of a low-power day:</strong> each run’s height and period are scaled to the buoy and widened by the forecast error the five runs do not show. A logistic curve for each forecast day then combines the share of runs with how common such days are in that month. The 95% ranges come from resampling whole months.</li>
     </ul>
     <p>The models are research prototypes and are not released. Questions and collaboration: <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>.</p>
   </section>
@@ -235,6 +268,7 @@
       <li><strong>Few buoys.</strong> Five buoys carry the open-ocean correction, and some have long gaps.</li>
       <li><strong>Shelf heights read low.</strong> About 7 cm on average, and more in storms.</li>
       <li><strong>Buoys have errors too.</strong> A buoy is the reference in every score here, and buoys change when hulls or sensors are replaced.</li>
+      <li><strong>Low-power forecasts are tested at the buoys only.</strong> The curves were fitted at the same buoys, in other years. We have not tested them where there is no buoy, or on NOAA’s current 31-run ensemble.</li>
       <li><strong>Not for navigation or safety.</strong> Use the <a href="https://www.weather.gov/marine/">National Weather Service’s marine forecasts</a> for decisions at sea.</li>
     </ul>
   </section>
