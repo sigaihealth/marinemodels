@@ -46,7 +46,7 @@ SECTION_LINKS = {
     "axial-seamount": (("Earthquakes", "location"), ("Pretraining", "pretraining"), ("Whale calls", "whales"),
                        ("Volcano", "volcano")),
     "waves": (("Climate", "climate"), ("3 days", "hours"), ("16 days", "days"), ("Weeks and months", "weeks"),
-              ("Devices", "devices")),
+              ("Devices", "devices"), ("Low-power days", "low-power")),
 }
 REPORT_TEMPLATES = {
     "pioneer_playback": ROOT / "pioneer_playback.html.in",
