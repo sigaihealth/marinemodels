@@ -4,6 +4,7 @@ import copy
 import datetime as dt
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -14,6 +15,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_live_site  # noqa: E402
+import prepare_site_release as release  # noqa: E402
 import sync_wave_forecast as wf  # noqa: E402
 
 STEPS = wf.HORIZON // wf.STEP + 1
@@ -36,6 +38,21 @@ def made_up(start="2026-12-24T18:00Z"):
             "buoys": buoys, "record": record}
 
 
+WRONG = {
+    "a missing value": lambda d: d["buoys"][0]["hs"].__setitem__(3, None),
+    "an impossible height": lambda d: d["buoys"][0]["hs"].__setitem__(3, 45.0),
+    "a short series": lambda d: d["buoys"][2]["te"].pop(),
+    "an unknown buoy": lambda d: d["buoys"][0].update(id="99999"),
+    "the same buoy twice": lambda d: d["buoys"][0].update(id=d["buoys"][1]["id"]),
+    "a start that is not the cycle's": lambda d: d.update(cycle="2026-12-24T18:00Z"),
+    "made before its start": lambda d: d.update(made="2026-12-24T17:00Z"),
+    "an old latest reading": lambda d: d["buoys"][0]["latest"].update(time="2026-12-22T17:30Z"),
+    "a measurement from the future": lambda d: d["buoys"][0]["measured"].append([3, 4.0]),
+    "errors that ignore the height": lambda d: d.update(error_by="all weather"),
+    "few buoys": lambda d: d.update(buoys=d["buoys"][:5]),
+}
+
+
 class Check(unittest.TestCase):
     def test_a_whole_forecast_passes(self):
         wf.check(made_up())
@@ -45,20 +62,7 @@ class Check(unittest.TestCase):
             data = copy.deepcopy(made_up())
             f(data)
             return data
-        wrong = {
-            "a missing value": lambda d: d["buoys"][0]["hs"].__setitem__(3, None),
-            "an impossible height": lambda d: d["buoys"][0]["hs"].__setitem__(3, 45.0),
-            "a short series": lambda d: d["buoys"][2]["te"].pop(),
-            "an unknown buoy": lambda d: d["buoys"][0].update(id="99999"),
-            "the same buoy twice": lambda d: d["buoys"][0].update(id=d["buoys"][1]["id"]),
-            "a start that is not the cycle's": lambda d: d.update(cycle="2026-12-24T18:00Z"),
-            "made before its start": lambda d: d.update(made="2026-12-24T17:00Z"),
-            "an old latest reading": lambda d: d["buoys"][0]["latest"].update(time="2026-12-22T17:30Z"),
-            "a measurement from the future": lambda d: d["buoys"][0]["measured"].append([3, 4.0]),
-            "errors that ignore the height": lambda d: d.update(error_by="all weather"),
-            "few buoys": lambda d: d.update(buoys=d["buoys"][:5]),
-        }
-        for why, f in wrong.items():
+        for why, f in WRONG.items():
             with self.subTest(why), self.assertRaises(ValueError):
                 wf.check(change(f))
 
@@ -84,18 +88,18 @@ class Table(unittest.TestCase):
 
     def test_the_very_high_seas_note_only_when_a_buoy_has_them(self):
         data = made_up()
-        self.assertIn("wf-note", "\n".join(wf.block(data)))
+        self.assertIn('class="wf-note"><sup>', "\n".join(wf.block(data)))
         for b in data["buoys"]:
             b["beyond"] = []
-        self.assertNotIn("wf-note", "\n".join(wf.block(data)))
+        self.assertIn('class="wf-note" hidden><sup>', "\n".join(wf.block(data)))
 
 
 class Record(unittest.TestCase):
     def test_a_short_record_says_so_and_a_long_one_does_not(self):
         data = made_up()
-        self.assertIn("first scores", "\n".join(wf.block(data)))
+        self.assertIn('id="wf-record-note">These first scores', "\n".join(wf.block(data)))
         data["record"]["from"] = "2026-10-01T18:00Z"
-        self.assertNotIn("first scores", "\n".join(wf.block(data)))
+        self.assertIn('id="wf-record-note" hidden>These first scores', "\n".join(wf.block(data)))
 
 
 class Sync(unittest.TestCase):
@@ -133,11 +137,61 @@ class Live(unittest.TestCase):
             self.assertEqual(check_live_site.differences(public, served.get)[1], ["page3.html", "page7.html", "assets/data.json"])
 
 
+class Address(unittest.TestCase):
+    def build(self, rewrites):
+        with tempfile.TemporaryDirectory() as folder:
+            config = {"rewrites": rewrites}
+            prefix = release.build_public(Path(folder) / "public", config)
+            return prefix, config["rewrites"]
+
+    def test_the_page_reads_the_address_that_a_release_routes(self):
+        self.assertIn(f'data-source="{release.LIVE_ROUTE["source"]}"', wf.PAGE.read_text())
+        other = {"source": "/other", "destination": "/page.html"}
+        prefix, first = self.build([other])
+        self.assertEqual(first[1:], [release.LIVE_ROUTE, other])
+        self.assertEqual(self.build(first), (prefix, first))  # a second release leaves one of each
+        with self.assertRaises(ValueError):
+            self.build([{**release.LIVE_ROUTE, "destination": "https://example.com/x.json"}])
+
+
+@unittest.skipUnless(all(map(shutil.which, ("bash", "git", "flock", "timeout"))), "needs bash, git, flock and timeout")
+class Publish(unittest.TestCase):
+    def test_only_a_newer_forecast_that_passes_goes_out(self):
+        with tempfile.TemporaryDirectory(prefix="with space ") as folder:
+            folder = Path(folder)
+            live, work, remote, seed = (folder / x for x in ("live", "work", "remote.git", "seed"))
+            live.mkdir(), work.mkdir()
+            git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *map(str, a)], check=True, capture_output=True, text=True).stdout
+            git("init", "--bare", "-b", "main", remote), git("clone", remote, seed)
+            (seed / "README.md").write_text("made up")
+            git("-C", seed, "add", "."), git("-C", seed, "commit", "-m", "first"), git("-C", seed, "push", "origin", "HEAD:main")
+            # in place of --pack, which needs pandas and the forecast's own files
+            (work / "sync_wave_forecast.py").write_text("import pathlib, sys\nt = (pathlib.Path(sys.argv[2]) / 'x').read_text()\nassert 'bad' not in t, 'refused'\npathlib.Path(sys.argv[3]).write_text(t)\n")
+            env = {**os.environ, "REMOTE": remote.as_uri(), "WAIT": "0", "PYTHON": sys.executable}
+
+            def run(start, extra=""):
+                (live / "x").write_text(json.dumps({"start": start, "note": extra}))
+                r = subprocess.run([str(wf.ROOT / "scripts/publish_wave_forecast.sh"), str(live), str(work)], env=env, capture_output=True, text=True)
+                shown = subprocess.run(["git", f"--git-dir={remote}", "show", "main:wave-forecast.json"], capture_output=True, text=True).stdout
+                return r.returncode, json.loads(shown)["start"][8:13], int(git(f"--git-dir={remote}", "rev-list", "--count", "main"))
+
+            self.assertEqual(run("2026-12-24T18:00Z"), (0, "24T18", 2))
+            self.assertEqual(run("2026-12-24T18:00Z", "again"), (0, "24T18", 2))
+            self.assertEqual(run("2026-12-25T00:00Z"), (0, "25T00", 3))
+            self.assertEqual(run("2026-12-24T18:00Z"), (0, "25T00", 3))
+            self.assertEqual(run("2026-12-25T06:00Z", "bad"), (1, "25T00", 3))
+            git("-C", seed, "pull", "origin", "main"), (seed / "README.md").write_text("changed by hand")
+            git("-C", seed, "commit", "-am", "readme"), git("-C", seed, "push", "origin", "HEAD:main")
+            self.assertEqual(run("2026-12-25T06:00Z"), (0, "25T06", 5))
+            (work / "STOP").touch()
+            self.assertEqual(run("2026-12-25T12:00Z"), (0, "25T06", 5))
+
+
 @unittest.skipUnless(shutil.which("node"), "needs node")
 class Clock(unittest.TestCase):
     def run_node(self, code):
         module = (wf.ROOT / "site/assets/wave-forecast.js").as_uri()
-        r = subprocess.run(["node", "--input-type=module", "-e", f"import {{state, highest, clock}} from {json.dumps(module)};\n"
+        r = subprocess.run(["node", "--input-type=module", "-e", f"import {{state, highest, clock, usable, newest, recordCaption}} from {json.dumps(module)};\n"
                             f"const start = Date.parse('2026-12-24T18:00Z'), at = h => state(start, start + h * 3600e3);\nconsole.log(JSON.stringify({code}));"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -154,6 +208,30 @@ class Clock(unittest.TestCase):
     def test_script_and_page_name_a_time_the_same_way(self):
         times = ["2026-12-24T18:00Z", "2026-07-01T19:00Z", "2026-12-25T08:00Z", "2026-12-25T01:30Z", "2026-11-01T09:00Z"]
         self.assertEqual(self.run_node(f"{json.dumps(times)}.map(t => clock(Date.parse(t)))"), [wf.clock(wf.stamp(t)) for t in times])
+
+    def test_the_page_refuses_what_the_script_refuses(self):
+        # The page does not compare times inside a file; the server's check does that before a file is published.
+        left_to_the_server = {"a start that is not the cycle's", "made before its start", "an old latest reading", "errors that ignore the height",
+                              "the same buoy twice", "an unknown buoy"}
+        files = [made_up()]
+        for why, f in WRONG.items():
+            if why not in left_to_the_server:
+                files.append(made_up())
+                f(files[-1])
+        files += [None, [], {}, {"schema": 1}, {**made_up(), "start": "soon"}, {**made_up(), "record": {"rows": 3}}, {**made_up(), "buoys": [None] * 13}]
+        shown = self.run_node(f"{json.dumps(files)}.map(data => usable(data, {json.dumps(list(wf.BUOYS))}))")
+        self.assertEqual(shown, [True] + [False] * (len(files) - 1))
+        self.assertTrue(self.run_node(f"usable({json.dumps({**made_up(), 'record': None})}, {json.dumps(list(wf.BUOYS))})"))
+
+    def test_the_newest_good_forecast_is_shown(self):
+        old, new, bad = made_up("2026-12-24T12:00Z"), made_up("2026-12-25T00:00Z"), made_up("2026-12-26T00:00Z")
+        bad["buoys"][3]["hs"][0] = None
+        self.assertEqual(self.run_node(f"(files => [newest(files, {json.dumps(list(wf.BUOYS))}).start, newest([files[2], null], []) ?? 'none'])({json.dumps([old, new, bad])})"),
+                         [new["start"], "none"])
+
+    def test_script_and_page_say_the_same_about_the_record(self):
+        data = made_up()
+        self.assertIn(f"<caption>{self.run_node('recordCaption(' + json.dumps(data['record']) + ')')}</caption>", "\n".join(wf.block(data)))
 
 
 if __name__ == "__main__":

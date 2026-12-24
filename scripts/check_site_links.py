@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+from prepare_site_release import LIVE_ROUTE
 
 ORIGIN = "https://ocean.sig.ai/"
 HOME = "index.html"
@@ -81,9 +82,12 @@ def audit(root):
     # In a staged Vercel release, unchanged versioned assets share their
     # stable files. Resolve only the exact generated rewrite after real files.
     config = root.parent / "vercel.json"
-    prefixes = []
+    prefixes, live = [], {LIVE_ROUTE["source"].lstrip("/")}
     if root.name == "public" and config.is_file():
-        for rule in json.loads(config.read_text()).get("rewrites", []):
+        rewrites = json.loads(config.read_text()).get("rewrites", [])
+        if LIVE_ROUTE not in rewrites:
+            live.clear()
+        for rule in rewrites:
             if (re.fullmatch(r"/_static/[0-9a-f]{24}/:path\*", rule["source"])
                     and rule.get("destination") == "/assets/:path*"):
                 prefixes.append(rule["source"][1:-len(":path*")])
@@ -126,6 +130,8 @@ def audit(root):
                 continue
             local_references += 1
             name = unquote(url.path).lstrip("/")
+            if name in live:
+                continue
             if not name or name.endswith("/"):
                 name += HOME
             path = (root / name).resolve()

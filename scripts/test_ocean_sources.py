@@ -269,7 +269,7 @@ class ReleaseUrls(unittest.TestCase):
             self.assertEqual((public / "assets/app.js").read_text(), 'fetch("assets/model.wasm")')
             self.assertIn(current + "app.js", (public / "index.html").read_text())
             self.assertEqual(config["rewrites"], [
-                {"source": current + ":path*", "destination": "/assets/:path*"}, other,
+                {"source": current + ":path*", "destination": "/assets/:path*"}, release.LIVE_ROUTE, other,
             ])
             self.assertEqual(model.read_bytes(), b"private")
 

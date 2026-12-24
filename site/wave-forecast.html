@@ -62,8 +62,9 @@
   <section class="wrap card-section" id="now" aria-labelledby="now-title">
     <h2 id="now-title">Highest waves ahead</h2>
     <p class="wf-caution"><strong>A research forecast, not for navigation or safety.</strong> For decisions at sea or on the beach, use the <a href="https://www.weather.gov/marine/">National Weather Service’s marine forecasts</a>.</p>
+    <noscript><p class="wf-caution">Without JavaScript this page shows a stored forecast that may be old, so check its date. The newest numbers are in the <a href="https://github.com/sigaihealth/ocean-wave-forecast">public data file</a>.</p></noscript>
     <!-- wave-forecast:start -->
-    <div id="wf-now" data-start="2026-12-24T18:00Z" data-buoys="[{&quot;id&quot;: &quot;46041&quot;, &quot;name&quot;: &quot;Cape Elizabeth&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;cdip036&quot;, &quot;name&quot;: &quot;Grays Harbor&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;cdip179&quot;, &quot;name&quot;: &quot;Astoria Canyon&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;cdip162&quot;, &quot;name&quot;: &quot;Clatsop Spit&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;46029&quot;, &quot;name&quot;: &quot;Columbia River Bar&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;46050&quot;, &quot;name&quot;: &quot;Stonewall Bank&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;cdip139&quot;, &quot;name&quot;: &quot;Umpqua Offshore&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;46015&quot;, &quot;name&quot;: &quot;Port Orford&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;46089&quot;, &quot;name&quot;: &quot;Tillamook&quot;, &quot;part&quot;: &quot;ocean&quot;}, {&quot;id&quot;: &quot;46005&quot;, &quot;name&quot;: &quot;West Washington&quot;, &quot;part&quot;: &quot;ocean&quot;}, {&quot;id&quot;: &quot;46002&quot;, &quot;name&quot;: &quot;West Oregon&quot;, &quot;part&quot;: &quot;ocean&quot;}, {&quot;id&quot;: &quot;46006&quot;, &quot;name&quot;: &quot;Southeast Papa&quot;, &quot;part&quot;: &quot;ocean&quot;}, {&quot;id&quot;: &quot;cdip166&quot;, &quot;name&quot;: &quot;Ocean Station Papa&quot;, &quot;part&quot;: &quot;ocean&quot;}]">
+    <div id="wf-now" data-start="2026-12-24T18:00Z" data-buoys="[{&quot;id&quot;: &quot;46041&quot;, &quot;name&quot;: &quot;Cape Elizabeth&quot;, &quot;where&quot;: &quot;off northern Washington&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;cdip036&quot;, &quot;name&quot;: &quot;Grays Harbor&quot;, &quot;where&quot;: &quot;off Westport, Washington&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;cdip179&quot;, &quot;name&quot;: &quot;Astoria Canyon&quot;, &quot;where&quot;: &quot;west of the Columbia River&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;cdip162&quot;, &quot;name&quot;: &quot;Clatsop Spit&quot;, &quot;where&quot;: &quot;near the Columbia River mouth&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;46029&quot;, &quot;name&quot;: &quot;Columbia River Bar&quot;, &quot;where&quot;: &quot;west of the Columbia River mouth&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;46050&quot;, &quot;name&quot;: &quot;Stonewall Bank&quot;, &quot;where&quot;: &quot;off Newport, Oregon&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;cdip139&quot;, &quot;name&quot;: &quot;Umpqua Offshore&quot;, &quot;where&quot;: &quot;off Reedsport, Oregon&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;46015&quot;, &quot;name&quot;: &quot;Port Orford&quot;, &quot;where&quot;: &quot;off southern Oregon&quot;, &quot;part&quot;: &quot;shelf&quot;}, {&quot;id&quot;: &quot;46089&quot;, &quot;name&quot;: &quot;Tillamook&quot;, &quot;where&quot;: &quot;beyond the shelf, northern Oregon&quot;, &quot;part&quot;: &quot;ocean&quot;}, {&quot;id&quot;: &quot;46005&quot;, &quot;name&quot;: &quot;West Washington&quot;, &quot;where&quot;: &quot;open ocean, far west of Washington&quot;, &quot;part&quot;: &quot;ocean&quot;}, {&quot;id&quot;: &quot;46002&quot;, &quot;name&quot;: &quot;West Oregon&quot;, &quot;where&quot;: &quot;open ocean, far west of Oregon&quot;, &quot;part&quot;: &quot;ocean&quot;}, {&quot;id&quot;: &quot;46006&quot;, &quot;name&quot;: &quot;Southeast Papa&quot;, &quot;where&quot;: &quot;open ocean, west of northern California&quot;, &quot;part&quot;: &quot;ocean&quot;}, {&quot;id&quot;: &quot;cdip166&quot;, &quot;name&quot;: &quot;Ocean Station Papa&quot;, &quot;where&quot;: &quot;Gulf of Alaska&quot;, &quot;part&quot;: &quot;ocean&quot;}]">
       <p class="wf-status" id="wf-status">Forecast from 10 a.m. Pacific time on Thursday, 24 December 2026 (18:00 UTC), for three days.</p>
       <div class="table-scroll">
       <table>
@@ -103,7 +104,7 @@
       <li><i class="wf-ours"></i>Our forecast and its typical error</li>
       <li><i class="wf-noaa"></i>NOAA’s forecast</li>
     </ul>
-    <div id="wf-charts" data-source="assets/wave-forecast.json"><p>The charts need JavaScript. The same numbers are in the <a href="assets/wave-forecast.json">data file</a>.</p></div>
+    <div id="wf-charts" data-source="/live/wave-forecast.json" data-stored="assets/wave-forecast.json"><p>The charts need JavaScript. The same numbers are in the <a href="https://github.com/sigaihealth/ocean-wave-forecast">public data file</a>.</p></div>
   </section>
 
   <section class="wrap card-section" id="record" aria-labelledby="record-title">
@@ -122,7 +123,7 @@
         </tbody>
       </table>
     </div>
-    <p>These first scores rest on a few days that share the same storms, so they will move a lot.</p>
+    <p id="wf-record-note">These first scores rest on a few days that share the same storms, so they will move a lot.</p>
     <!-- wave-record:end -->
     <p>The longer test is in the <a href="waves.html#hours">wave study</a>. On 2023–2026 forecasts it had not been fitted on, our correction removed 36% of the height error at 3 hours, 16% at 12 hours and 6% at 24 hours. From two days on it changes little.</p>
   </section>
@@ -138,7 +139,7 @@
       <li><strong>Where it applies.</strong> At the buoys only. It says nothing about the surf, harbor entrances or the Columbia River bar itself, where waves can be much steeper.</li>
     </ul>
     <h3>Sources</h3>
-    <p>Forecasts: NOAA/NCEP GFS-Wave. Measurements: NOAA’s <a href="https://www.ndbc.noaa.gov/">National Data Buoy Center</a> and the <a href="https://cdip.ucsd.edu/">Coastal Data Information Program</a> at Scripps Institution of Oceanography. The forecast behind this page is a <a href="assets/wave-forecast.json">small JSON file</a> at a fixed address. Questions: <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>.</p>
+    <p>Forecasts: NOAA/NCEP GFS-Wave. Measurements: NOAA’s <a href="https://www.ndbc.noaa.gov/">National Data Buoy Center</a> and the <a href="https://cdip.ucsd.edu/">Coastal Data Information Program</a> at Scripps Institution of Oceanography. A new forecast normally comes every six hours. The newest is a <a href="https://ocean.sig.ai/live/wave-forecast.json">small JSON file</a> at a fixed address, and the earlier ones are kept in a <a href="https://github.com/sigaihealth/ocean-wave-forecast">public repository</a>. Questions: <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>.</p>
   </section>
 </main>
 

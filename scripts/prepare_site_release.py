@@ -21,6 +21,12 @@ ASSET_START = re.compile(r"""(?P<quote>["'`])/?assets/(?!reports/)(?![\w.-]+\.(?
 # Generated pages and data must match their sources before anything is staged.
 SYNC_CHECKS = ("sync_navigation.py", "sync_site_metadata.py", "sync_ocean_sources.py", "sync_model_catalog.py",
                "sync_wave_forecast.py", "test_wave_forecast.py", "test_ocean_sources.py", "check_site_links.py")
+# The newest wave forecast, committed by a server four times a day (publish_wave_forecast.sh). It is served under this
+# site's own address, so a visitor's browser never contacts GitHub, and Vercel keeps it for the five minutes GitHub asks.
+LIVE_ROUTE = {"source": "/live/wave-forecast.json",
+              "destination": "https://raw.githubusercontent.com/sigaihealth/ocean-wave-forecast/main/wave-forecast.json"}
+LIVE_HEADERS = {"source": LIVE_ROUTE["source"], "headers": [{"key": "x-vercel-enable-rewrite-caching", "value": "1"},
+                                                            {"key": "Content-Type", "value": "application/json; charset=utf-8"}]}
 STATIC_EXTENSIONS = {".js", ".mjs", ".css", ".json"}
 REPORT_NAME = re.compile(r"([a-f0-9]{16})\.(jpg|png|mp4)")
 ASSET_ROUTE = re.compile(r"/_static/[a-f0-9]{24}/:path\*")
@@ -75,10 +81,12 @@ def build_public(public, config):
         if (ASSET_ROUTE.fullmatch(rule["source"]) and rule.keys() == route.keys()
                 and rule["destination"] == route["destination"]):
             continue
-        if rule["source"] == route["source"]:
-            raise ValueError("Resolve conflicting Vercel rewrite for " + prefix)
+        if rule == LIVE_ROUTE:
+            continue
+        if rule["source"] in (route["source"], LIVE_ROUTE["source"]):
+            raise ValueError("Resolve conflicting Vercel rewrite for " + rule["source"])
         other_rules.append(rule)
-    config["rewrites"] = [route, *other_rules]
+    config["rewrites"] = [route, LIVE_ROUTE, *other_rules]
     return prefix
 
 
@@ -146,6 +154,7 @@ def stage(release):
         merge_rule(config.setdefault("headers", []), {
             "source": source, "headers": [{"key": "Cache-Control", "value": CACHE}],
         })
+    merge_rule(config["headers"], LIVE_HEADERS)
     merge_rule(config.setdefault("redirects", []), {"source": "/index.html", "destination": "/", "permanent": True})
     # Keep the previous output usable until the asset checks and MCP tests pass.
     with TemporaryDirectory(dir=release.parent, prefix=".ocean-build-") as temp:
