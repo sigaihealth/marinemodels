@@ -1,0 +1,48 @@
+.wf-caution{padding:.9rem 1.1rem;background:#fbf1dc;border-left:4px solid #b97912}
+.card-section .wf-caution{max-width:none;color:var(--ink)}
+.card-section .wf-status{margin-top:1.4rem;color:var(--ink);font-weight:600}
+.card-section .wf-status.wf-old{padding:.9rem 1.1rem;max-width:none;background:#f9e3da;border-left:4px solid #a5411d}
+#wf-now .table-scroll{margin-top:1.1rem}
+#wf-now th span{display:block;color:var(--muted);font-size:.86rem}
+#wf-now td{white-space:nowrap}
+#wf-now td span{color:var(--muted);font-size:.86rem}
+#wf-now sup,.wf-note sup{line-height:0}
+#wf-now td:nth-child(5){white-space:normal}
+#wf-now .wf-part th{padding-top:1.3rem;font-weight:650}
+.card-section .wf-note{margin-top:.8rem;font-size:.92rem}
+#wf-now+p,#wf-record+p{margin-top:1.2rem}
+.card-section .wf-key{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;max-width:none;margin:.4rem 0 1.4rem;padding:0;list-style:none}
+.card-section .wf-key li{display:flex;align-items:center;gap:.55rem;margin:0}
+.wf-key i{display:block;width:1.7rem;height:0}
+.wf-key .wf-dot{width:.6rem;height:.6rem;border-radius:50%;background:#102e30}
+.wf-key .wf-ours{height:.9rem;background:linear-gradient(#0c6f66,#0c6f66) center/100% 2px no-repeat,#0c6f6633}
+.wf-key .wf-noaa{border-top:2px dashed #8a6a3c}
+.card-section .wf-charts-part{margin:2rem 0 .8rem}
+.card-section .wf-charts-part:first-child{margin-top:0}
+.wf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1.6rem 2rem}
+.wf-card{min-width:0}
+.wf-card h4{margin:0;font:650 1rem/1.3 var(--sans)}
+.wf-card h4 span{font-weight:400;color:var(--muted)}
+.card-section .wf-read{min-height:3em;margin:.25rem 0 .2rem;font-size:.88rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.wf-card svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);touch-action:pan-y;cursor:crosshair}
+.wf-card svg:focus-visible{outline:3px solid #b97912;outline-offset:3px}
+.wf-card svg text{font:400 11px var(--sans);fill:#415d5c}
+.wf-grid-line{stroke:#dfe8e2;stroke-width:1}
+.wf-day{stroke:#c6d4cb;stroke-width:1}
+.wf-band{fill:#0c6f66;fill-opacity:.2}
+.wf-line{fill:none;stroke:#0c6f66;stroke-width:2;stroke-linejoin:round}
+.wf-raw{fill:none;stroke:#8a6a3c;stroke-width:1.5;stroke-dasharray:5 4;stroke-linejoin:round}
+.wf-measured{fill:#102e30;stroke:#fff;stroke-width:1}
+.wf-nowline{stroke:#b97912;stroke-width:1.5}
+.wf-cursor{stroke:#102e30;stroke-width:1;stroke-dasharray:2 2}
+.wf-card details{margin-top:.45rem;font-size:.9rem}
+.wf-card summary{cursor:pointer;color:var(--muted)}
+.wf-card table{font-size:.86rem;margin-top:.4rem}
+@media(max-width:620px){
+  /* the last reading is also above each chart, so a phone shows the forecast itself without scrolling sideways */
+  #wf-now th:nth-child(2),#wf-now td:nth-child(2){display:none}
+  #wf-now .table-scroll table,#wf-record table{min-width:0;font-size:.86rem}
+  #wf-record caption{white-space:normal}
+  #wf-now td{white-space:normal;padding-left:.45rem}
+  #wf-now td span{display:block}
+}

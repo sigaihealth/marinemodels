@@ -36,6 +36,7 @@ PAGES = {
     "whale-habitat": ("Whale habitat study", "field-studies"),
     "axial-seamount": ("Axial Seamount study", "field-studies"),
     "waves": ("Waves off Oregon and Washington", "field-studies"),
+    "wave-forecast": ("Three-day wave forecast", "waves"),
 }
 CATALOG_LANES = {"try-forecast": "ocean-physics", "try-ocean-color": "satellite"}
 SECTION_LINKS = {
@@ -47,6 +48,7 @@ SECTION_LINKS = {
                        ("Volcano", "volcano")),
     "waves": (("Climate", "climate"), ("3 days", "hours"), ("16 days", "days"), ("Weeks and months", "weeks"),
               ("Devices", "devices"), ("Low-power days", "low-power"), ("Calm spells", "calm-spells")),
+    "wave-forecast": (("Highest waves", "now"), ("Buoy by buoy", "buoys"), ("How it has done", "record"), ("Method", "method")),
 }
 REPORT_TEMPLATES = {
     "pioneer_playback": ROOT / "pioneer_playback.html.in",
