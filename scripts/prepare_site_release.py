@@ -21,6 +21,8 @@ ASSET_START = re.compile(r"""(?P<quote>["'`])/?assets/(?!reports/)(?![\w.-]+\.(?
 # Generated pages and data must match their sources before anything is staged.
 SYNC_CHECKS = ("sync_navigation.py", "sync_site_metadata.py", "sync_ocean_sources.py", "sync_model_catalog.py",
                "sync_wave_forecast.py", "test_wave_forecast.py", "test_ocean_sources.py", "check_site_links.py")
+# Refreshed several times a day and always read from its fixed /assets/ address, so it must not rename every other asset.
+LIVE_DATA = {"wave-forecast.json"}
 STATIC_EXTENSIONS = {".js", ".mjs", ".css", ".json"}
 REPORT_NAME = re.compile(r"([a-f0-9]{16})\.(jpg|png|mp4)")
 ASSET_ROUTE = re.compile(r"/_static/[a-f0-9]{24}/:path\*")
@@ -36,6 +38,8 @@ def version_assets(public):
     text_assets = []
     for path in sorted(p for p in assets.rglob("*") if p.is_file()):
         name = path.relative_to(assets)
+        if name.as_posix() in LIVE_DATA:
+            continue
         raw = path.read_bytes()
         if name.parts[0] == "reports":
             match = REPORT_NAME.fullmatch(name.name)
