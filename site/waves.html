@@ -47,7 +47,7 @@
 </div></div>
 <div class="ocean-context"><div class="ocean-bar">
   <nav aria-label="Breadcrumb"><a href="field-studies.html">Field studies</a> <span class="ocean-separator" aria-hidden="true">/</span> <span class="ocean-current" aria-current="page">Waves off Oregon and Washington</span></nav>
-  <nav aria-label="On this page"><span class="ocean-local-label">On this page</span> <a href="#climate">Climate</a> <a href="#hours">3 days</a> <a href="#days">16 days</a> <a href="#weeks">Weeks and months</a> <a href="#devices">Devices</a> <a href="#low-power">Low-power days</a></nav>
+  <nav aria-label="On this page"><span class="ocean-local-label">On this page</span> <a href="#climate">Climate</a> <a href="#hours">3 days</a> <a href="#days">16 days</a> <a href="#weeks">Weeks and months</a> <a href="#devices">Devices</a> <a href="#low-power">Low-power days</a> <a href="#calm-spells">Calm spells</a></nav>
 </div></div>
 <!-- ocean-nav:end --></div>
 <main id="main">
@@ -67,6 +67,7 @@
       <li><strong>At 16 days a forecast still knows a little.</strong> For the chances of each day’s highest wave, our correction lowers the error of NOAA’s ensemble by 20% on day 1 and by 4% over all 16 days. On day 16 the error is still 7% below that of the long-term average.</li>
       <li><strong>Week 3 is about the limit.</strong> A weather-driven forecast cuts the error of a week’s average wave power by 58% for the first week, 21% for the second and 4% for the third. We found nothing useful for weeks 4 and 5, or for months ahead.</li>
       <li><strong>A day with little power can be forecast about a week ahead.</strong> For one public stand-in device in the open ocean, our chance of a whole day below 10% of rated power has 40% less error than the seasonal average on day 5 and 26% less on day 7. By day 10 the gain is 9%.</li>
+      <li><strong>In winter, a calm spell for repairs can be forecast about a week ahead.</strong> For 48 hours with waves under 2.5 m, the error of the chance is 49% smaller than the seasonal average’s on day 5 in the open ocean and 58% on the shelf. A stated chance of 80% or more held about nine times in ten, but it seldom comes more than four days before the spell.</li>
     </ul>
     <p>These are research results from a small number of buoys. The <a href="#limits">limitations</a> say what they leave open.</p>
   </section>
@@ -245,6 +246,37 @@
     <p>This is a test on past forecasts, not a service. As above, the 10% and 8 m limits are our own choices, and the numbers are examples, not predictions for any company’s device.</p>
   </section>
 
+  <section class="wrap card-section" id="calm-spells" aria-labelledby="calm-spells-title">
+    <h2 id="calm-spells-title">How far ahead a calm spell for repairs can be forecast</h2>
+    <p>A repair crew needs a run of calm hours, not one calm moment. As in the climate table above, we call a spell calm when waves stay under 2.5 m for 48 hours. That leaves time for a day’s work and up to 12 hours’ sailing each way. They are scarce in winter: from October to March, only 10% of days at the open-ocean buoys and 21% at the shelf buoys began one.</p>
+    <p>We used the same NOAA archive and the same 12 buoys as above, with 3,104 start dates from July 2011 to December 2019. The five runs were again turned into a chance with a curve fitted on the other half of the years. Day 1 is a spell that begins when the forecast does, so a spell on day 5 begins four days later.</p>
+    <figure class="study-figure">
+      <a href="assets/waves-calm-spells.svg"><img src="assets/waves-calm-spells.svg" width="1120" height="610" loading="lazy" alt="Two charts of forecasts of a 48-hour calm spell from October to March. Left: how much smaller the error of the chance is than the seasonal average’s, for spells beginning on forecast days 1 to 15. It falls from 71% in the open ocean and 76% on the shelf on day 1 to 34% and 45% on day 7, and to 2% and 4% on day 15. Right: the share of calm spells that were given a chance of 80% or more. It falls from 63% and 71% on day 1 to 31% and 47% on day 5, 13% and 25% on day 7, and 1% and 4% on day 10."></a>
+      <figcaption>Spells of 48 hours with waves under 2.5 m, October to March. Left: how much smaller the error of the chance (Brier score) is than the seasonal average’s. The seasonal average is how often each buoy had such a spell at that time of year in other years. Right: of the calm spells that came, the share the forecast had given a chance of 80% or more.</figcaption>
+    </figure>
+    <p><strong>In winter the chance is useful for about a week.</strong> In the open ocean the error is 49% smaller than the seasonal average’s on day 5, 34% on day 7 and 16% on day 10. On the shelf it is 58%, 45% and 24% smaller.</p>
+    <p><strong>A firm go-ahead comes two to four days before.</strong> When the chance on day 5 was 80% or more, the calm spell came 89% of the time in the open ocean and 92% on the shelf. But few spells look that sure so early. Four days before they began, 31% of the calm spells in the open ocean and 47% on the shelf had such a chance; two days before, 53% and 64%. When a day-5 go-ahead was wrong, the highest waves were usually just over the limit, 2.7 to 2.8 m, but on the shelf about one in eight went over 3.5 m.</p>
+    <div class="table-scroll after-text">
+      <table>
+        <caption>Forecasts of a 48-hour calm spell, October to March, 2011–2019 · “go-ahead” means a stated chance of 80% or more</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2">Spell begins on</th><th scope="colgroup" colspan="2">Error removed</th><th scope="colgroup" colspan="2">Go-aheads that held</th><th scope="colgroup" colspan="2">Calm spells given a go-ahead</th></tr>
+          <tr><th scope="col">Open ocean</th><th scope="col">Shelf</th><th scope="col">Open ocean</th><th scope="col">Shelf</th><th scope="col">Open ocean</th><th scope="col">Shelf</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">day 1</th><td>71%</td><td>76%</td><td>93%</td><td>95%</td><td>63%</td><td>71%</td></tr>
+          <tr><th scope="row">day 3</th><td>63%</td><td>71%</td><td>92%</td><td>94%</td><td>53%</td><td>64%</td></tr>
+          <tr><th scope="row">day 5</th><td>49%</td><td>58%</td><td>89%</td><td>92%</td><td>31%</td><td>47%</td></tr>
+          <tr><th scope="row">day 7</th><td>34%</td><td>45%</td><td>84%</td><td>89%</td><td>13%</td><td>25%</td></tr>
+          <tr><th scope="row">day 10</th><td>16%</td><td>24%</td><td>too few</td><td>88%</td><td>1%</td><td>4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>From April to September calm spells are common: 60% of days in the open ocean and 71% on the shelf began one. A stricter limit leaves winter crews little to choose from. With waves under 1.5 m for 48 hours, fewer than 1% of October-to-March days in the open ocean and 3% on the shelf began a spell.</p>
+    <p>NOAA’s current ensemble of 31 runs did about as well on 292 weekly starts from 2020 to 2026. In winter the day-5 error was 53% smaller than the seasonal average’s in the open ocean (95% range 38 to 66%) and 66% on the shelf (56 to 76%). With that many runs, simply counting the calm ones did almost as well as our curve. We scored the archive test twice with separate code: on the days in the table, the errors agreed to about 1%.</p>
+    <p>This is a test on past forecasts, not a service. It looks at wave height alone. Wind, daylight, wave period, river bars, and whether a crew and boat are ready also decide a trip.</p>
+  </section>
+
   <section class="wrap card-section" id="data" aria-labelledby="data-title">
     <h2 id="data-title">Data and methods</h2>
     <ul class="study-sources">
@@ -256,6 +288,7 @@
       <li><strong>Correction of the record:</strong> heights are matched to the buoys’ distribution; a boosted-tree model reads the energy period from the sea state. Both use open-ocean buoy data from July 2011 on.</li>
       <li><strong>Correction of the forecasts:</strong> up to 3 days, a least-squares fit for each buoy and lead time, with a ridge regression on the other buoys’ errors where it helped in the training years. Up to 16 days, a log-normal curve for each forecast day with a seasonal term.</li>
       <li><strong>Chance of a low-power day:</strong> each run’s height and period are scaled to the buoy and widened by the forecast error the five runs do not show. A logistic curve for each forecast day then combines the share of runs with how common such days are in that month. The 95% ranges come from resampling whole months.</li>
+      <li><strong>Chance of a calm spell:</strong> we take the highest wave height of the 48 hours in each run, one reading every three hours. A logistic curve for each forecast day combines how far the runs sit below 2.5 m, allowing for the error they do not show, with how common such spells are at that buoy and time of year. The current ensemble was read every six hours, and its curve was fitted on the other half of its own starts.</li>
     </ul>
     <p>The models are research prototypes and are not released. Questions and collaboration: <a href="mailto:ocean@sig.ai">ocean@sig.ai</a>.</p>
   </section>
@@ -268,7 +301,7 @@
       <li><strong>Few buoys.</strong> Five buoys carry the open-ocean correction, and some have long gaps.</li>
       <li><strong>Shelf heights read low.</strong> About 7 cm on average, and more in storms.</li>
       <li><strong>Buoys have errors too.</strong> A buoy is the reference in every score here, and buoys change when hulls or sensors are replaced.</li>
-      <li><strong>Low-power forecasts are tested at the buoys only.</strong> The curves were fitted at the same buoys, in other years. We have not tested them where there is no buoy, or on NOAA’s current 31-run ensemble.</li>
+      <li><strong>Low-power and calm-spell forecasts are tested at the buoys only.</strong> The curves were fitted at the same buoys, in other years. We have not tested them where there is no buoy, and we have not tested the low-power forecast on NOAA’s current 31-run ensemble.</li>
       <li><strong>Not for navigation or safety.</strong> Use the <a href="https://www.weather.gov/marine/">National Weather Service’s marine forecasts</a> for decisions at sea.</li>
     </ul>
   </section>
