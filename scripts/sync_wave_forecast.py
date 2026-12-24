@@ -117,6 +117,8 @@ def check(data):
     need(start - cycle == dt.timedelta(hours=6), "the start is not six hours after NOAA's cycle")
     need(dt.timedelta(0) <= made - start < dt.timedelta(hours=24), "made before its start or more than a day after it")
     need(data["step_hours"] == STEP, "unexpected step")
+    # before fit-20261224 the stated error took no account of the height: 11.2 ± 0.4 m where past storms missed by three times that
+    need(data["error_by"] == "forecast height", "its stated errors do not grow with the forecast height")
     ids = [b["id"] for b in data["buoys"]]
     need(len(ids) == len(set(ids)) and set(ids) <= set(BUOYS) and len(ids) >= 8, f"unexpected buoys: {ids}")
     for b in data["buoys"]:
@@ -164,7 +166,7 @@ def block(data):
             b = by_id[buoy]
             day, all_ = (max(range(n // STEP + 1), key=lambda k: b["hs"][k]) for n in (24, HORIZON))
             mark = lambda k: '<sup>†</sup>' if k * STEP in b["beyond"] else ""
-            latest = height(b["latest"]["hs"]) if b["latest"] else "no recent reading"
+            latest = height(b["latest"]["hs"]) if b["latest"] else "none in time"
             lines.append(f'          <tr><th scope="row">{html.escape(name)} <span>{html.escape(where)}</span></th><td>{latest}</td>'
                          f'<td>{height(b["hs"][day], b["hs_error"][day])}{mark(day)}</td><td>{height(b["hs"][all_], b["hs_error"][all_])}{mark(all_)}</td>'
                          f'<td>{clock(start + dt.timedelta(hours=all_ * STEP))}</td></tr>')
@@ -181,6 +183,8 @@ def block(data):
                   '        <thead><tr><th scope="col">Hours ahead</th><th scope="col">Values scored</th><th scope="col">NOAA’s forecast</th><th scope="col">Ours</th><th scope="col">The ± we stated</th></tr></thead>', "        <tbody>"]
         lines += [f'          <tr><th scope="row">{x["from"]}–{x["to"]}</th><td>{x["values"]:,}</td><td>{x["noaa"]:.2f} m</td><td>{x["ours"]:.2f} m</td><td>{x["stated"]:.2f} m</td></tr>' for x in r["rows"]]
         lines += ["        </tbody>", "      </table>", "    </div>"]
+        if stamp(r["to"]) - stamp(r["from"]) < dt.timedelta(days=30):
+            lines.append("    <p>These first scores rest on a few days that share the same storms, so they will move a lot.</p>")
     return lines
 
 

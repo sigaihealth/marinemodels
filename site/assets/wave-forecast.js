@@ -111,7 +111,7 @@ function chart(b, data, s, top, name) {
   };
   const rest = () => {
     cursor.setAttribute('visibility', 'hidden');
-    const last = b.latest ? stop(`Last measured ${say(b.latest.hs)} ${feet(b.latest.hs)}, period ${b.latest.te.toFixed(1)} s, ${shortHour.format(Date.parse(b.latest.time))}`) : 'No recent reading, so this is close to NOAA’s own forecast.';
+    const last = b.latest ? stop(`Last measured ${say(b.latest.hs)} ${feet(b.latest.hs)}, period ${b.latest.te.toFixed(1)} s, ${shortHour.format(Date.parse(b.latest.time))}`) : 'No reading arrived in time, so this is close to NOAA’s own forecast.';
     read.textContent = stop(`${last} Highest ahead ${say(b.hs[peak], b.hs_error[peak])}, ${shortHour.format(start + peak * step * HOUR)}`);
     if (s.kind === 'past') read.textContent = stop(`${last} Highest forecast ${say(b.hs[all], b.hs_error[all])}, ${shortHour.format(start + all * step * HOUR)}`);
   };

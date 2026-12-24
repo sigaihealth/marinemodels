@@ -54,6 +54,7 @@ class Check(unittest.TestCase):
             "made before its start": lambda d: d.update(made="2026-12-24T17:00Z"),
             "an old latest reading": lambda d: d["buoys"][0]["latest"].update(time="2026-12-22T17:30Z"),
             "a measurement from the future": lambda d: d["buoys"][0]["measured"].append([3, 4.0]),
+            "errors that ignore the height": lambda d: d.update(error_by="all weather"),
             "few buoys": lambda d: d.update(buoys=d["buoys"][:5]),
         }
         for why, f in wrong.items():
@@ -78,7 +79,7 @@ class Table(unittest.TestCase):
             k = b["hs"].index(max(b["hs"]))
             self.assertIn(f"{max(b['hs']):.1f}&nbsp;±&nbsp;{b['hs_error'][k]:.1f}&nbsp;m", row)
             self.assertIn(wf.clock(wf.stamp(data["start"]) + dt.timedelta(hours=3 * k)), row)
-        self.assertIn("no recent reading", next(x for x in rows if "Southeast Papa" in x))
+        self.assertIn("none in time", next(x for x in rows if "Southeast Papa" in x))
 
     def test_the_very_high_seas_note_only_when_a_buoy_has_them(self):
         data = made_up()
@@ -86,6 +87,14 @@ class Table(unittest.TestCase):
         for b in data["buoys"]:
             b["beyond"] = []
         self.assertNotIn("wf-note", "\n".join(wf.block(data)))
+
+
+class Record(unittest.TestCase):
+    def test_a_short_record_says_so_and_a_long_one_does_not(self):
+        data = made_up()
+        self.assertIn("first scores", "\n".join(wf.block(data)))
+        data["record"]["from"] = "2026-10-01T18:00Z"
+        self.assertNotIn("first scores", "\n".join(wf.block(data)))
 
 
 class Sync(unittest.TestCase):
