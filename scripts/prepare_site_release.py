@@ -22,11 +22,14 @@ ASSET_START = re.compile(r"""(?P<quote>["'`])/?assets/(?!reports/)(?![\w.-]+\.(?
 SYNC_CHECKS = ("sync_navigation.py", "sync_site_metadata.py", "sync_ocean_sources.py", "sync_model_catalog.py",
                "sync_wave_forecast.py", "test_wave_forecast.py", "test_ocean_sources.py", "check_site_links.py")
 # The newest wave forecast, committed by a server four times a day (publish_wave_forecast.sh). It is served under this
-# site's own address, so a visitor's browser never contacts GitHub, and Vercel keeps it for the five minutes GitHub asks.
+# site's own address, so a visitor's browser never contacts GitHub. Vercel keeps a copy for five minutes, and for ten more
+# while it gets a new one, so that many visitors do not run into GitHub's limits. It does so only if CDN-Cache-Control asks.
 LIVE_ROUTE = {"source": "/live/wave-forecast.json",
               "destination": "https://raw.githubusercontent.com/sigaihealth/ocean-wave-forecast/main/wave-forecast.json"}
-LIVE_HEADERS = {"source": LIVE_ROUTE["source"], "headers": [{"key": "x-vercel-enable-rewrite-caching", "value": "1"},
-                                                            {"key": "Content-Type", "value": "application/json; charset=utf-8"}]}
+LIVE_HEADERS = {"source": LIVE_ROUTE["source"], "headers": [
+    {"key": "x-vercel-enable-rewrite-caching", "value": "1"},
+    {"key": "CDN-Cache-Control", "value": "max-age=300, stale-while-revalidate=600"},
+]}
 STATIC_EXTENSIONS = {".js", ".mjs", ".css", ".json"}
 REPORT_NAME = re.compile(r"([a-f0-9]{16})\.(jpg|png|mp4)")
 ASSET_ROUTE = re.compile(r"/_static/[a-f0-9]{24}/:path\*")
@@ -154,7 +157,7 @@ def stage(release):
         merge_rule(config.setdefault("headers", []), {
             "source": source, "headers": [{"key": "Cache-Control", "value": CACHE}],
         })
-    merge_rule(config["headers"], LIVE_HEADERS)
+    config["headers"] = [rule for rule in config["headers"] if rule["source"] != LIVE_HEADERS["source"]] + [LIVE_HEADERS]
     merge_rule(config.setdefault("redirects", []), {"source": "/index.html", "destination": "/", "permanent": True})
     # Keep the previous output usable until the asset checks and MCP tests pass.
     with TemporaryDirectory(dir=release.parent, prefix=".ocean-build-") as temp:
