@@ -11,9 +11,11 @@ hour of each buoy's forecast, what the buoy measured in the day before, and how 
   python3 scripts/sync_wave_forecast.py <wave-forecast.json>
 
 checks that file, copies it to site/assets/wave-forecast.json (a stable address, read by assets/wave-forecast.js) and
-rewrites the block between the wave-forecast markers in site/wave-forecast.html, which is what a reader without
-JavaScript and a search engine see. --check only compares the page with the stored file.
-Publishing still goes through prepare_site_release.py and a deploy.
+rewrites the blocks between the markers in site/wave-forecast.html, which is what a reader without JavaScript and a
+search engine see. --check only compares the page with the stored file.
+
+Visitors get newer forecasts without a release: publish_wave_forecast.sh runs --pack on the server after each issue and
+commits the file to a public repository, which the page reads. The stored copy is what the page falls back on.
 """
 import argparse
 import datetime as dt
@@ -150,8 +152,8 @@ def block(data):
     """The forecast as a table that needs no script. assets/wave-forecast.js replaces it with one that starts now."""
     start = stamp(data["start"])
     local = start.astimezone(PACIFIC)
-    shown = {b["id"] for b in data["buoys"]}
-    order = json.dumps([{"id": i, "name": BUOYS[i][0], "part": BUOYS[i][2]} for part in PARTS for i in BUOYS if BUOYS[i][2] == part and i in shown])
+    # every buoy, also one that this forecast lacks: the script draws newer forecasts into the same page
+    order = json.dumps([{"id": i, "name": name, "where": where, "part": of} for part in PARTS for i, (name, where, of) in BUOYS.items() if of == part])
     lines = [f'<div id="wf-now" data-start="{data["start"]}" data-buoys="{html.escape(order)}">',
              f'      <p class="wf-status" id="wf-status">Forecast from {clock(start, False)} Pacific time on {local:%A}, {local.day} {local:%B %Y} ({start:%H:%M} UTC), for three days.</p>',
              '      <div class="table-scroll">', '      <table>',
@@ -172,8 +174,8 @@ def block(data):
                          f'<td>{clock(start + dt.timedelta(hours=all_ * STEP))}</td></tr>')
         lines.append("        </tbody>")
     lines += ["      </table>", "      </div>"]
-    if any(b["beyond"] for b in data["buoys"]):
-        lines.append('      <p class="wf-note"><sup>†</sup> Very high seas, with few past cases to judge by: the ± may be too small.</p>')
+    hidden = "" if any(b["beyond"] for b in data["buoys"]) else " hidden"
+    lines.append(f'      <p class="wf-note"{hidden}><sup>†</sup> Very high seas, with few past cases to judge by: the ± may be too small.</p>')
     lines.append("    </div>")
     r = data["record"]
     if r and r["rows"]:
@@ -183,8 +185,8 @@ def block(data):
                   '        <thead><tr><th scope="col">Hours ahead</th><th scope="col">Values scored</th><th scope="col">NOAA’s forecast</th><th scope="col">Ours</th><th scope="col">The ± we stated</th></tr></thead>', "        <tbody>"]
         lines += [f'          <tr><th scope="row">{x["from"]}–{x["to"]}</th><td>{x["values"]:,}</td><td>{x["noaa"]:.2f} m</td><td>{x["ours"]:.2f} m</td><td>{x["stated"]:.2f} m</td></tr>' for x in r["rows"]]
         lines += ["        </tbody>", "      </table>", "    </div>"]
-        if stamp(r["to"]) - stamp(r["from"]) < dt.timedelta(days=30):
-            lines.append("    <p>These first scores rest on a few days that share the same storms, so they will move a lot.</p>")
+        hidden = "" if stamp(r["to"]) - stamp(r["from"]) < dt.timedelta(days=30) else " hidden"
+        lines.append(f'    <p id="wf-record-note"{hidden}>These first scores rest on a few days that share the same storms, so they will move a lot.</p>')
     return lines
 
 
