@@ -13,6 +13,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_live_site  # noqa: E402
 import sync_wave_forecast as wf  # noqa: E402
 
 STEPS = wf.HORIZON // wf.STEP + 1
@@ -115,6 +116,21 @@ class Sync(unittest.TestCase):
                 data.write_text(wf.dump(made_up("2026-12-25T00:00Z")))
                 with self.assertRaises(SystemExit):
                     wf.main(["--check"])
+
+
+class Live(unittest.TestCase):
+    def test_a_changed_page_or_data_file_and_a_missing_one_are_found(self):
+        with tempfile.TemporaryDirectory() as folder:
+            public = Path(folder)
+            (public / "assets").mkdir()
+            for i in range(20):
+                (public / f"page{i}.html").write_text(str(i))
+            (public / "assets/data.json").write_text("{}")
+            served = {**{f"page{i}.html": str(i).encode() for i in range(20)}, "assets/data.json": b"{}"}
+            self.assertEqual(check_live_site.differences(public, served.get)[1], [])
+            served.update({"page3.html": b"other", "assets/data.json": b"[]"})
+            del served["page7.html"]
+            self.assertEqual(check_live_site.differences(public, served.get)[1], ["page3.html", "page7.html", "assets/data.json"])
 
 
 @unittest.skipUnless(shutil.which("node"), "needs node")
