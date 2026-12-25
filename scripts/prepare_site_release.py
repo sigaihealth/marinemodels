@@ -21,8 +21,18 @@ ASSET_START = re.compile(r"""(?P<quote>["'`])/?assets/(?!reports/)(?![\w.-]+\.(?
 # Generated pages and data must match their sources before anything is staged.
 SYNC_CHECKS = ("sync_navigation.py", "sync_site_metadata.py", "sync_ocean_sources.py", "sync_model_catalog.py",
                "sync_wave_forecast.py", "test_wave_forecast.py", "test_ocean_sources.py", "check_site_links.py")
-# Refreshed several times a day and always read from its fixed /assets/ address, so it must not rename every other asset.
-LIVE_DATA = {"wave-forecast.json"}
+# The forecast stored with the site, shown when the newest one below cannot be read. It is always read from its fixed
+# /assets/ address, so a new copy of it must not rename every other asset.
+FIXED_DATA = {"wave-forecast.json"}
+# The newest wave forecast, committed by a server four times a day (publish_wave_forecast.sh). It is served under this
+# site's own address, so a visitor's browser never contacts GitHub. Vercel keeps a copy for five minutes, and for ten more
+# while it gets a new one, so that many visitors do not run into GitHub's limits. It does so only if CDN-Cache-Control asks.
+LIVE_ROUTE = {"source": "/live/wave-forecast.json",
+              "destination": "https://raw.githubusercontent.com/sigaihealth/ocean-wave-forecast/main/wave-forecast.json"}
+LIVE_HEADERS = {"source": LIVE_ROUTE["source"], "headers": [
+    {"key": "x-vercel-enable-rewrite-caching", "value": "1"},
+    {"key": "CDN-Cache-Control", "value": "max-age=300, stale-while-revalidate=600"},
+]}
 STATIC_EXTENSIONS = {".js", ".mjs", ".css", ".json"}
 REPORT_NAME = re.compile(r"([a-f0-9]{16})\.(jpg|png|mp4)")
 ASSET_ROUTE = re.compile(r"/_static/[a-f0-9]{24}/:path\*")
@@ -38,7 +48,7 @@ def version_assets(public):
     text_assets = []
     for path in sorted(p for p in assets.rglob("*") if p.is_file()):
         name = path.relative_to(assets)
-        if name.as_posix() in LIVE_DATA:
+        if name.as_posix() in FIXED_DATA:
             continue
         raw = path.read_bytes()
         if name.parts[0] == "reports":
@@ -79,10 +89,12 @@ def build_public(public, config):
         if (ASSET_ROUTE.fullmatch(rule["source"]) and rule.keys() == route.keys()
                 and rule["destination"] == route["destination"]):
             continue
-        if rule["source"] == route["source"]:
-            raise ValueError("Resolve conflicting Vercel rewrite for " + prefix)
+        if rule == LIVE_ROUTE:
+            continue
+        if rule["source"] in (route["source"], LIVE_ROUTE["source"]):
+            raise ValueError("Resolve conflicting Vercel rewrite for " + rule["source"])
         other_rules.append(rule)
-    config["rewrites"] = [route, *other_rules]
+    config["rewrites"] = [route, LIVE_ROUTE, *other_rules]
     return prefix
 
 
@@ -150,6 +162,7 @@ def stage(release):
         merge_rule(config.setdefault("headers", []), {
             "source": source, "headers": [{"key": "Cache-Control", "value": CACHE}],
         })
+    config["headers"] = [rule for rule in config["headers"] if rule["source"] != LIVE_HEADERS["source"]] + [LIVE_HEADERS]
     merge_rule(config.setdefault("redirects", []), {"source": "/index.html", "destination": "/", "permanent": True})
     # Keep the previous output usable until the asset checks and MCP tests pass.
     with TemporaryDirectory(dir=release.parent, prefix=".ocean-build-") as temp:
