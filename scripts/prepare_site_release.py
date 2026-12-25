@@ -21,6 +21,9 @@ ASSET_START = re.compile(r"""(?P<quote>["'`])/?assets/(?!reports/)(?![\w.-]+\.(?
 # Generated pages and data must match their sources before anything is staged.
 SYNC_CHECKS = ("sync_navigation.py", "sync_site_metadata.py", "sync_ocean_sources.py", "sync_model_catalog.py",
                "sync_wave_forecast.py", "test_wave_forecast.py", "test_ocean_sources.py", "check_site_links.py")
+# The forecast stored with the site, shown when the newest one below cannot be read. It is always read from its fixed
+# /assets/ address, so a new copy of it must not rename every other asset.
+FIXED_DATA = {"wave-forecast.json"}
 # The newest wave forecast, committed by a server four times a day (publish_wave_forecast.sh). It is served under this
 # site's own address, so a visitor's browser never contacts GitHub. Vercel keeps a copy for five minutes, and for ten more
 # while it gets a new one, so that many visitors do not run into GitHub's limits. It does so only if CDN-Cache-Control asks.
@@ -45,6 +48,8 @@ def version_assets(public):
     text_assets = []
     for path in sorted(p for p in assets.rglob("*") if p.is_file()):
         name = path.relative_to(assets)
+        if name.as_posix() in FIXED_DATA:
+            continue
         raw = path.read_bytes()
         if name.parts[0] == "reports":
             match = REPORT_NAME.fullmatch(name.name)
