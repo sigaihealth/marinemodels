@@ -14,3 +14,6 @@
 .card-section .ranges td[colspan]{text-align:center}
 .table-scroll.after-text{margin-top:1.4rem}
 .card-section thead tr+tr th:first-child{text-align:right}
+.study-notice{margin:0 0 1.3rem;padding:.85rem 1.1rem;max-width:74ch;border-left:3px solid var(--coral,#c8553d);background:#fff}
+.card-section table.words td{text-align:left}
+.card-section td.w,.card-section th.w{text-align:left;padding-left:1rem}
