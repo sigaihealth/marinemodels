@@ -1,8 +1,8 @@
 # Ocean stories: whales, fish and a warming sea
 
-By the SIG.AI Ocean research team. Published 1 December 2026, updated 23 December 2026. Web page: https://ocean.sig.ai/ocean-stories.html
+By the SIG.AI Ocean research team. Published 1 December 2026, updated 26 December 2026. Web page: https://ocean.sig.ai/ocean-stories.html
 
-Ten stories about whales, fish, salmon, plankton, storms and wave power. Each is built from three things: what the data shows, what our models predict, and what we think is going on, with the test that could prove us wrong.
+Eleven stories about whales, fish, salmon, plankton, storms, wave power and razor clams. Each is built from three things: what the data shows, what our models predict, and what we think is going on, with the test that could prove us wrong.
 
 Each story has three parts: what the data shows (What we saw), what SIG.AI's models output (What our model says), and a working explanation that is not yet proven (Our hypothesis), with the test that could overturn it.
 
@@ -18,6 +18,7 @@ Each story has three parts: what the data shows (What we saw), what SIG.AI's mod
 - [As Winter Storm Gianna passed](https://ocean.sig.ai/ocean-stories.html#weather) the Pioneer mooring on 1 February 2026, particles in the water rose 7.45-fold and the water turned fresher.
 - [Warm and cold spells at the sea floor](https://ocean.sig.ai/ocean-stories.html#forecasts) last for months: letting today’s anomaly fade beats the average for the date even 90 days ahead.
 - [Waves about 500 km off the Pacific Northwest](https://ocean.sig.ai/ocean-stories.html#wave-power) carry a third more power than those near Newport, Oregon, but the winter chance of two calm days drops from 18% to 10%.
+- [Razor clams on Washington’s coast](https://ocean.sig.ai/ocean-stories.html#razor-clams) take about 164 days to lose half their domoic acid in winter and 43 in early summer, in our model of 7,143 state tests. It gives Long Beach, which has had no digs this season, even odds of meeting the reopening rule by 20 April 2027.
 
 ## 1. Right whales were seen half as often after 2010, as the sea floor warmed
 
@@ -189,6 +190,23 @@ How we know: Wave buoys run by NOAA and the Coastal Data Information Program; th
 Photo: The red nose of a Pelamis wave-power machine bursting through a wave off Portugal, 2008. P123, Wikimedia Commons, public domain (https://commons.wikimedia.org/wiki/File:Pelamis_bursts_out_of_a_wave.JPG).
 The page also shows an AI illustration of this hypothesis; it is not a photograph. An interactive map there lets readers set limits on water depth and sea floor, winter calm and distance from land and see which squares of sea are left.
 
+## 11. The toxin arrives in a week and stays all winter
+
+Razor clams · 164 days · https://ocean.sig.ai/ocean-stories.html#razor-clams
+
+**What we saw.** Washington has tested its razor clams for domoic acid, a nerve toxin made by a tiny alga, since 1991. We read all 7,143 tests from five ocean beaches. A beach closes when any sample reaches 20 parts per million, and toxin closures have covered 11 to 17% of all days since then on the four main beaches. The longest lasted 431 days. This autumn the toxin passed the limit on the two southern beaches. Twin Harbors met the rule again after six weeks. Long Beach first passed the limit on 30 September, has had no digs this season, and still tested at **25 to 42** parts per million on 7 December.
+
+**What our model says.** Our model treats the coast as one system. A bloom lasts about a week, reaches every beach and typically multiplies the toxin in the clams by 2.7. Then the clams clear it slowly: half is gone in about 43 days in early summer, but it takes **164 days** in winter. We tested it on 493 forecasts for closed beaches in years it had not seen. Its error was 19% lower than a standard statistical forecast, and less than half that of going by how long past closures lasted. For Long Beach it gives a 13% chance of meeting the reopening rule by 1 March and even odds by 20 April. This is research, not an official forecast.
+
+**Our hypothesis.** Once the toxin is in the clams, how long a beach stays closed depends on the clams and the season, not on the ocean that week. We ran 20 tests of ocean measurements, from winds and upwelling to water temperature, El Niño and algae counted in the surf. None improved the forecast. So a closure that starts in autumn should usually last into spring: all six earlier autumn closures at Long Beach lasted until 31 March or later. **Next test:** Long Beach itself. We will score this forecast against the state’s tests through spring 2027, then try the model on Oregon’s beaches.
+
+Figure: Top: how long razor clams take to lose half their domoic acid, by time of year, in our model. Bottom: our research forecast for Long Beach from the state’s tests of 7 December 2026. It is not an official forecast. Half-life of domoic acid in razor clams in our model: 88 days in August to November, 164 in December to February, 74 in March to May and 43 in June and July. For Long Beach, over the limit since 30 September 2026 by the state’s rule, the chance of meeting the state’s reopening rule is 6% by 1 February 2027, 13% by 1 March, 26% by 29 March, 56% by 26 April, 82% by 24 May and 93% by 21 June. Even odds fall on 20 April.
+
+How we know: Razor clam toxin tests by the Washington State Department of Health, 1991–2026, from the state’s lab record and the Department of Fish and Wildlife’s beach pages. “Closed” here means our reading of the state’s rule from those tests: at or above 20 parts per million until two clean rounds at least a week apart. The model and its scores are SIG.AI’s. Before you dig or eat, check the state: only the Washington State Department of Health can say that clams are safe, and only the Department of Fish and Wildlife opens a beach. The state's latest toxin tests: https://wdfw.wa.gov/fishing/basics/domoic-acid/levels
+
+Photos: A razor clam dig at Kalaloch Beach, Olympic National Park, in 2012. Olympic National Park, public domain (https://commons.wikimedia.org/wiki/File:KIC4731_Morning_Razor_Clam_Dig_Kalaloch_Beach_Olympic_NP_Washington_(22478231263).jpg). Razor clams on Quinault Beach, on the Quinault Indian Reservation in Washington, in 1972. Gene Daniels, US National Archives, public domain (https://commons.wikimedia.org/wiki/File:RAZOR_CLAMS_ON_QUINAULT_BEACH._THE_CLAMS_ARE_SOLD_COMMERCIALLY_BY_THE_QUINAULT_INDIAN_RESERVATION_-_NARA_-_545082.jpg).
+This story has no AI illustration.
+
 ## Questions and answers
 
 ### Why are North Atlantic right whales seen less often in the Gulf of Maine?
@@ -215,6 +233,10 @@ Our AI model of the Northeast US shelf matches the best simple method for about 
 
 Start with the energy in the waves. Then ask how much of it a machine can turn into power, how often the sea is calm enough to install and repair it, how rough the worst storms get, and how far it is to a port and the grid. Water depth, the sea floor, fishing and wildlife can each rule a place out. A 2016 US national laboratory ranking scored sites on six criteria but left out seasons, extreme storms, port distance and permits. Our map adds the seasons, calm spells, water depth, the type of sea floor, charted cables and protected areas. It does not cover fishing, and Oregon’s crab pots are [mostly set in 18 to 91 m of water](https://www.dfw.state.or.us/mrp/shellfish/commercial/crab/), almost the same depths this machine needs.
 
+### Why do Washington’s razor clam beaches close for so long?
+
+A tiny alga, *Pseudo-nitzschia*, sometimes makes domoic acid, a nerve toxin. Razor clams take it up within days and hold it for months, and cooking or freezing does not destroy it. Washington closes a beach when any sample reaches 20 parts per million and reopens it only after two clean rounds of tests, 7 to 10 days apart. In our model of the state’s tests since 1991, clams lose half their toxin in about 43 days in early summer but 164 days in winter, so an autumn closure usually lasts into spring. For what is open and what is safe, check the Washington Department of Fish and Wildlife and the Washington State Department of Health.
+
 ### Are these official NOAA statistics?
 
 No. They are SIG.AI research results built from public data, much of it NOAA’s, together with our own models. Each story links to its data sources, and the hypotheses are labelled as unproven.
@@ -230,7 +252,7 @@ Sources: NOAA's Fisheries Economics of the United States, 2021, and Community So
 
 ## Where the numbers come from
 
-These are SIG.AI research results built from public data and our own models, not official NOAA statistics or management advice. Numbers are rounded; the linked studies give the full methods.
+These are SIG.AI research results built from public data and our own models, not official NOAA statistics or management advice, and nothing here says that shellfish are safe to eat or that a beach is open. Numbers are rounded; the linked studies give the full methods.
 
 - **Whales:** NOAA’s North Atlantic Right Whale Sighting Survey, 2006–2015 ([InPort 27526](https://www.fisheries.noaa.gov/inport/item/27526)); right whale abundance from NOAA Fisheries in NOAA’s [ecodata](https://github.com/NOAA-EDAB/ecodata); copepod counts from NOAA’s EcoMon survey (NCEI accession 0187513).
 - **Fish and the sea floor:** NOAA Northeast Fisheries Science Center bottom trawl surveys ([autumn](https://www.fisheries.noaa.gov/inport/item/22560)), compiled by [OceanAdapt](https://github.com/pinskylab/OceanAdapt) at Rutgers University.
@@ -239,6 +261,7 @@ These are SIG.AI research results built from public data and our own models, not
 - **Plankton bloom:** Hunter-Cevera et al. (2020), *Limnology and Oceanography*, [doi:10.1002/lno.11374](https://doi.org/10.1002/lno.11374); data [Seasons of Syn](https://zenodo.org/records/5012019), CC0.
 - **Storm:** the NSF Ocean Observatories Initiative’s Coastal Pioneer array.
 - **Wave power:** NOAA’s [National Data Buoy Center](https://www.ndbc.noaa.gov/) (stations 46050 off Newport and 46005 far offshore, and six more) and the [Coastal Data Information Program](https://cdip.ucsd.edu/); the Copernicus Marine [WAVERYS](https://doi.org/10.48670/moi-00022) reanalysis; Reference Model 3 from the [System Advisor Model](https://github.com/NatLabRockies/SAM) library. Water depth: NOAA’s [ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model). Cables: [MarineCadastre](https://hub.marinecadastre.gov/). Olympic Coast sanctuary: [NOAA boundary file](https://sanctuaries.noaa.gov/library/imast_gis.html), where [federal rules](https://www.law.cornell.edu/cfr/text/15/922.152) bar most structures on the sea floor. Sea floor: the [substrate map](https://www.pacificfishhabitat.org/data/) of the Pacific Marine and Estuarine Fish Habitat Partnership. Protected fish habitat: [federal fishing rules](https://www.law.cornell.edu/cfr/text/50/660.78). Siting criteria: Kilcher and Thresher (2016), [doi:10.2172/1330617](https://doi.org/10.2172/1330617). PacWave South’s timetable: [Central Lincoln People’s Utility District](https://clpud.org/2026/10/pacwave-from-concept-to-reality/), October 2026. Methods and scores: the [wave study](https://ocean.sig.ai/waves.html).
+- **Razor clams:** Domoic acid tests of razor clam meat by the Washington State Department of Health, 1991–2024, in the lab record published with [C. Free’s domoic acid forecasting work](https://github.com/cfree14/domoic_acid_forecast) (Free, Moore and Trainer 2022, [doi:10.1016/j.hal.2022.102226](https://doi.org/10.1016/j.hal.2022.102226)), and the Washington Department of Fish and Wildlife’s [domoic acid pages](https://wdfw.wa.gov/fishing/basics/domoic-acid/levels), read 26 December 2026; its [razor clam season page](https://wdfw.wa.gov/fishing/shellfishing-regulations/razor-clams). Expert bloom forecasts: McCabe, Hickey and Trainer (2023), [doi:10.1016/j.hal.2023.102480](https://doi.org/10.1016/j.hal.2023.102480). Week-ahead toxin forecasts: [DATect](https://github.com/ansoncchen/DATect-Forecasting-Domoic-Acid). Ocean measurements tested: NOAA buoys 46041 and 46029, NOAA’s upwelling and climate indices, the NSF Ocean Observatories Initiative’s Washington moorings, the state’s counts of algae in the surf and the Copernicus WAVERYS wave record.
 - **Our models:** SIG.AI’s whale and fish habitat models and the shelf emulator (the world model) use the GLORYS12 reanalysis and other ocean data. This page uses E.U. Copernicus Marine Service information. See the [whale habitat study](https://ocean.sig.ai/whale-habitat.html) and the [world model](https://ocean.sig.ai/world-model.html#shelf-emulator).
 
-Cite as: SIG.AI (2026). Ocean stories: whales, fish and a warming sea. SIG.AI Ocean, 23 December 2026. https://ocean.sig.ai/ocean-stories.html
+Cite as: SIG.AI (2026). Ocean stories: whales, fish and a warming sea. SIG.AI Ocean, 26 December 2026. https://ocean.sig.ai/ocean-stories.html

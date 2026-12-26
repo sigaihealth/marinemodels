@@ -15,12 +15,14 @@
     'What happens to the spring bloom when April warms by a degree? Move the thermometer and watch the timing shift.',
     'A storm passed the Pioneer mooring. Replay six days of samples to see what changed below the waves.',
     'How long does the seafloor remember a warm spell? Compare three forecasts as you look further ahead.',
-    'Where would you put a wave-power machine? Set your limits and see how much of the Pacific is left.'
+    'Where would you put a wave-power machine? Set your limits and see how much of the Pacific is left.',
+    'When can a closed razor clam beach reopen? See how slowly the clams lose their toxin in winter.'
   ];
   let current=0;
   function preview(index) {
     current=(index+stories.length)%stories.length;
-    const img=stories[current].querySelector('.story-illustration img');
+    const art=stories[current].querySelector('.story-illustration');
+    const img=art.querySelector('img');
     const hero=$('cover-art');
     const src=img.getAttribute('src');
     const next=new Image();
@@ -31,6 +33,7 @@
       if (!reduced.matches) hero.animate([{opacity:.3},{opacity:1}],{duration:520,easing:'ease-out'});
     };
     next.src=src;
+    $('cover-kind').textContent=art.querySelector('.ai-badge')?'AI illustration':'Photo';
     $('cover-index').textContent=String(current+1).padStart(2,'0');
     document.querySelector('.cover-stripe').style.setProperty('--part',100*(current+1)/stories.length+'%');
     $('cover-question').textContent=questions[current];
