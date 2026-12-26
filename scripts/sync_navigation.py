@@ -37,6 +37,7 @@ PAGES = {
     "axial-seamount": ("Axial Seamount study", "field-studies"),
     "waves": ("Waves off Oregon and Washington", "field-studies"),
     "wave-forecast": ("Three-day wave forecast", "waves"),
+    "razor-clams": ("Razor clam closures study", "field-studies"),
 }
 CATALOG_LANES = {"try-forecast": "ocean-physics", "try-ocean-color": "satellite"}
 SECTION_LINKS = {
@@ -48,6 +49,8 @@ SECTION_LINKS = {
                        ("Volcano", "volcano")),
     "waves": (("Climate", "climate"), ("3 days", "hours"), ("16 days", "days"), ("Weeks and months", "weeks"),
               ("Devices", "devices"), ("Low-power days", "low-power"), ("Calm spells", "calm-spells")),
+    "razor-clams": (("Closures", "record"), ("Model", "model"), ("Scores", "scores"), ("Ocean drivers", "drivers"),
+                    ("Long Beach", "forecast"), ("Limits", "limits")),
     "wave-forecast": (("Highest waves", "now"), ("Buoy by buoy", "buoys"), ("How it has done", "record"), ("Method", "method")),
 }
 REPORT_TEMPLATES = {

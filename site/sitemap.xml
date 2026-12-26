@@ -148,6 +148,18 @@
     </image:image>
   </url>
   <url>
+    <loc>https://ocean.sig.ai/razor-clams.html</loc>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/razor-clams-record.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/razor-clams-closed-error.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/razor-clams-long-beach-forecast.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ocean.sig.ai/sigai-plankton.html</loc>
     <image:image>
       <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
