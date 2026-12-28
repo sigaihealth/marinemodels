@@ -1,10 +1,10 @@
 {
- "issue": "2026-12-19-glo12",
- "issue_day": "2026-12-19",
+ "issue": "2026-12-21-glo12",
+ "issue_day": "2026-12-21",
  "start": "GLO12 analysis (Copernicus Marine): temperatures as published; salinity and currents at a few depths shifted by their mean difference from GLORYS",
- "weather_held_from": "2026-12-15",
- "weather_age_days": 4,
- "surface_shift_to_oisst_c": 1.097,
+ "weather_held_from": "2026-12-21",
+ "weather_age_days": 0,
+ "surface_shift_to_oisst_c": 1.037,
  "noaa_bottom_measurements_used": 0,
  "region": {
   "latitude": [
@@ -21,39 +21,39 @@
  "box_mean_anomalies": [
   {
    "lead": 7,
-   "day": "2026-12-26",
-   "surface_anom": 1.128,
-   "bottom_anom": 0.301
+   "day": "2026-12-28",
+   "surface_anom": 1.303,
+   "bottom_anom": 0.289
   },
   {
    "lead": 14,
-   "day": "2027-01-02",
-   "surface_anom": 1.04,
-   "bottom_anom": 0.215
+   "day": "2027-01-04",
+   "surface_anom": 1.142,
+   "bottom_anom": 0.182
   },
   {
    "lead": 30,
-   "day": "2027-01-18",
-   "surface_anom": 0.821,
-   "bottom_anom": 0.217
+   "day": "2027-01-20",
+   "surface_anom": 0.867,
+   "bottom_anom": 0.189
   },
   {
    "lead": 45,
-   "day": "2027-02-02",
-   "surface_anom": 0.607,
-   "bottom_anom": 0.201
+   "day": "2027-02-04",
+   "surface_anom": 0.678,
+   "bottom_anom": 0.178
   },
   {
    "lead": 60,
-   "day": "2027-02-17",
-   "surface_anom": 0.469,
-   "bottom_anom": 0.201
+   "day": "2027-02-19",
+   "surface_anom": 0.554,
+   "bottom_anom": 0.178
   },
   {
    "lead": 90,
-   "day": "2027-03-19",
-   "surface_anom": 0.358,
-   "bottom_anom": 0.192
+   "day": "2027-03-21",
+   "surface_anom": 0.461,
+   "bottom_anom": 0.175
   }
  ],
  "note": "Research only. Box means over the Northeast US shelf box; scores against observations: obs_outlook_scores.csv."
