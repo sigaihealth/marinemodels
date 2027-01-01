@@ -1,0 +1,318 @@
+/* Long-form feature. Keep source images and printed evidence readable without scripts. */
+.life {
+  --sea: #063039;
+  --current: #10706a;
+  --kelp: #0c534d;
+  --ochre: #ae570f;
+  --paper: #f8f9f3;
+  --gold: #ffcd83;
+  --quiet: #46615f;
+  --edge: #c5d4cb;
+  background: var(--paper);
+  font-size: clamp(1.04rem, 1.32vw, 1.21rem);
+  line-height: 1.58;
+  font-variant-numeric: tabular-nums;
+}
+.life [hidden] { display:none }
+.life a, .life button, .life input, .life select, .life summary { touch-action: manipulation }
+.life :focus-visible { outline: 3px solid #a35605; outline-offset: 4px }
+.life h1, .life h2, .life h3 { text-wrap: balance }
+.life h2 { font-size: clamp(3.45rem, 5.4vw, 5.5rem) }
+.life p { text-wrap: pretty }
+.life-prose > p + p, .life-prose > h2 + p, .life-prose > figure + p { margin-top: 1.14em }
+.life .life-label {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: 1rem;
+  font: 700 .81rem/1.53 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--kelp);
+}
+.life-label::before { content: ""; flex: 0 0 2.2rem; height: 2px; background: currentColor }
+.life-cover, .life-deep {
+  --quiet: #bdd2ce;
+  --edge: #41676b;
+  --kelp: #ace1d4;
+  color: #f8f9f0;
+  background: var(--sea);
+}
+.life-cover :focus-visible, .life-deep :focus-visible { outline-color: var(--gold) }
+.life-deep .life-label, .life-cover .life-label { color: var(--gold) }
+.life-cover {
+  position: relative;
+  isolation: isolate;
+  background: #022933;
+  display: flex;
+  align-items: center;
+  min-height: clamp(36rem, 46vw, 55rem);
+  padding: clamp(8.3rem,11.6vw,14rem) 0 clamp(3.3rem,5.2vw,7.2rem);
+}
+.life-art, .life-cover::before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2 }
+.life-art { object-fit: cover; object-position: 85% top }
+.life-cover::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg,rgb(0 26 32 / .66),rgb(0 28 34 / .36) 34%,transparent 68%);
+}
+.life-cover h1 {
+  font-size: clamp(4.5rem, 6.9vw, 7.35rem);
+  line-height: .99;
+  letter-spacing: -.033em;
+  text-shadow: 0 1px 16px #01252980;
+}
+.life-intro { max-width: 39ch; margin-top: 1.25rem; line-height: 1.42; font-size: clamp(1.16rem,1.64vw,1.54rem); color: #e5f2ed }
+.life-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.55rem; margin-top: 1.8rem }
+.life-actions a, .life-copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.85rem;
+  font: 650 1rem/1.35 var(--sans);
+  gap: .6rem;
+}
+.life-start { background: var(--gold); color: #0a292c; padding: .78rem 1.25rem; text-decoration: none; border-radius: 2px }
+.life-start:hover { background: #ffdcab }
+.life-start span { font-size: 1.31em; line-height: 1 }
+.life-copy { border: 0; background: none; color: inherit; padding: .5rem 0; cursor: pointer }
+.life-copy:hover { color: var(--gold) }
+.life-copy-url { width: min(100%,24rem); min-width: 0; padding: .5em; font: inherit; font-size: 1rem }
+.life-cover small {
+  position: absolute;
+  right: 1rem;
+  bottom: .9rem;
+  font-size: .75rem;
+  padding: .2rem .6rem;
+  color: #f7faf5;
+  background: #06262cbc;
+  border-radius: .1rem;
+}
+.life-sections {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: block;
+  border-bottom: 1px solid var(--edge);
+  background: var(--paper);
+}
+.life-sections .wrap { display: flex; align-items: stretch; justify-content: space-between; gap: .5rem }
+.life-sections a {
+  display: inline-flex;
+  align-items: center;
+  gap: .64rem;
+  min-height: 3.9rem;
+  color: var(--quiet);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.life-sections span { color: #936025; font-size: .81em; font-weight: 550; letter-spacing: .05em }
+.life-sections a[aria-current], .life-sections a:hover { color: #063039; text-decoration: underline; text-underline-offset: .45rem; text-decoration-thickness: 2px }
+.life-sections a:focus-visible { outline-offset: -2px }
+.life-progress { position:absolute; left:0; bottom:-1px; height:3px; width:100%; background:#197c72; transform-origin:left; transform:scaleX(0) }
+.life-chapter { padding-block: clamp(4.2rem, 7vw, 7.75rem); scroll-margin-top: 3.8rem }
+.life-pair, .life-columns, .life-horizon {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 6vw, 6.25rem);
+  align-items: center;
+}
+.life-wide { margin-top: 2.35rem; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: start }
+.life-columns { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start }
+.life-links { display: flex; flex-wrap: wrap; gap: .66rem 1.45rem; font-size: .97rem; font-weight: 660; margin-top: 1.55rem; color: var(--kelp) }
+.life-links a::after { content: " ↗"; font-size: .88em }
+.life-picture img { display: block; width: 100%; height: auto; object-fit: cover }
+.life-prose .life-picture { margin-top: 2.1rem }
+.life-prose .life-picture img { aspect-ratio: 2.05 }
+.life-picture figcaption, .life-note { font-size: .855rem; line-height: 1.52; color: var(--quiet) }
+.life-picture figcaption { margin-top:.62rem }
+.life-aside { margin-top: 1.5em; font-size: .96em }
+.life-method { border-block: 1px solid var(--edge); margin-top: 3rem }
+.life-method summary { padding: 1.1em .1em; cursor: pointer; font-weight: 600; color: var(--kelp) }
+.life-method summary::marker { color: var(--current) }
+.life-method .life-columns { padding: .25rem 0 1.8rem; font-size: 1.03rem }
+.life-caption { font-size: 1rem; font-weight: 700; line-height: 1.35; text-wrap: balance }
+.life-caption span { font-size: .82rem; font-weight: 500; color: var(--quiet) }
+
+/* The time axis preserves the gaps between Pioneer samples. */
+.life-lab { background: #e7efea; padding: clamp(1.15rem,2.3vw,2rem) }
+.life-lab .life-caption, .life-readout, .life-wave-control { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem }
+.life-crops { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.15rem 0; font-size: .875rem; line-height: 1.5 }
+.life-crops img { display: block; width: 100%; height: clamp(6rem,9.2vw,8rem); object-fit: contain; background: #b6b6b6; margin-bottom: .6rem }
+.life-crops b { display:inline-block; margin-right: .5rem; font-weight: 660; color: #8d460a }
+.life-crops span { display: block; color: var(--quiet) }
+.life-readout { font-size: .93rem; font-weight: 520; border-top: 1px solid #b1c4b9; padding-top: .9rem }
+.life-readout strong { font-size: 1.2em; font-weight: 700 }
+.life-plot { display: grid; grid-template-columns: 3.3em minmax(0,1fr); gap: .8rem; color: var(--quiet); font-size: .8rem; line-height: 1; margin: 1.45rem .3rem 2.25rem 0 }
+.life-ticks { display: flex; flex-direction: column; justify-content: space-between; text-align: right; margin: -.5em 0 }
+.life-data {
+  position: relative;
+  height: clamp(7rem,9vw,10rem);
+  background: linear-gradient(#b9cec5 1px, transparent 1px) top left / 100% var(--grid-step) repeat-y;
+  border-bottom: 1px solid #78958c;
+  color: var(--current);
+}
+.life-axis { position:absolute; display:flex; justify-content:space-between; top:100%; margin-top:.68em; width:100%; color:var(--quiet) }
+.life-axis span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%) }
+.storm-plot { --grid-step: 33.3333% }
+.life-data i { position:absolute; display:block; background:currentColor; transform: translateX(-50%) }
+.storm-plot i { width:1.15%; min-width:2px; bottom:0 }
+.storm-plot .life-gold { color: var(--ochre) }
+.life-data .life-now { color: #123d41; z-index: 1 }
+.life-data .life-now::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  border: 2px solid var(--paper);
+  background: #133e43;
+  box-shadow: 0 0 0 1px #133e43;
+}
+.storm-plot .life-gold.life-now { color: var(--ochre) }
+.life-scrub { display: flex; align-items: center; gap: 1rem; margin-bottom: .7rem }
+.life-scrub label, .life-wave-control label { flex: none; font-size: .9rem; font-weight: 650 }
+.life-scrub input { min-width: 0; flex: 1; width: 100%; margin: 0; height: 2.25rem; cursor: pointer; accent-color: var(--kelp) }
+.life-scrub label { min-width: 7.4em }
+
+/* Wave errors and whale encounter rates share a zero baseline within each chart. */
+.life-bars { display: flex; justify-content: space-between; height: clamp(10rem,14vw,15rem); border-bottom: 1px solid #759897; margin: 1rem 0 2.5rem }
+.life-bars div { width: 10.5%; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center }
+.life-bars i { background: #80c3b9; width: 100% }
+.life-bars span { font-size: clamp(.86rem,1.25vw,1.12rem); font-weight: 620; padding-bottom: .42rem }
+.life-bars b { position: absolute; top: 100%; padding-top: .5em; font-size: .875rem; font-weight: 500 }
+.life-bars .chosen { color: var(--gold) }
+.life-bars .chosen i { background: var(--gold) }
+.life-wave-control { align-items:center; justify-content:flex-start; gap:1.1rem }
+.life-wave-control select { padding:.38rem .8rem; border:1px solid #9cc3ba; border-radius:2px; color:inherit; background:#12434b; font:inherit; font-size:1rem; cursor:pointer }
+.life-result { margin: 1.2rem 0 .8rem; color: var(--gold); font-size: 1.05em }
+.life-whales { margin: 1.35rem 0; padding: 1.55rem 0; border-block: 1px solid var(--edge) }
+.life-row { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; margin-top:.92em; gap:.25em .5em; font-size:.97rem }
+.life-row i { display:block; height:.76rem; width:100%; background:linear-gradient(to right,var(--fill,#5d7979) var(--value),#dfe8e2 var(--value)) }
+.life-prey { --fill:var(--ochre) }
+.life-observed { --fill:var(--current) }
+.life-switch { display:flex; align-items:center; gap:.6rem; font-weight:620; font-size:.95rem; cursor:pointer; min-height:2.8rem; margin:.8rem 0 .4rem; width:fit-content }
+.life-switch input { width:1.25rem; height:1.25rem; margin:0; accent-color:var(--kelp) }
+.life-whales .life-note { margin-top: .85rem }
+.life-switch + .life-note { margin-top: .6rem }
+
+/* Salmon return years and proposed field test. */
+.life-sand { background: #f3ede0; --quiet: #4c5d56 }
+.life-ratios { display:flex; gap:clamp(1.6rem,5vw,5rem); margin: 1.6rem 0 2.3rem; color: var(--quiet); font-size:.9rem }
+.life-ratios strong { display:block; margin-bottom:.45rem; color:var(--kelp); font:400 clamp(2.85rem,4.55vw,4.6rem)/1 var(--serif); letter-spacing:-.035em }
+.salmon-plot { --grid-step:20% }
+.salmon-plot .life-data { height: clamp(9rem,14vw,14rem) }
+.salmon-plot svg { width:100%; height:100%; display:block }
+.salmon-plot i { border-radius:50%; width:4px; height:4px; transform:translate(-50%,50%) }
+.salmon-plot .life-now::after { top:50%; background:var(--ochre) }
+.life-horizon { grid-template-columns: 1fr 1fr; align-items:end; margin-bottom:2.5rem }
+.life-horizon > p { color:#deede8; font-size:1.08em }
+.life-map img { display:block; width:100%; height:auto }
+.life-map figcaption { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--edge) }
+.life-map a { padding: 1.1rem .75rem 1.3rem 0; color:var(--quiet); font-size:.95rem; text-decoration:none }
+.life-map a:hover b { text-decoration: underline }
+.life-map b { display:block; color:var(--gold); font-size:1rem }
+.life-evidence { margin-block: 2.5rem; font-size:.97em; color:#deede8 }
+.life-evidence a, .life-trial a { color:var(--kelp) }
+.life-trial { padding:clamp(1.25rem,3.3vw,3.5rem); background:#10424a; margin-top:3.75rem }
+.life-trial h3, .life-finish h3 { font-size:clamp(2.75rem,4vw,4.25rem); line-height:1.04 }
+.life-trial ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.6rem; list-style:none; padding:0; margin:2.35rem 0 0; counter-reset:step }
+.life-trial li { counter-increment:step; font-size:1.02rem; color:#dcecea; border-top:1px solid #5d817e; padding-top:1rem }
+.life-trial li::before { content: "0" counter(step); display:block; color:var(--gold); font-size:.9em; font-weight:650 }
+.life-trial strong { display:block; margin:.35rem 0 .65rem; color:#fff; font-size:1.13rem; line-height:1.35 }
+.life-finish { text-align:center; margin-top:clamp(3.2rem,5.75vw,6rem) }
+.life-finish .life-actions { justify-content:center }
+.life-finish .life-note { margin-top:2rem }
+
+@media (max-width: 67rem) {
+  .life-cover h1 { font-size: clamp(3.65rem, 7.45vw, 5rem) }
+  .life-cover { min-height: 33rem; padding: 8rem 0 4.5rem }
+  .life-intro { max-width: 34ch }
+  .life-pair, .life-columns { gap: 2.45rem }
+  .life-crops b { display: block }
+  .life-trial ol { gap: 1.5rem }
+}
+@media (max-width: 54rem) {
+  .life-chapter .wrap { max-width: 41rem }
+  .life-pair, .life-columns, .life-horizon, .life-trial ol { grid-template-columns: minmax(0,1fr) }
+  .life-columns, .life-horizon { gap: 1.2rem }
+  .life-sections a { gap: .35rem; font-size: .94rem; min-height: 3.45rem }
+  .life-chapter { scroll-margin-top: 3.4rem }
+  .life-art { object-position: right center }
+  .life-cover { padding: 8rem 0 3.75rem; min-height: 31rem }
+  .life-cover::before { background: linear-gradient(90deg, #00232be6, #00232ba6 48%, transparent 88%) }
+  .life-cover h1 { font-size: 7.6vw }
+  .life-cover .life-label { font-size: .74rem }
+  .life-intro { font-size: 1.1rem; max-width: 32ch }
+  .life-prose .life-picture { margin-top: 1.5rem }
+  .life-picture img { max-height: 22rem }
+  .life-crops b { display:inline-block }
+  .life-crops img { height:7.5rem }
+  .life-map figcaption { grid-template-columns: 1fr 1fr }
+  .life-map a { padding: .85rem .35rem .9rem 0 }
+  .life-trial { margin-top: 2rem }
+  .life-trial li::before { float:left; margin: .34rem .6rem 0 0 }
+}
+@media (max-width: 43rem) {
+  .life-cover { display: block; padding: min(51vw,21rem) 0 3.5rem }
+  .life-art { height: min(64vw,27rem); object-position:right top }
+  .life-cover::before {
+    height:min(64vw,27rem);
+    background:linear-gradient(0deg, #022933 0%, #022933eb 9%, #02293350 22%, transparent 38%);
+  }
+  .life-cover h1 { font-size: clamp(2.9rem,11.5vw,4.8rem); line-height: 1 }
+  .life-cover .life-label { margin-bottom: .65rem; text-shadow: 0 1px 3px #022933 }
+  .life-intro { max-width: 36ch; margin-top: .9rem }
+  .life-actions { gap: .5rem 1.15rem; margin-top: 1.25rem }
+  .life-actions a, .life-copy { font-size: .95rem }
+  .life-start { padding:.72rem .9rem }
+  .life-cover small { left: 5.5%; bottom: 1rem; right: auto; padding: 0; color: #afc5c5; background: none; font-size: .71rem }
+  .life-sections span { display:none }
+  .life-sections .wrap { width: 93%; gap: .35rem }
+  .life-sections a { font-size: clamp(.77rem,3.5vw,.92rem); min-height: 3.22rem; line-height: 1.18; text-align: center }
+  .life-chapter { padding-block: 3.3rem }
+  .life .life-label { font-size: .735rem; letter-spacing:.095em; gap: .58rem }
+  .life-label::before { flex-basis: 1.25rem }
+  .life h2 { font-size: clamp(2.94rem,10.5vw,3.8rem) }
+  .life-pair { gap: 1.95rem }
+  .life-wide { margin-top: 1.7rem }
+  .life-lab, .life-trial { margin-inline: -2.5vw; padding: 1.35rem 4.1vw }
+  .life-crops { font-size:.82rem; gap: .7rem }
+  .life-crops img { height: 24vw }
+  .life-crops b { display: block }
+  .life-readout { font-size:.84rem }
+  .life-plot { gap: .55rem; font-size:.755rem }
+  .life-note, .life-picture figcaption { font-size:.83rem }
+  .life-map img { height: 13.3rem; object-fit: cover; object-position: 28% center }
+  .life-map figcaption a { font-size:.86rem }
+  .life-trial h3, .life-finish h3 { font-size:clamp(2.35rem,8.8vw,3rem) }
+  .life-trial ol { margin-top: 1.45rem }
+  .life-finish .life-actions { flex-direction:column; gap:.45rem }
+}
+@media (max-width: 23rem) {
+  .life-cover h1 { font-size: 11.9vw }
+  .life-actions { column-gap: .85rem }
+  .life-actions a, .life-copy { font-size:.85rem }
+  .life-crops { font-size:.79rem }
+  .life-ratios strong { font-size: 2.43rem }
+  .life-bars span, .life-bars b { font-size:.8rem }
+  .life-sections a { font-size:.72rem }
+}
+@media (max-height: 26rem) {
+  .life-sections { position: static }
+  .life-chapter { scroll-margin-top: 0 }
+}
+@media print {
+  .life { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  .life-actions, .life-sections, .life-scrub, .life-switch, .life-wave-control, .skip { display:none }
+  .life-cover, .life-chapter { break-before: page }
+  .life-cover { min-height:0 }
+  .life-chapter { padding: 1.7rem 0 }
+  .life-pair, .life-columns { grid-template-columns: 1fr 1fr; gap:2rem }
+  .life h2 { font-size: 2.9rem }
+  .life, .life-trial li { font-size:.85rem }
+  .life figure, .life-trial li { break-inside: avoid }
+}

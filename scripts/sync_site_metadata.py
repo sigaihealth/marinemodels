@@ -18,6 +18,11 @@ IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1"
 # Pages with their own share card, or published as articles: when they were published and when their content last
 # changed, as ISO 8601 date-times with a timezone (Google flags plain dates).
 PAGE_SHARING = {
+    "forecasting-life": {
+        "type": "article", "published": "2027-01-01T21:03:00Z", "modified": "2027-01-01T21:03:00Z",
+        "image": (ORIGIN + "/assets/stories/forecasting-life-share.jpg", "1200", "630",
+                  "Forecasting life in a changing ocean. Illustration of a right whale, plankton and salmon below a buoy."),
+    },
     "ocean-stories": {
         "type": "article", "published": "2026-12-01T22:41:40Z", "modified": "2026-12-26T22:00:00Z",
         "image": (ORIGIN + "/assets/stories/ocean-stories-share.jpg", "1200", "630",

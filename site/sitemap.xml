@@ -30,6 +30,34 @@
     <loc>https://ocean.sig.ai/field-studies.html</loc>
   </url>
   <url>
+    <loc>https://ocean.sig.ai/forecasting-life.html</loc>
+    <lastmod>2027-01-01T21:03:00Z</lastmod>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/forecasting-life-share.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ocean-life.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T002546_IFCB200_00139.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/D20260201T152545_IFCB200_04627.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/ai-10-wave-power-site.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/right-whale-calf.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/stories/salmon-smolts.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ocean.sig.ai/assets/world-model.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ocean.sig.ai/ifcb-classifier.html</loc>
     <image:image>
       <image:loc>https://ocean.sig.ai/assets/whoi-coscinodiscus-reference.png</image:loc>
