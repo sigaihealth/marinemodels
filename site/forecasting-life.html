@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092e34">
+  <title>Forecasting life in a changing ocean · SIG.AI Ocean</title>
+  <meta name="description" content="Can yesterday’s plankton images tell a crew where to sample tomorrow? Explore our work on plankton, waves, whales and salmon, and the field test we propose for an ocean world model.">
+  <link rel="preload" href="assets/fonts/instrumentserif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/ocean.css">
+  <link rel="stylesheet" href="assets/navigation.css">
+  <link rel="stylesheet" href="assets/forecasting-life.css">
+  <script defer src="assets/forecasting-life.js"></script>
+<!-- ocean-sharing:start -->
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="canonical" href="https://ocean.sig.ai/forecasting-life.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SIG.AI Ocean">
+<meta property="og:title" content="Forecasting life in a changing ocean · SIG.AI Ocean">
+<meta property="og:description" content="Can yesterday’s plankton images tell a crew where to sample tomorrow? Explore our work on plankton, waves, whales and salmon, and the field test we propose for an ocean world model.">
+<meta property="og:url" content="https://ocean.sig.ai/forecasting-life.html">
+<meta property="og:image" content="https://ocean.sig.ai/assets/stories/forecasting-life-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Forecasting life in a changing ocean. Illustration of a right whale, plankton and salmon below a buoy.">
+<meta property="article:published_time" content="2027-01-01T21:03:00Z">
+<meta property="article:modified_time" content="2027-01-01T21:03:00Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forecasting life in a changing ocean · SIG.AI Ocean">
+<meta name="twitter:description" content="Can yesterday’s plankton images tell a crew where to sample tomorrow? Explore our work on plankton, waves, whales and salmon, and the field test we propose for an ocean world model.">
+<meta name="twitter:image" content="https://ocean.sig.ai/assets/stories/forecasting-life-share.jpg">
+<meta name="twitter:image:alt" content="Forecasting life in a changing ocean. Illustration of a right whale, plankton and salmon below a buoy.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ocean.sig.ai/"},{"@type":"ListItem","position":2,"name":"Ocean stories","item":"https://ocean.sig.ai/ocean-stories.html"},{"@type":"ListItem","position":3,"name":"Forecasting ocean life","item":"https://ocean.sig.ai/forecasting-life.html"}]}</script>
+<!-- ocean-sharing:end -->
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<header class="masthead"><!-- ocean-nav:start -->
+<div class="ocean-header"><div class="ocean-bar">
+  <a class="ocean-brand" href="./" aria-label="SIG.AI Ocean home">SIG.AI <span>Ocean</span></a>
+  <nav aria-label="Main navigation">
+    <a href="world-model.html">World model</a>
+    <a href="ocean-stories.html" aria-current="location">Ocean stories</a>
+    <a href="model-catalog.html">Model workspace</a>
+    <a href="plankton-lab.html">Plankton lab</a>
+    <a href="field-studies.html">Field studies</a>
+    <a href="collaborate.html">Contribute</a>
+  </nav>
+</div></div>
+<div class="ocean-context"><div class="ocean-bar">
+  <nav aria-label="Breadcrumb"><a href="ocean-stories.html">Ocean stories</a> <span class="ocean-separator" aria-hidden="true">/</span> <span class="ocean-current" aria-current="page">Forecasting ocean life</span></nav>
+</div></div>
+<!-- ocean-nav:end --></header>
+<main id="main">
+  <article class="life">
+    <header class="life-cover">
+      <img class="life-art" width="1774" height="887" fetchpriority="high" src="assets/stories/ocean-life.webp" alt="Illustration of a buoy above a right whale, a ribbon of plankton and silver salmon in sunlit water.">
+      <div class="wrap">
+        <p class="life-label">The ocean world model</p>
+        <h1>Forecasting life<br>in a changing ocean</h1>
+        <p class="life-intro">We want to forecast the water and the life it carries. Could yesterday’s plankton images help a crew choose where to sample tomorrow?</p>
+        <div class="life-actions">
+          <a class="life-start" href="#plankton">Follow the storm <span aria-hidden="true">↓</span></a>
+          <button type="button" class="life-copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 13.9a5 5 0 0 0 7.2 0l3.1-3.2a5 5 0 0 0-7.1-7.1l-1.7 1.8M14 10.1a5 5 0 0 0-7.2 0l-3.1 3.2a5 5 0 0 0 7.1 7.1l1.7-1.8"/></svg><span aria-live="polite">Copy link</span></button>
+        </div>
+      </div>
+      <small>AI illustration · Species shown at different scales</small>
+    </header>
+    <nav class="life-sections" aria-label="Story chapters">
+      <div class="wrap">
+        <a href="#plankton"><span>01</span> Plankton</a>
+        <a href="#waves"><span>02</span> Waves</a>
+        <a href="#whales"><span>03</span> Whales</a>
+        <a href="#salmon"><span>04</span> Salmon</a>
+        <a href="#vision"><span>05</span> World model</a>
+      </div>
+      <div class="life-progress" aria-hidden="true"></div>
+    </nav>
+
+    <section id="plankton" class="life-chapter">
+      <div class="wrap">
+        <div class="life-pair">
+          <div class="life-prose">
+            <p class="life-label">01 &nbsp; Plankton &nbsp; / &nbsp; North Carolina</p>
+            <h2>What passed the microscope?</h2>
+            <p>On February 1, 2026, a winter storm swept over the Pioneer Array. Seven meters below the surface, a microscope saw more than seven times as many particles per milliliter as it had just 15 hours earlier.</p>
+            <p>The water got fresher, too. Did plankton grow there? Did currents carry in a different community? Or did the storm stir up debris?</p>
+            <p>Each image can hold a single cell, a chain of cells or a fragment. The count alone can’t tell us whether we saw a bloom. We built <a href="plankton-lab.html">classifiers for different cameras</a> to help researchers sort the images.</p>
+            <div class="life-links"><a href="pioneer-storm.html">Replay the storm</a><a href="assets/pioneer-ifcb-sensors.csv">Get the samples (CSV)</a></div>
+          </div>
+          <figure class="life-lab">
+            <figcaption class="life-caption">Two views from the same microscope <span>February 1 · UTC</span></figcaption>
+            <div class="life-crops">
+              <div>
+                <img src="assets/D20260201T002546_IFCB200_00139.png" width="288" height="138" alt="A dark cluster with thin fragments around it.">
+                <b>00:25</b> <strong>231</strong> regions/mL
+                <span>Practical salinity 35.061</span>
+              </div>
+              <div>
+                <img src="assets/D20260201T152545_IFCB200_04627.png" width="120" height="74" alt="An irregular cluster of dark rounded forms.">
+                <b>15:25</b> <strong>1,718</strong> regions/mL
+                <span>Practical salinity 34.582</span>
+              </div>
+            </div>
+            <div class="life-readout">
+              <span id="storm-time">Feb 1 · 15:25 UTC</span>
+              <span><strong id="storm-count">1,718</strong> regions/mL</span>
+            </div>
+            <div class="life-plot storm-plot" role="img" aria-label="42 samples from January 29 to February 3. Concentrations stayed below 404 image regions per milliliter in January and reached 2,834 on February 3. The two highlighted samples are 15 hours apart.">
+              <div class="life-ticks"><span>3,000</span><span>2,000</span><span>1,000</span><span>0</span></div>
+              <div class="life-data" id="storm-data">
+                <i data-time="Jan 29 · 00:25 UTC" data-count="194" style="left:0.289%;height:6.454%"></i>
+                <i data-time="Jan 29 · 03:25 UTC" data-count="216" style="left:2.373%;height:7.189%"></i>
+                <i data-time="Jan 29 · 06:25 UTC" data-count="244" style="left:4.456%;height:8.132%"></i>
+                <i data-time="Jan 29 · 09:25 UTC" data-count="171" style="left:6.539%;height:5.690%"></i>
+                <i data-time="Jan 29 · 15:26 UTC" data-count="223" style="left:10.718%;height:7.434%"></i>
+                <i data-time="Jan 29 · 18:25 UTC" data-count="231" style="left:12.789%;height:7.716%"></i>
+                <i data-time="Jan 29 · 21:25 UTC" data-count="252" style="left:14.873%;height:8.409%"></i>
+                <i data-time="Jan 30 · 00:25 UTC" data-count="263" style="left:16.956%;height:8.779%"></i>
+                <i data-time="Jan 30 · 03:25 UTC" data-count="242" style="left:19.039%;height:8.066%"></i>
+                <i data-time="Jan 30 · 06:25 UTC" data-count="374" style="left:21.123%;height:12.476%"></i>
+                <i data-time="Jan 30 · 09:25 UTC" data-count="403" style="left:23.206%;height:13.421%"></i>
+                <i data-time="Jan 30 · 12:25 UTC" data-count="375" style="left:25.289%;height:12.510%"></i>
+                <i data-time="Jan 30 · 18:26 UTC" data-count="372" style="left:29.468%;height:12.389%"></i>
+                <i data-time="Jan 30 · 21:25 UTC" data-count="337" style="left:31.539%;height:11.243%"></i>
+                <i data-time="Jan 31 · 00:25 UTC" data-count="365" style="left:33.623%;height:12.156%"></i>
+                <i data-time="Jan 31 · 03:25 UTC" data-count="334" style="left:35.706%;height:11.135%"></i>
+                <i data-time="Jan 31 · 06:25 UTC" data-count="319" style="left:37.789%;height:10.622%"></i>
+                <i data-time="Jan 31 · 09:25 UTC" data-count="377" style="left:39.873%;height:12.577%"></i>
+                <i data-time="Jan 31 · 12:25 UTC" data-count="367" style="left:41.956%;height:12.245%"></i>
+                <i data-time="Jan 31 · 15:25 UTC" data-count="333" style="left:44.039%;height:11.116%"></i>
+                <i data-time="Jan 31 · 21:26 UTC" data-count="179" style="left:48.218%;height:5.958%"></i>
+                <i class="life-gold" data-time="Feb 1 · 00:25 UTC" data-count="231" style="left:50.289%;height:7.692%"></i>
+                <i data-time="Feb 1 · 03:25 UTC" data-count="471" style="left:52.373%;height:15.708%"></i>
+                <i data-time="Feb 1 · 06:25 UTC" data-count="676" style="left:54.456%;height:22.529%"></i>
+                <i data-time="Feb 1 · 09:25 UTC" data-count="703" style="left:56.539%;height:23.449%"></i>
+                <i data-time="Feb 1 · 12:25 UTC" data-count="789" style="left:58.623%;height:26.307%"></i>
+                <i class="life-gold life-now" data-time="Feb 1 · 15:25 UTC" data-count="1,718" style="left:60.706%;height:57.274%"></i>
+                <i data-time="Feb 1 · 18:25 UTC" data-count="2,336" style="left:62.789%;height:77.864%"></i>
+                <i data-time="Feb 2 · 00:26 UTC" data-count="1,880" style="left:66.968%;height:62.653%"></i>
+                <i data-time="Feb 2 · 03:25 UTC" data-count="1,740" style="left:69.039%;height:57.985%"></i>
+                <i data-time="Feb 2 · 06:25 UTC" data-count="1,709" style="left:71.123%;height:56.962%"></i>
+                <i data-time="Feb 2 · 12:25 UTC" data-count="1,839" style="left:75.289%;height:61.307%"></i>
+                <i data-time="Feb 2 · 15:25 UTC" data-count="1,701" style="left:77.373%;height:56.700%"></i>
+                <i data-time="Feb 2 · 18:25 UTC" data-count="1,601" style="left:79.456%;height:53.383%"></i>
+                <i data-time="Feb 2 · 21:25 UTC" data-count="1,931" style="left:81.539%;height:64.366%"></i>
+                <i data-time="Feb 3 · 03:26 UTC" data-count="1,610" style="left:85.718%;height:53.682%"></i>
+                <i data-time="Feb 3 · 06:25 UTC" data-count="1,668" style="left:87.789%;height:55.586%"></i>
+                <i data-time="Feb 3 · 09:25 UTC" data-count="2,379" style="left:89.873%;height:79.314%"></i>
+                <i data-time="Feb 3 · 12:25 UTC" data-count="2,296" style="left:91.956%;height:76.520%"></i>
+                <i data-time="Feb 3 · 15:25 UTC" data-count="2,443" style="left:94.039%;height:81.429%"></i>
+                <i data-time="Feb 3 · 18:25 UTC" data-count="2,834" style="left:96.123%;height:94.454%"></i>
+                <i data-time="Feb 3 · 21:25 UTC" data-count="2,599" style="left:98.206%;height:86.643%"></i>
+                <div class="life-axis"><span>Jan 29</span><span>Feb 1</span><span>Feb 3</span></div>
+              </div>
+            </div>
+            <div class="life-scrub" hidden>
+              <label for="storm-sample">Sample <span id="storm-index">27</span> of 42</label>
+              <input type="range" id="storm-sample" aria-label="Storm sample time and particle count" min="1" max="42" step="1" value="27">
+            </div>
+            <p class="life-note">Ocean Observatories Initiative (OOI). Each crop is enlarged separately. The two gold marks match the photos. The nearest salinity readings passed OOI’s automated checks. Particle counts were unevaluated.</p>
+          </figure>
+        </div>
+        <details class="life-method" open>
+          <summary>How much can we identify from a picture?</summary>
+          <div class="life-columns">
+            <p>We built a <a href="sigai-plankton.html">101-category classifier for PlankScope</a> and trained a separate <a href="ifcb-classifier.html">Imaging FlowCytobot model</a> on 980,031 expert-labeled images from 108 collections. Its first choice matched 93.9% of labels on new samples from familiar collections. In a separate test that held out eight entire collections, it matched 83.8%.</p>
+            <p>On a third camera, the UVP6, we changed which images an expert would see. With 97 reviews per collection, the new list included 4 of 14 tiny amphipods across 21 historical collections, up from 2. Retraining found no more. We still need a fresh collection with confirmed tiny amphipods to test that gain.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="waves" class="life-chapter life-deep">
+      <div class="wrap life-pair">
+        <div class="life-prose">
+          <p class="life-label">02 &nbsp; Waves &nbsp; / &nbsp; Oregon and Washington</p>
+          <h2>When can we go back?</h2>
+          <p>To find out what changed after a storm, a crew needs a window to sample again. On the Pacific coast, we tested how far ahead a buoy reading can improve a wave forecast.</p>
+          <figure class="life-picture">
+            <img loading="lazy" src="assets/stories/ai-10-wave-power-site.webp" width="1584" height="990" alt="A buoy and a small research vessel on a choppy sea near shore.">
+            <figcaption>AI illustration of a coastal mooring.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <figure class="life-waves">
+            <figcaption class="life-caption">Wave height error removed by buoy readings</figcaption>
+            <div class="life-bars">
+              <div class="chosen" data-error="0.32" data-gain="36"><span>36%</span><i style="height:72%"></i><b>3h</b></div>
+              <div data-error="0.31" data-gain="23"><span>23%</span><i style="height:46%"></i><b>6h</b></div>
+              <div data-error="0.31" data-gain="16"><span>16%</span><i style="height:32%"></i><b>12h</b></div>
+              <div data-error="0.33" data-gain="6"><span>6%</span><i style="height:12%"></i><b>24h</b></div>
+              <div data-error="0.35" data-gain="3"><span>3%</span><i style="height:6%"></i><b>36h</b></div>
+              <div data-error="0.37" data-gain="2"><span>2%</span><i style="height:4%"></i><b>48h</b></div>
+              <div data-error="0.44" data-gain="2"><span>2%</span><i style="height:4%"></i><b>72h</b></div>
+            </div>
+            <div class="life-wave-control" hidden>
+              <label for="lead">Forecast lead</label>
+              <select id="lead"><option value="3">3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24">24 hours</option><option value="36">36 hours</option><option value="48">48 hours</option><option value="72">72 hours</option></select>
+            </div>
+            <p class="life-result" id="wave-result" aria-live="polite">At 3 hours, the buoy correction cut NOAA’s wave height error from 0.32 m to about 0.20 m.</p>
+            <p class="life-note">13 buoys · About 57,000 forecasts per lead time. For each year from 2023 through 2026 we used only earlier years to fit the correction. Bars show the decrease in root mean square error relative to NOAA’s GFS-Wave forecast.</p>
+          </figure>
+          <p class="life-aside">About 500 km offshore, waves carried a third more power than near Newport, Oregon. But the winter chance of two days with waves below 2.5 m fell from 18% to 10%. Wave height alone can’t establish safe passage.</p>
+          <div class="life-links"><a href="waves.html#hours">Check the forecast errors</a><a href="wave-forecast.html">Three-day forecast</a><a href="ocean-stories.html#wave-power">Wave energy map</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="whales" class="life-chapter">
+      <div class="wrap">
+        <p class="life-label">03 &nbsp; Right whales &nbsp; / &nbsp; Northeast US shelf</p>
+        <h2>Where should we look?</h2>
+        <div class="life-pair life-wide">
+          <div>
+            <figure class="life-picture">
+              <img src="assets/stories/right-whale-calf.webp" loading="lazy" width="728" height="486" alt="A North Atlantic right whale and calf swimming side by side, seen from above.">
+              <figcaption>Mother and calf · <a href="https://commons.wikimedia.org/wiki/File:North_Atlantic_right_whale_mother_and_calf.png">Lisa Conger and Elizabeth Josephson, NOAA Fisheries</a></figcaption>
+            </figure>
+            <p class="life-aside">From NOAA aerial surveys of five whale species, we reconstructed 35,034 surveyed cell-days. Each represents one patch of ocean searched on one day, including searches with no sightings. The rates describe sightings. They can’t tell us how many whales were alive.</p>
+          </div>
+          <div class="life-prose">
+            <p>Right whales appeared on 5.0% of surveyed cell-days in 2006–2010. In the next five years, that rate more than halved. Could a model trained on the earlier years have anticipated the change?</p>
+            <figure class="life-whales">
+              <figcaption class="life-caption">Surveyed cell-days with right whales · 2011–2015</figcaption>
+              <div class="life-row"><span>Place and season</span><b>5.1%</b><i style="--value:85%"></i></div>
+              <div class="life-row life-prey"><span>Ocean conditions and prey</span><b id="whale-rate">3.3%</b><i id="whale-bar" style="--value:55%"></i></div>
+              <div class="life-row life-observed"><span>Observed in surveys</span><b>2.4%</b><i style="--value:40%"></i></div>
+              <label class="life-switch" hidden><input type="checkbox" id="bottom" checked> Include seafloor temperature</label>
+              <p class="life-note" id="whale-result" aria-live="polite">With bottom temperature, the model captured about two-thirds of the drop. When we refit it without that measurement, it predicted 4.6%.</p>
+            </figure>
+            <p>Ocean conditions and <i>Calanus</i> copepod data helped explain the regional shift. Place and season alone ranked individual locations about as well. Could more recent prey images improve that ranking?</p>
+            <div class="life-links"><a href="whale-habitat.html#shift">Read the habitat study</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="salmon" class="life-chapter life-sand">
+      <div class="wrap life-pair">
+        <div class="life-prose">
+          <p class="life-label">04 &nbsp; Atlantic salmon &nbsp; / &nbsp; Gulf of Maine</p>
+          <h2>Where does our map end?</h2>
+          <p>A young salmon leaves a Maine river and spends two winters at sea. How much can the water near home tell us about its chances of returning?</p>
+          <figure class="life-picture">
+            <img src="assets/stories/salmon-smolts.webp" loading="lazy" width="960" height="650" alt="Two young Atlantic salmon with dark markings along their silvery flanks.">
+            <figcaption>Atlantic salmon smolts · <a href="https://commons.wikimedia.org/wiki/File:Salmo_salar_smolts.jpg">E. Peter Steenstra, US Fish and Wildlife Service</a></figcaption>
+          </figure>
+        </div>
+        <div>
+          <figure class="life-salmon">
+            <figcaption class="life-caption">Adults returning after two winters at sea</figcaption>
+            <div class="life-ratios">
+              <div><strong>1 in 80</strong>1980–1989</div>
+              <div><strong>1 in 550</strong>2020–2024</div>
+            </div>
+            <div class="life-plot salmon-plot" role="img" aria-label="Annual adult returns as a percentage of hatchery smolts from 1972 to 2024. The average fell from 1.26 percent in the 1980s to 0.18 percent in 2020–2024.">
+              <div class="life-ticks"><span>2.5%</span><span>2%</span><span>1.5%</span><span>1%</span><span>0.5%</span><span>0</span></div>
+              <div class="life-data" id="salmon-data">
+                <svg width="520" height="200" viewBox="0 0 520 200" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline points="0,75.360 10,134.480 20,101.760 30,73.280 40,142.240 50,133.120 60,96.400 70,168.560 80,12.640 90,29.520 100,78.160 110,152.080 120,111.440 130,98.960 140,92.480 150,151.280 160,129.680 170,131.920 180,108.720 190,158.720 200,144.640 210,155.680 220,176.960 230,143.760 240,139.680 250,182.560 260,173.920 270,180.400 280,188.400 290,177.040 300,185.760 310,157.280 320,151.280 330,167.200 340,167.200 350,177.680 360,152.240 370,143.520 380,171.120 390,127.760 400,181.760 410,190.640 420,191.760 430,183.680 440,196.160 450,188.320 460,192.640 470,187.440 480,182.720 490,195.040 500,186.560 510,178.800 520,184.320" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <i data-rate="1.558" style="left:0.0000%;bottom:62.320%"></i>
+                <i data-rate="0.819" style="left:1.9231%;bottom:32.760%"></i>
+                <i data-rate="1.228" style="left:3.8462%;bottom:49.120%"></i>
+                <i data-rate="1.584" style="left:5.7692%;bottom:63.360%"></i>
+                <i data-rate="0.722" style="left:7.6923%;bottom:28.880%"></i>
+                <i data-rate="0.836" style="left:9.6154%;bottom:33.440%"></i>
+                <i data-rate="1.295" style="left:11.5385%;bottom:51.800%"></i>
+                <i data-rate="0.393" style="left:13.4615%;bottom:15.720%"></i>
+                <i data-rate="2.342" style="left:15.3846%;bottom:93.680%"></i>
+                <i data-rate="2.131" style="left:17.3077%;bottom:85.240%"></i>
+                <i data-rate="1.523" style="left:19.2308%;bottom:60.920%"></i>
+                <i data-rate="0.599" style="left:21.1538%;bottom:23.960%"></i>
+                <i data-rate="1.107" style="left:23.0769%;bottom:44.280%"></i>
+                <i data-rate="1.263" style="left:25.0000%;bottom:50.520%"></i>
+                <i data-rate="1.344" style="left:26.9231%;bottom:53.760%"></i>
+                <i data-rate="0.609" style="left:28.8462%;bottom:24.360%"></i>
+                <i data-rate="0.879" style="left:30.7692%;bottom:35.160%"></i>
+                <i data-rate="0.851" style="left:32.6923%;bottom:34.040%"></i>
+                <i data-rate="1.141" style="left:34.6154%;bottom:45.640%"></i>
+                <i data-rate="0.516" style="left:36.5385%;bottom:20.640%"></i>
+                <i data-rate="0.692" style="left:38.4615%;bottom:27.680%"></i>
+                <i data-rate="0.554" style="left:40.3846%;bottom:22.160%"></i>
+                <i data-rate="0.288" style="left:42.3077%;bottom:11.520%"></i>
+                <i data-rate="0.703" style="left:44.2308%;bottom:28.120%"></i>
+                <i data-rate="0.754" style="left:46.1538%;bottom:30.160%"></i>
+                <i data-rate="0.218" style="left:48.0769%;bottom:8.720%"></i>
+                <i data-rate="0.326" style="left:50.0000%;bottom:13.040%"></i>
+                <i data-rate="0.245" style="left:51.9231%;bottom:9.800%"></i>
+                <i data-rate="0.145" style="left:53.8462%;bottom:5.800%"></i>
+                <i data-rate="0.287" style="left:55.7692%;bottom:11.480%"></i>
+                <i data-rate="0.178" style="left:57.6923%;bottom:7.120%"></i>
+                <i data-rate="0.534" style="left:59.6154%;bottom:21.360%"></i>
+                <i data-rate="0.609" style="left:61.5385%;bottom:24.360%"></i>
+                <i data-rate="0.410" style="left:63.4615%;bottom:16.400%"></i>
+                <i data-rate="0.410" style="left:65.3846%;bottom:16.400%"></i>
+                <i data-rate="0.279" style="left:67.3077%;bottom:11.160%"></i>
+                <i data-rate="0.597" style="left:69.2308%;bottom:23.880%"></i>
+                <i data-rate="0.706" style="left:71.1538%;bottom:28.240%"></i>
+                <i data-rate="0.361" style="left:73.0769%;bottom:14.440%"></i>
+                <i data-rate="0.903" style="left:75.0000%;bottom:36.120%"></i>
+                <i data-rate="0.228" style="left:76.9231%;bottom:9.120%"></i>
+                <i data-rate="0.117" style="left:78.8462%;bottom:4.680%"></i>
+                <i data-rate="0.103" style="left:80.7692%;bottom:4.120%"></i>
+                <i data-rate="0.204" style="left:82.6923%;bottom:8.160%"></i>
+                <i data-rate="0.048" style="left:84.6154%;bottom:1.920%"></i>
+                <i data-rate="0.146" style="left:86.5385%;bottom:5.840%"></i>
+                <i data-rate="0.092" style="left:88.4615%;bottom:3.680%"></i>
+                <i data-rate="0.157" style="left:90.3846%;bottom:6.280%"></i>
+                <i data-rate="0.216" style="left:92.3077%;bottom:8.640%"></i>
+                <i data-rate="0.062" style="left:94.2308%;bottom:2.480%"></i>
+                <i data-rate="0.168" style="left:96.1538%;bottom:6.720%"></i>
+                <i data-rate="0.265" style="left:98.0769%;bottom:10.600%"></i>
+                <i class="life-now" data-rate="0.196" style="left:100.0000%;bottom:7.840%"></i>
+                <div class="life-axis"><span>1972</span><span>1998</span><span>2024</span></div>
+              </div>
+            </div>
+            <div class="life-scrub" hidden>
+              <label for="salmon-year"><span id="salmon-value">2024</span></label>
+              <input type="range" id="salmon-year" aria-label="Salmon return year and rate" min="1972" max="2024" step="1" value="2024">
+            </div>
+            <p class="life-note">NOAA · Gulf of Maine. Each point is the percentage of hatchery smolts that returned as adults, by return year. Ratios above are approximate and use the mean annual rate in each period.</p>
+          </figure>
+          <p class="life-aside">We paired each return year with spring temperatures when those fish left, two years earlier. Local temperatures explained little of the long decline. Next we’d follow the fish farther north and test conditions on feeding grounds off Labrador and West Greenland.</p>
+          <div class="life-links"><a href="ocean-stories.html#salmon">Explore salmon returns</a><a href="https://raw.githubusercontent.com/NOAA-EDAB/ecodata/main/data-raw/Gulf%20of%20Maine%20Atlantic%20Salmon%202025%20Updated21NOV2025%20-%20John%20Kocik%20-%20NOAA%20Federal.xlsx">NOAA data (XLSX)</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision" class="life-chapter life-deep">
+      <div class="wrap">
+        <div class="life-horizon">
+          <div>
+            <p class="life-label">05 &nbsp; Our ocean world model</p>
+            <h2>Tomorrow’s sampling stations</h2>
+          </div>
+          <p>Our vision is a model that follows moving water, the plankton it carries and the animals that feed there. We’d start with a map of tomorrow’s likely plankton patches, show the evidence behind each prediction and learn from what the crew actually finds.</p>
+        </div>
+        <figure class="life-map">
+          <img loading="lazy" width="1400" height="539" src="assets/world-model.webp" alt="An illustrated cross-section from the coast out across the continental shelf, with plankton near the surface and currents at depth.">
+          <figcaption>
+            <a href="#waves"><b>Waves</b> When to go</a>
+            <a href="#plankton"><b>Plankton</b> What’s in the water</a>
+            <a href="#whales"><b>Whales</b> Where prey matters</a>
+            <a href="#salmon"><b>Salmon</b> How far to follow</a>
+          </figcaption>
+        </figure>
+        <div class="life-columns life-evidence">
+          <p>Off Martha’s Vineyard, each 1 °C rise in April water temperature was associated with a roughly five-day advance in the spring <i>Synechococcus</i> bloom. That <a href="ocean-stories.html#plankton">historical link between water and life</a> gives us a reason to test whether forecasts can guide sampling.</p>
+          <p>Our <a href="world-model.html#shelf-emulator">Northeast shelf model</a> forecasts temperature up to 90 days ahead. Beyond two weeks, simply letting today’s warm or cool spell fade often worked better. We’d start with a forecast for tomorrow.</p>
+        </div>
+        <div class="life-trial">
+          <p class="life-label">Proposed field test &nbsp; / &nbsp; Northeast US shelf</p>
+          <h3>Can the images help us find more patches?</h3>
+          <ol>
+            <li><strong>Choose one group</strong>Pair <a href="plankscope.html">PlankScope</a> images with net tows. Pick a group we can identify reliably, perhaps <i>Calanus</i>. Define a dense patch in animals per cubic meter before the cruise.</li>
+            <li><strong>Rank stations the night before</strong>Keep one cruise out of training. Make three lists for the same stations. Start with place and season, add ocean forecasts, then add recent plankton images.</li>
+            <li><strong>Check every station</strong>Follow the planned route, including low-ranked stops. Use independent net counts to score the same number of top picks from each list. Look for more dense patches without more false alarms, uncertain cases or review time.</li>
+          </ol>
+        </div>
+        <div class="life-finish">
+          <h3>Which group and cruise would you choose?</h3>
+          <div class="life-actions">
+            <a class="life-start" href="collaborate.html">Propose a field study <span aria-hidden="true">↗</span></a>
+            <a class="life-explore" href="world-model.html">Explore the world model</a>
+            <button type="button" class="life-copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 13.9a5 5 0 0 0 7.2 0l3.1-3.2a5 5 0 0 0-7.1-7.1l-1.7 1.8M14 10.1a5 5 0 0 0-7.2 0l-3.1 3.2a5 5 0 0 0 7.1 7.1l1.7-1.8"/></svg><span aria-live="polite">Copy link</span></button>
+          </div>
+          <p class="life-note">SIG.AI Ocean research team · <time datetime="2027-01-01">January 1, 2027</time></p>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+<footer><div class="wrap footer-head"><span class="wordmark"><strong>SIG.AI</strong><span>Ocean</span></span><div class="links"><a href="collaborate.html">Share a dataset, model or finding</a><a href="https://github.com/sigaihealth/marinemodels">GitHub</a><a href="data-and-privacy.html">Data and privacy</a><a href="mailto:ocean@sig.ai">ocean@sig.ai</a></div></div></footer>
+</body>
+</html>

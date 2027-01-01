@@ -104,7 +104,7 @@ footer a{color:inherit}
 <body><a class="ocean-skip" href="#main">Skip to main content</a>
 <!-- ocean-nav:start -->
 <div class="ocean-header"><div class="ocean-bar">
-  <a class="ocean-brand" href="https://ocean.sig.ai/" aria-label="SIG.AI Ocean home">SIG.AI<span>Ocean</span></a>
+  <a class="ocean-brand" href="https://ocean.sig.ai/" aria-label="SIG.AI Ocean home">SIG.AI <span>Ocean</span></a>
   <nav aria-label="Main navigation">
     <a href="https://ocean.sig.ai/world-model.html">World model</a>
     <a href="https://ocean.sig.ai/ocean-stories.html">Ocean stories</a>

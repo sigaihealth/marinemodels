@@ -15,6 +15,7 @@ PAGES = {
     "404": ("Page not found", None),
     "world-model": ("World model", "index"),
     "ocean-stories": ("Ocean stories", "index"),
+    "forecasting-life": ("Forecasting ocean life", "ocean-stories"),
     "model-catalog": ("Model workspace", "index"),
     "plankton-lab": ("Plankton lab", "index"),
     "field-studies": ("Field studies", "index"),
@@ -83,7 +84,7 @@ def navigation(page, standalone=False):
 
     home_current = ' aria-current="page"' if page == "index" else ""
     lines = ['<div class="ocean-header"><div class="ocean-bar">',
-             f'  <a class="ocean-brand" href="{base or "./"}" aria-label="SIG.AI Ocean home"{home_current}>SIG.AI<span>Ocean</span></a>',
+             f'  <a class="ocean-brand" href="{base or "./"}" aria-label="SIG.AI Ocean home"{home_current}>SIG.AI <span>Ocean</span></a>',
              '  <nav aria-label="Main navigation">']
     for dest in PRIMARY:
         current = "page" if dest == page else "location" if dest in ancestors else None
